@@ -7,7 +7,7 @@
    2. Inclua no <head> da tela:
         <script src="../../compartilhado/barra.js"></script>
    3. Cadastre a tela em TELAS, abaixo. Sem "href" ela aparece como "Em breve".
-   4. Inclua o link da tela no index.html da raiz.
+   4. Inclua o link da tela em telas/index.html.
 
    CENÁRIOS
    Cada cenário vira o parâmetro ?cenario=<id> na URL. A tela lê esse valor

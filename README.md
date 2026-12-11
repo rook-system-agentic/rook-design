@@ -7,8 +7,9 @@ Publicado em **https://design.rook.com.br** (cada envio para a branch `main` atu
 ## Como organizar
 
 ```
-index.html                 página inicial com a lista de telas (atualize ao criar uma tela nova)
+index.html                 abre direto na Home do protótipo
 telas/
+  index.html               lista de telas (atualize ao criar uma tela nova)
   home/
     index.html             a tela
     assets/                imagens, ícones e fontes usados só por ela
