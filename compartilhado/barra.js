@@ -108,7 +108,14 @@ const TELAS = [
     href: 'telas/vendas-produtos/index.html',
     figma: '371-2516',
   },
-  { grupo: 'Vendas', id: 'vendas-projecoes', nome: 'Vendas · Projeções', menu: 'Vendas' },
+  {
+    grupo: 'Vendas',
+    id: 'vendas-projecoes',
+    nome: 'Vendas · Projeções',
+    menu: 'Vendas',
+    href: 'telas/vendas-projecoes/index.html',
+    figma: '386-3227',
+  },
   { grupo: 'Dados', id: 'central-certificado', nome: 'Central de Dados · Certificado Digital', menu: 'Central de Dados', figma: '524-6579' },
   { grupo: 'Dados', id: 'central-erp', nome: 'Central de Dados · ERP / PDV', menu: 'Central de Dados', figma: '533-454' },
 ];
