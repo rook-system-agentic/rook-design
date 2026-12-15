@@ -130,8 +130,8 @@
 })();
 
 /* ----- Seletor Caixa / Competência (só na tela de Atenção) -----
-   No protótipo muda só o estado visual. A escolha fica em <html data-visao-atual="…">
-   e dispara "rook:visao", para cada tela trocar os números quando existirem. */
+   A escolha fica em <html data-visao-atual="…">. Ao abrir a tela e a cada troca,
+   dispara "rook:visao" para a tela mostrar os números daquela visão. */
 (() => {
   const root = document.documentElement;
   const botoes = [...document.querySelectorAll('[data-visao] button')];
@@ -140,12 +140,12 @@
   const aplicar = v => {
     root.dataset.visaoAtual = v;
     botoes.forEach(b => b.setAttribute('aria-pressed', String(b.value === v)));
+    root.dispatchEvent(new CustomEvent('rook:visao', { detail: v }));
   };
   let salvo = null; try { salvo = localStorage.getItem(KEY); } catch {}
   aplicar(botoes.some(b => b.value === salvo) ? salvo : botoes[0].value);
   botoes.forEach(b => b.addEventListener('click', () => {
     aplicar(b.value);
     try { localStorage.setItem(KEY, b.value); } catch {}
-    root.dispatchEvent(new CustomEvent('rook:visao', { detail: b.value }));
   }));
 })();

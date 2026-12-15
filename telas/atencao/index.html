@@ -29,6 +29,12 @@
   .titulo-secao h2 { font-size: 18px; font-weight: 700; }
   .titulo-secao p { font-size: 14px; color: var(--cinza-legenda); margin-top: 4px; }
 
+  /* Troca Caixa / Competência: os textos novos entram com um fade curto */
+  @media (prefers-reduced-motion: no-preference) {
+    .indicador > div, .indicador .chip-info, .area .txt > span { animation: visao .25s ease-out; }
+    @keyframes visao { from { opacity: 0; } }
+  }
+
   /* Cabeçalho com segmentado */
   .cabecalho {
     display: flex; align-items: center; gap: 16px; padding: 24px; border-radius: 16px;
@@ -186,6 +192,7 @@
     .areas .coluna:first-child { border-right: 0; border-bottom: 1px solid var(--coffee); }
     .topo-fontes, .leitura, .pb-topo { flex-wrap: wrap; }
   }
+  @media (max-width: 600px) { .topo-fontes { flex-direction: column; align-items: flex-start; gap: 12px; } }
 </style>
 </head>
 <body>
@@ -286,29 +293,13 @@
 
       <section class="bloco">
         <div class="topo-fontes">
-          <div class="txt">
-            <h2>Setembro fechou com R$ 29.341 a mais em conta</h2>
-            <p>Entraram R$ 180.000 das vendas e saíram R$ 136.409 para pagar o mês.</p>
+          <div class="txt" aria-live="polite">
+            <h2 data-fechamento-tit></h2>
+            <p data-fechamento-sub></p>
           </div>
           <span class="pilula-ok"><span class="ponto"></span>6 de 6 conexões em dia</span>
         </div>
-        <div class="indicadores">
-          <article class="card indicador">
-            <span class="ico"><svg class="icone"><use href="#i-kpi-growth"/></svg></span>
-            <div><p class="rot">Entrou das vendas</p><p class="val">R$ 180.000</p></div>
-            <span class="chip-info">recebido no mês</span>
-          </article>
-          <article class="card indicador">
-            <span class="ico"><svg class="icone"><use href="#i-kpi-money"/></svg></span>
-            <div><p class="rot">Saiu para pagar o mês</p><p class="val">R$ 136.409</p></div>
-            <span class="chip-info">75,8% do que entrou</span>
-          </article>
-          <article class="card indicador">
-            <span class="ico"><svg class="icone"><use href="#i-kpi-calendar"/></svg></span>
-            <div><p class="rot">Em conta no fim do mês</p><p class="val">R$ 949.969</p></div>
-            <span class="chip-info positivo">+ R$ 29.341 no mês</span>
-          </article>
-        </div>
+        <div class="indicadores" data-indicadores></div>
       </section>
 
       <section class="bloco">
@@ -391,21 +382,21 @@ const NO_DRAWER = CENARIO === 'drawer';
 const PROBLEMAS = [
   {
     id: 'vendas', area: 'Vendas', alerta: 'Fora do esperado',
-    titulo: 'As vendas ficaram R$ 7.129 abaixo de agosto',
-    dif: '− R$ 7.129', difSub: 'abaixo de agosto',
-    comparacao: [['Agosto', 'R$ 187.129'], ['Setembro', 'R$ 180.000'], ['Diferença', '− R$ 7.129', 'a menos que agosto']],
+    titulo: 'As vendas ficaram R$ 8.317 abaixo de agosto',
+    dif: '− R$ 8.317', difSub: 'abaixo de agosto',
+    comparacao: [['Agosto', 'R$ 218.317'], ['Setembro', 'R$ 210.000'], ['Diferença', '− R$ 8.317', 'a menos que agosto']],
     leitura: 'Segunda-feira é o dia que mais se repete como o mais fraco.',
     fonte: 'Vendas lidas das notas e do sistema da loja',
     acoes: [
-      { p: 'agora', t: 'Crie uma oferta para segunda-feira', d: 'É o dia que mais se repete como o mais fraco. Um prato do dia ou um combo ajuda a encher a casa.', i: 'Até R$ 2.139 a mais nas vendas', l: 'Ver vendas por dia da semana' },
+      { p: 'agora', t: 'Crie uma oferta para segunda-feira', d: 'É o dia que mais se repete como o mais fraco. Um prato do dia ou um combo ajuda a encher a casa.', i: 'Até R$ 2.495 a mais nas vendas', l: 'Ver vendas por dia da semana' },
       { p: 'agora', t: 'Veja se caiu o número de clientes ou o valor de cada venda', d: 'Menos clientes pede divulgação. Venda menor pede sugestão de bebida, entrada e sobremesa.', l: 'Ver o valor médio de cada venda' },
       { p: 'repetir', t: 'Acompanhe as vendas pela tela Hoje', d: 'Ela mostra, todo dia, quanto falta vender para pagar as contas do mês.', i: 'Você vê a queda nos primeiros dias, e não no fim do mês', l: 'Abrir a tela Hoje' },
     ],
     drawer: {
-      titulo: 'Vendas abaixo de agosto', dif: '– R$ 7.129', leitura: 'Segunda-feira é o dia mais fraco.',
-      comparacao: [['Agosto', 'R$ 187.129'], ['Setembro', 'R$ 180.000']],
+      titulo: 'Vendas abaixo de agosto', dif: '– R$ 8.317', leitura: 'Segunda-feira é o dia mais fraco.',
+      comparacao: [['Agosto', 'R$ 218.317'], ['Setembro', 'R$ 210.000']],
       acoes: [
-        { p: 'agora', t: 'Crie uma oferta para segunda', i: '+ R$ 2.139 nas vendas', l: 'Ver cada dia' },
+        { p: 'agora', t: 'Crie uma oferta para segunda', i: '+ R$ 2.495 nas vendas', l: 'Ver cada dia' },
         { p: 'agora', t: 'Veja se caíram clientes ou ticket', l: 'Ver ticket médio' },
         { p: 'repetir', t: 'Acompanhe pela tela Hoje', l: 'Abrir Hoje' },
       ],
@@ -419,7 +410,7 @@ const PROBLEMAS = [
     leitura: 'Proteínas e bebidas ficaram mais caras e o preço dos pratos não mudou.',
     fonte: 'Compras lidas das notas fiscais de entrada',
     acoes: [
-      { p: 'agora', t: 'Reveja o preço dos pratos com proteína', d: 'Picanha e frango subiram 12% no mês. Um ajuste de R$ 3 nos 5 pratos mais vendidos cobre a alta.', i: 'Até R$ 5.580 a menos de CMV no mês', l: 'Ver Ficha Técnica' },
+      { p: 'agora', t: 'Reveja o preço dos pratos com proteína', d: 'Picanha e frango subiram 12% no mês. Um ajuste de R$ 3 nos 5 pratos mais vendidos cobre a alta.', i: 'Até R$ 6.510 a menos de CMV no mês', l: 'Ver Ficha Técnica' },
       { p: 'agora', t: 'Negocie com os 2 fornecedores que mais subiram', d: 'Frigorífico Boi Bom e Distribuidora Sul concentram 64% da alta do mês.', l: 'Ver compras por fornecedor' },
       { p: 'repetir', t: 'Ative o alerta de CMV acima da meta', d: 'O Rook avisa assim que as compras passarem de R$ 30 a cada R$ 100.', i: 'Você vê a alta na semana, e não no fechamento', l: 'Configurar alerta' },
     ],
@@ -427,7 +418,7 @@ const PROBLEMAS = [
       titulo: 'Compras acima da meta', dif: '+ R$ 3,10', leitura: 'Proteínas e bebidas ficaram mais caras.',
       comparacao: [['Meta', 'R$ 30,00'], ['Setembro', 'R$ 33,10']],
       acoes: [
-        { p: 'agora', t: 'Reveja o preço dos pratos com proteína', i: '– R$ 5.580 de CMV', l: 'Ver Ficha Técnica' },
+        { p: 'agora', t: 'Reveja o preço dos pratos com proteína', i: '– R$ 6.510 de CMV', l: 'Ver Ficha Técnica' },
         { p: 'agora', t: 'Negocie com 2 fornecedores', l: 'Ver fornecedores' },
         { p: 'repetir', t: 'Ative o alerta de CMV', l: 'Configurar alerta' },
       ],
@@ -437,7 +428,7 @@ const PROBLEMAS = [
     id: 'despesas', area: 'Despesas', alerta: 'Fora do esperado',
     titulo: 'As despesas subiram R$ 4.860 em relação a agosto',
     dif: '+ R$ 4.860', difSub: 'a mais que agosto',
-    comparacao: [['Agosto', 'R$ 67.800'], ['Setembro', 'R$ 72.660'], ['Diferença', '+ R$ 4.860', 'a mais que agosto']],
+    comparacao: [['Agosto', 'R$ 67.340'], ['Setembro', 'R$ 72.200'], ['Diferença', '+ R$ 4.860', 'a mais que agosto']],
     leitura: 'Energia e horas extras explicam 80% do aumento.',
     fonte: 'Despesas lidas do extrato do banco',
     acoes: [
@@ -446,7 +437,7 @@ const PROBLEMAS = [
     ],
     drawer: {
       titulo: 'Despesas acima de agosto', dif: '+ R$ 4.860', leitura: 'Energia e horas extras explicam 80%.',
-      comparacao: [['Agosto', 'R$ 67.800'], ['Setembro', 'R$ 72.660']],
+      comparacao: [['Agosto', 'R$ 67.340'], ['Setembro', 'R$ 72.200']],
       acoes: [
         { p: 'agora', t: 'Confira as horas extras', i: '– R$ 2.300 por mês', l: 'Ver turnos' },
         { p: 'repetir', t: 'Acompanhe a energia toda semana', l: 'Ver despesas' },
@@ -457,18 +448,61 @@ const PROBLEMAS = [
 const ATIVOS = TRES ? PROBLEMAS : PROBLEMAS.slice(0, 1);
 const temProblema = id => ATIVOS.some(p => p.id === id);
 
+/* Caixa = o que entrou e saiu da conta. Competência = o que foi vendido e gasto no mês.
+   O seletor do cabeçalho troca o fechamento, os indicadores e as linhas das áreas.
+   Os problemas são os mesmos nas duas visões. */
+const VISOES = {
+  caixa: {
+    titulo: 'Setembro fechou com R$ 55.792 a mais em conta',
+    sub: 'Entraram R$ 207.026 das vendas e saíram R$ 139.966 para pagar o mês.',
+    indicadores: [
+      { icone: 'kpi-growth', rot: 'Entrou das vendas', val: 'R$ 207.026', chip: 'recebido no mês' },
+      { icone: 'kpi-money', rot: 'Saiu para pagar o mês', val: 'R$ 139.966', chip: '67,6% do que entrou' },
+      { icone: 'kpi-calendar', rot: 'Em conta no fim do mês', val: 'R$ 1.065.918', chip: '+ R$ 55.792 no mês', positivo: true },
+    ],
+    linhas: {
+      vendas: 'R$ 207.026 recebidas no mês',
+      impostos: 'R$ 16.800 pagos no mês',
+      compras: TRES ? 'R$ 33,58 a cada R$ 100 recebidos' : 'R$ 27,42 a cada R$ 100 recebidos',
+      despesas: 'R$ 71.002 pagas no mês',
+      resultado: 'R$ 67.060 sobrou no caixa no mês',
+      endividamento: 'R$ 3.268 em parcelas pagas no mês',
+      investimentos: 'R$ 0 em equipamentos no mês',
+    },
+  },
+  competencia: {
+    titulo: 'Setembro fechou com R$ 67.060 de sobra',
+    sub: 'Vendas de R$ 210.000 contra R$ 142.940 de custos e despesas.',
+    indicadores: [
+      { icone: 'kpi-growth', rot: 'Vendas do mês', val: 'R$ 210.000', chip: 'vendido no mês' },
+      { icone: 'kpi-money', rot: 'Custos e despesas', val: 'R$ 142.940', chip: '68,1% das vendas' },
+      { icone: 'kpi-calendar', rot: 'Sobrou no mês', val: 'R$ 67.060', chip: '31,9% das vendas', positivo: true },
+    ],
+    linhas: {
+      vendas: 'R$ 210.000 vendidos no mês',
+      impostos: 'R$ 16.800 ou R$ 8,00 a cada R$ 100 vendidos',
+      compras: TRES ? 'R$ 33,10 a cada R$ 100 vendidos' : 'R$ 27,00 a cada R$ 100 vendidos',
+      despesas: TRES ? 'R$ 72.200 no mês · R$ 4.860 a mais' : 'R$ 72.200 ou R$ 37,37 a cada R$ 100 vendidos',
+      resultado: 'R$ 67.060 sobrou no mês',
+      endividamento: 'R$ 5.044 de parcelas por mês',
+      investimentos: 'R$ 0 em equipamentos no período',
+    },
+  },
+};
+
+// Áreas com "linha" própria mostram o mesmo texto nas duas visões
 const AREAS = [
   [
-    { id: 'vendas', nome: 'Vendas', icone: 'area-growth', linha: 'R$ 180.000 recebidas no mês' },
-    { id: 'impostos', nome: 'Impostos', icone: 'area-calc', linha: 'R$ 14.400 pagos no mês' },
-    { id: 'compras', nome: 'Compras', icone: 'area-cart', linha: TRES ? 'R$ 33,10 a cada R$ 100 recebidos' : 'R$ 29,80 a cada R$ 100 recebidos' },
-    { id: 'despesas', nome: 'Despesas', icone: 'area-money', linha: TRES ? 'R$ 72.660 pagas no mês · R$ 4.860 a mais' : 'R$ 72.660 pagas no mês' },
-    { id: 'hoje', nome: 'Hoje', icone: 'area-calendar', linha: 'R$ 949.969 em conta no fim de setembro' },
+    { id: 'vendas', nome: 'Vendas', icone: 'area-growth' },
+    { id: 'impostos', nome: 'Impostos', icone: 'area-calc' },
+    { id: 'compras', nome: 'Compras', icone: 'area-cart' },
+    { id: 'despesas', nome: 'Despesas', icone: 'area-money' },
+    { id: 'hoje', nome: 'Hoje', icone: 'area-calendar', linha: 'R$ 1.065.918 em conta no fim de setembro' },
   ],
   [
-    { id: 'resultado', nome: 'Resultado', icone: 'area-goal', linha: 'R$ 43.591 sobrou no caixa no mês' },
-    { id: 'endividamento', nome: 'Endividamento', icone: 'area-bank', linha: 'R$ 6.250 em parcelas pagas no mês' },
-    { id: 'investimentos', nome: 'Investimentos', icone: 'area-increase', linha: 'R$ 0 em equipamentos no mês' },
+    { id: 'resultado', nome: 'Resultado', icone: 'area-goal' },
+    { id: 'endividamento', nome: 'Endividamento', icone: 'area-bank' },
+    { id: 'investimentos', nome: 'Investimentos', icone: 'area-increase' },
     { id: 'ficha', nome: 'Ficha Técnica', icone: 'area-clipboard', linha: 'Não deu para ler agora', semLeitura: true },
     { id: 'central', nome: 'Central de Dados', icone: 'area-list', linha: 'R$ 0 sem categoria no período' },
   ],
@@ -485,14 +519,20 @@ const link = a => `<a class="link-acao" href="${a.href || '#'}"${a.href ? '' : '
 const chev = () => `<span class="chev-circ">${ico('chev')}</span>`;
 const nAcoes = p => `${p.acoes.length} ações`;
 
-function htmlArea(a) {
+const htmlIndicador = i => `<article class="card indicador">
+    <span class="ico">${ico(i.icone)}</span>
+    <div><p class="rot">${esc(i.rot)}</p><p class="val">${esc(i.val)}</p></div>
+    <span class="chip-info${i.positivo ? ' positivo' : ''}">${esc(i.chip)}</span>
+  </article>`;
+
+function htmlArea(a, linhas) {
   const prob = temProblema(a.id);
   const selo = prob ? '<span class="selo s-problema">1 PROBLEMA</span>'
     : a.semLeitura ? '<span class="selo s-neutro">SEM LEITURA</span>'
     : '<span class="selo s-ok">EM DIA</span>';
   return `<a class="area" href="${prob ? '#problema-' + a.id : '#'}" ${prob ? `data-abrir-problema="${a.id}"` : 'data-sem-destino'}>
     <span class="ico">${ico(a.icone)}</span>
-    <span class="txt"><b>${esc(a.nome)}</b><span>${esc(a.linha)}</span></span>
+    <span class="txt"><b>${esc(a.nome)}</b><span>${esc(a.linha || linhas[a.id])}</span></span>
     ${selo}${ico('area-arrow', 'icone seta')}
   </a>`;
 }
@@ -565,7 +605,15 @@ function htmlDrawerCard(p, aberto) {
 
 /* ---------- Render ---------- */
 const $ = s => document.querySelector(s);
-$('[data-areas]').innerHTML = AREAS.map(col => `<div class="coluna">${col.map(htmlArea).join('')}</div>`).join('');
+function mostrarVisao(nome) {
+  const v = VISOES[nome];
+  $('[data-fechamento-tit]').textContent = v.titulo;
+  $('[data-fechamento-sub]').textContent = v.sub;
+  $('[data-indicadores]').innerHTML = v.indicadores.map(htmlIndicador).join('');
+  $('[data-areas]').innerHTML = AREAS.map(col => `<div class="coluna">${col.map(a => htmlArea(a, v.linhas)).join('')}</div>`).join('');
+}
+// rook.js avisa a visão escolhida ao abrir a tela e a cada clique no seletor
+document.documentElement.addEventListener('rook:visao', e => mostrarVisao(e.detail));
 $('[data-visao-sub]').textContent = TRES
   ? '3 das 10 áreas têm problema e 1 ficou sem leitura agora. Toque numa área para ver.'
   : '1 das 10 áreas tem problema e 1 ficou sem leitura agora. Toque numa área para ver.';
