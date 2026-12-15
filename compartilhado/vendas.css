@@ -57,7 +57,7 @@
 .detalhe-tit { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .detalhe-tit h2 { font-size: 18px; font-weight: 700; }
 .tabela { padding: 6px 0; overflow-x: auto; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
-.tabela.foco { border-color: var(--rook-orange); box-shadow: 0 0 0 3px rgba(252,80,1,.16); }
+.tabela.foco, .turno.foco { border-color: var(--rook-orange); box-shadow: 0 0 0 3px rgba(252,80,1,.16); }
 .tabela table { width: 100%; min-width: 880px; table-layout: fixed; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
 .tabela :is(th, td) { padding: 12px 0; text-align: right; font-weight: 400; white-space: nowrap; }
 .tabela thead th { font-weight: 700; }

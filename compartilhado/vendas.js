@@ -9,7 +9,7 @@
 
    rookAnalise(grafico, { nome: { dia | trecho: [de, até] | foco: [seletores] } })
      Liga os itens <button data-mostrar="nome"> da aba Análise ao número ou
-     trecho da página de que cada um fala.
+     trecho da página de que cada um fala. Sem gráfico de linha, passe null.
    ========================================================================= */
 
 const rookReais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/ /g, ' ');
@@ -130,10 +130,10 @@ function rookAnalise(grafico, itens) {
     const item = itens[nome] ?? {};
     botoes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mostrar === nome)));
     focos.forEach(s => document.querySelector(s).classList.toggle('foco', !!item.foco?.includes(s)));
-    grafico.marcarTrecho(item.trecho ?? null);
-    grafico.ler(item.dia ? grafico.indice(item.dia) : -1);
+    grafico?.marcarTrecho(item.trecho ?? null);
+    grafico?.ler(item.dia ? grafico.indice(item.dia) : -1);
   }
-  grafico.aoLer = () => { if (ligado) mostrar(null); };
+  if (grafico) grafico.aoLer = () => { if (ligado) mostrar(null); };
   botoes.forEach(b => b.addEventListener('click', () => {
     const nome = b.dataset.mostrar;
     if (nome === ligado) return mostrar(null);
