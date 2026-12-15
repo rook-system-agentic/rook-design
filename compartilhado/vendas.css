@@ -54,6 +54,11 @@
 .pilulas button:hover { color: var(--cream); background: var(--coffee); }
 .pilulas button[aria-pressed="true"] { background: var(--rook-orange); color: #FFFAF8; font-weight: 500; }
 
+/* Card com título interno e conteúdo */
+.bloco { padding: 18px 16px; display: flex; flex-direction: column; gap: 16px; }
+.bloco h2 { font-size: 16px; font-weight: 700; }
+.bloco .tabela { margin: -12px -16px 0; padding: 0; }
+
 /* Tabela de detalhamento */
 .detalhe { padding: 16px 0; }
 .detalhe-tit { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }

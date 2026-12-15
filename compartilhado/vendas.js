@@ -129,7 +129,7 @@ function rookAnalise(grafico, itens) {
     ligado = nome;
     const item = itens[nome] ?? {};
     botoes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mostrar === nome)));
-    focos.forEach(s => document.querySelectorAll(s).forEach(el => el.classList.toggle('foco', !!item.foco?.includes(s))));
+    if (focos.length) document.querySelectorAll(focos.join()).forEach(el => el.classList.toggle('foco', !!item.foco && el.matches(item.foco.join())));
     grafico?.marcarTrecho(item.trecho ?? null);
     grafico?.ler(item.dia ? grafico.indice(item.dia) : -1);
   }
@@ -149,7 +149,7 @@ function rookAnalise(grafico, itens) {
 function rookPares(seletor) {
   const fixado = () => document.querySelector('[data-mostrar][aria-pressed="true"]');
   document.querySelectorAll(seletor).forEach(card => {
-    const barra = document.querySelector(`:is(.colunas, .partes) [data-chave="${card.dataset.chave}"]`);
+    const barra = document.querySelector(`:is(.colunas, .partes, .ranking) [data-chave="${card.dataset.chave}"]`);
     card.addEventListener('pointerenter', () => { if (!fixado()) barra.classList.add('foco'); });
     card.addEventListener('pointerleave', () => { if (!fixado()) barra.classList.remove('foco'); });
   });

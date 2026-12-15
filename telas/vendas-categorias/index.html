@@ -20,11 +20,8 @@
 <style>
   /* ================= Vendas · Categorias ================= */
   .outros { --cor: #B43B01; } .principal { --cor: #F95301; } .bebidas { --cor: #F2792C; } .entradas { --cor: #F99749; }
-  .bloco { padding: 18px 16px; display: flex; flex-direction: column; gap: 16px; }
-  .bloco h2 { font-size: 16px; font-weight: 700; }
   .bloco .legenda { margin: 0; font-size: 12px; }
   .bola, .legenda .bola { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--cor); }
-  .bloco .tabela { margin: -12px -16px 0; padding: 0; }
   .tabela table { min-width: 780px; }
   .tabela td { vertical-align: top; }
   .tabela tr.foco { background: var(--caixa-interna); }
@@ -181,9 +178,9 @@
             <thead><tr><th scope="col">Categoria</th><th scope="col">Quantidade de Vendas</th><th scope="col">Faturamento</th><th scope="col">Part (%)</th></tr></thead>
             <tbody>
               <tr class="outros" id="cat-outros" data-chave="outros"><th scope="row"><span class="cat"><i class="bola"></i><span>Outros<small>Itens sem classificação de cardápio</small></span></span></th><td>2.150</td><td>R$ 67.200,00</td><td>37,33%</td></tr>
-              <tr class="principal" id="cat-principal" data-chave="principal"><th scope="row"><span class="cat"><i class="bola"></i><span>Prato principal<small>Pratos, burgers, pizzas e refeições</small></span></span></th><td>1.120</td><td>R$ 50.400,00</td><td>28,00%</td></tr>
+              <tr class="principal" id="cat-principal" data-chave="principal"><th scope="row"><span class="cat"><i class="bola"></i><span>Prato principal<small>Pratos, burgers, pizzas e refeições</small></span></span></th><td>1.200</td><td>R$ 50.400,00</td><td>28,00%</td></tr>
               <tr class="bebidas" id="cat-bebidas" data-chave="bebidas"><th scope="row"><span class="cat"><i class="bola"></i><span>Bebidas Não Alcoólicas<small>Refrigerantes, águas e similares</small></span></span></th><td>4.000</td><td>R$ 40.000,00</td><td>22,22%</td></tr>
-              <tr class="entradas" id="cat-entradas" data-chave="entradas"><th scope="row"><span class="cat"><i class="bola"></i><span>Entradas<small>Petiscos, porções e entradas</small></span></span></th><td>880</td><td>R$ 22.400,00</td><td>12,44%</td></tr>
+              <tr class="entradas" id="cat-entradas" data-chave="entradas"><th scope="row"><span class="cat"><i class="bola"></i><span>Entradas<small>Petiscos, porções e entradas</small></span></span></th><td>800</td><td>R$ 22.400,00</td><td>12,44%</td></tr>
             </tbody>
             <tfoot><tr><th scope="row">Total consolidado</th><td>8.150</td><td>R$ 180.000,00</td><td>100,0%</td></tr></tfoot>
           </table>
