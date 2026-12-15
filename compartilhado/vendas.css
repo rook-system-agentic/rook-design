@@ -6,7 +6,6 @@
 .topo::before { content: ""; position: absolute; inset: 0; background: url(assets/vendas-topo.jpg) center / cover; pointer-events: none; }
 :root[data-theme="light"] .topo::before { filter: invert(1) hue-rotate(180deg); mix-blend-mode: multiply; opacity: .55; }
 .topo > * { position: relative; }
-.topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .topo h1 { font-size: 28px; font-weight: 700; }
 .topo p { font-size: 16px; margin-top: 10px; }
 
@@ -126,5 +125,4 @@
 .an-item b { display: block; font-weight: 700; }
 .an-item span span { display: block; margin-top: 4px; color: var(--warm-gray-400); }
 
-@media (max-width: 900px) { .topo-linha { flex-wrap: wrap; } }
 @media (max-width: 560px) { .kpis:is(.four, .dois) { grid-template-columns: 1fr; } }

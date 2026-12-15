@@ -3,7 +3,7 @@
    - Drawer (abrir/fechar, lembrar a escolha, Esc, modo sobreposto)
    - Campo de pergunta do drawer (cresce com o texto)
    - Abas do drawer
-   - Seletor Caixa / Competência (data-visao), lembrado entre telas
+   - Seletor Caixa / Competência (data-visao), só na tela de Atenção
    - Troca de tema claro/escuro
    Carregar no fim do <body>.
 
@@ -129,7 +129,7 @@
   });
 })();
 
-/* ----- Seletor Caixa / Competência -----
+/* ----- Seletor Caixa / Competência (só na tela de Atenção) -----
    No protótipo muda só o estado visual. A escolha fica em <html data-visao-atual="…">
    e dispara "rook:visao", para cada tela trocar os números quando existirem. */
 (() => {
