@@ -574,6 +574,15 @@ function concluir(passo) {
   fecharModal();
   $$('.passo')[PASSOS.indexOf(passo)].querySelector('.feito').focus();
 }
+// Esc ou clique fora: fecha. Na confirmação a conexão já foi feita, então conclui o passo
+function dispensar() {
+  const nome = $('.modal:not([hidden])').dataset.modal;
+  if (nome.endsWith('-ok')) ENVIAR[nome](); else fecharModal();
+}
+// Só vale o clique que começa e termina fora (selecionar um texto e soltar fora não fecha)
+let comecouFora = false;
+fundo.addEventListener('pointerdown', e => { comecouFora = e.target === fundo; });
+fundo.addEventListener('click', e => { if (comecouFora && e.target === fundo) dispensar(); });
 document.addEventListener('click', e => {
   const abrir = e.target.closest('[data-modal-abrir]');
   if (abrir) { origem = abrir; abrirModal(abrir.dataset.modalAbrir); }
@@ -581,7 +590,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (!fundo.classList.contains('aberto')) return;
-  if (e.key === 'Escape') fecharModal();
+  if (e.key === 'Escape') dispensar();
   if (e.key !== 'Tab') return;
   // O foco circula dentro do modal
   const modal = $('.modal:not([hidden])');
