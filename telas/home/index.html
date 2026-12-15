@@ -32,18 +32,6 @@
   .hero-number .value { font-size: 50px; font-weight: 600; }
   .hero-number .foot b { font-weight: 700; }
 
-  .kpis { display: grid; gap: 16px; }
-  .kpis.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .kpi { padding: 18px 16px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-  .kpi.muted { opacity: .3; }
-  .kpi-icon { width: 48px; height: 48px; border-radius: 40px; background: var(--coffee); display: grid; place-items: center; }
-  .kpi-icon :is(img,svg) { width: 24px; height: 24px; }
-  .kpi-icon :is(img,svg).percent { width: 18px; height: 18px; }
-  .kpi .label { font-size: 12px; font-weight: 700; color: var(--orange-light); }
-  .kpi .value { font-size: 21px; font-weight: 500; margin-top: 4px; }
-  .kpi .hint { font-size: 12px; color: var(--warm-gray-400); margin-top: 4px; }
-  .kpi.muted .hint { color: var(--off-white); }
 
   /* ---------- Waterfall ---------- */
   .waterfall { padding: 18px 16px; }
@@ -122,11 +110,9 @@
   .banner h3 { font-size: 20px; font-weight: 700; }
   .banner p { font-size: 14px; }
   @media (max-width: 1100px) {
-    .kpis.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero-mark { width: 300px; height: 300px; right: 24px; }
   }
   @media (max-width: 900px) {
-    .kpis.three { grid-template-columns: 1fr; }
     .att-head, .banner .body { flex-wrap: wrap; }
     .wf-row { --label: 110px; grid-template-columns: var(--label) 1fr 96px 44px; }
   }

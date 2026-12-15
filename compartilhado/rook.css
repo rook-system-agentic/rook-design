@@ -56,6 +56,11 @@
   --brilho-cabecalho: rgba(252,80,1,.22);
   --neutro: #3A302C;
   --alert-hover: #552810;
+  /* Abas de seção, gráficos e caixas da análise */
+  --aba-ativa: #18140F;
+  --grade-grafico: rgba(255,255,255,.08);
+  --borda-analise: #675C56;
+  --divisor-analise: #54403A;
   --shadow-drawer: 0 -6px 20px rgba(0,0,0,.6);
   --shadow-fab: 0 8px 24px rgba(0,0,0,.55);
   --scrim: rgba(8,5,4,.6);
@@ -117,6 +122,10 @@
   --brilho-cabecalho: rgba(252,80,1,.12);
   --neutro: #E7DED8;
   --alert-hover: #FFDCCB;
+  --aba-ativa: #FFFFFF;
+  --grade-grafico: rgba(43,29,23,.10);
+  --borda-analise: #DCCEC5;
+  --divisor-analise: #E0D3CB;
   --shadow-drawer: 0 0 28px rgba(60,32,18,.10);
   --shadow-fab: 0 8px 24px rgba(60,32,18,.16);
   --scrim: rgba(43,29,23,.32);
@@ -262,6 +271,43 @@ a { color: inherit; text-decoration: none; }
 
 .eyebrow { font-size: 11px; letter-spacing: 1.2px; color: var(--warm-gray-400); text-transform: uppercase; }
 
+/* ---------- Ícones do sprite da tela (<use>) ---------- */
+.icone { width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+
+/* ---------- Seletor Caixa / Competência ----------
+   Fica no cabeçalho de todas as telas novas. A escolha é lembrada entre telas
+   (comportamento em rook.js, elemento com data-visao). */
+.segmentado { display: flex; gap: 4px; padding: 4px; background: var(--expresso); border: 1px solid var(--coffee); border-radius: var(--radius-l); flex-shrink: 0; }
+.segmentado button { padding: 8px 16px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--cinza-legenda); }
+.segmentado button:hover { color: var(--cream); }
+.segmentado button[aria-pressed="true"] { background: var(--rook-orange); color: #fff; font-weight: 600; }
+
+/* ---------- Abas de seção da tela (ex.: Vendas) ---------- */
+.abas-tela { display: flex; padding: 4px; background: var(--coffee); border-radius: var(--radius-l); overflow-x: auto; scrollbar-width: none; }
+.abas-tela a {
+  flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px; border-radius: var(--radius-l); font-size: 12px; color: var(--texto-forte); white-space: nowrap;
+}
+.abas-tela .icone { width: 16px; height: 16px; color: var(--rook-orange); }
+.abas-tela a:hover { background: var(--caixa-interna); }
+.abas-tela a[aria-current="page"] { background: var(--aba-ativa); }
+
+/* ---------- Indicadores ---------- */
+.kpis { display: grid; gap: 16px; }
+.kpis.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kpi { padding: 18px 16px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.kpi.muted { opacity: .3; }
+.kpi-icon { width: 48px; height: 48px; border-radius: 40px; background: var(--coffee); display: grid; place-items: center; }
+.kpi-icon :is(img,svg) { width: 24px; height: 24px; }
+.kpi-icon :is(img,svg).percent { width: 18px; height: 18px; }
+.kpi .label { font-size: 12px; font-weight: 700; color: var(--orange-light); }
+.kpi .value { font-size: 21px; font-weight: 500; margin-top: 4px; }
+.kpi .hint { font-size: 12px; color: var(--warm-gray-400); margin-top: 4px; }
+.kpi.muted .hint { color: var(--off-white); }
+/* Rótulo em cinza, sem negrito (telas de jornada, ex.: Vendas) */
+.kpis.suave .label { font-weight: 400; color: var(--warm-gray-400); }
+
 /* ---------- Drawer · Pergunte ao Rook ---------- */
 /* O slot reserva o espaço do drawer na linha; ao fechar, sua largura vai a 0
    e o conteúdo central se expande junto com a animação. */
@@ -353,6 +399,19 @@ a { color: inherit; text-decoration: none; }
 .recent a:hover { transform: translateX(2px); }
 .recent-head a:hover { color: #FF7A3D; }
 
+/* Abas do drawer (ex.: Atenção / Pergunte ao Rook, Análise / Pergunte ao Rook) */
+.dw-abas[hidden] { display: none; }
+.dw-abas { display: flex; background: var(--coffee); border-radius: var(--radius-l); }
+.dw-abas button { display: flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 10px; border-radius: var(--radius-l); border: 1px solid transparent; font-size: 12px; color: var(--cream); }
+.dw-abas button:last-child { flex: 1; }
+.dw-abas button .icone { width: 16px; height: 16px; color: var(--rook-orange); }
+.dw-abas button[aria-selected="true"] { background: var(--burnt-orange); border-color: var(--rook-orange); color: #FFFAF8; font-weight: 600; }
+.dw-abas button[aria-selected="true"] .icone { color: #FFFAF8; }
+.dw-abas button[aria-selected="false"]:hover { background: var(--caixa-interna); }
+.dw-painel { display: flex; flex-direction: column; gap: 24px; }
+.dw-painel[hidden] { display: none; }
+.dw-intro { font-size: 16px; }
+
 /* ---------- Hover suave (complementos) ---------- */
 .icon-btn:hover, .send:hover { background-color: var(--caixa-interna); }
 .send:hover { background-color: #FF6A26; }
@@ -388,7 +447,19 @@ a { color: inherit; text-decoration: none; }
   .drawer-scrim { display: block; }
   .app:not(.drawer-closed) .drawer-scrim { opacity: 1; pointer-events: auto; }
 }
+@media (max-width: 1100px) {
+  .kpis.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 900px) {
+  .kpis.three { grid-template-columns: 1fr; }
   .aside { display: none; }
   .top-actions .icon-btn:not(.avatar):not(.theme-toggle) { display: none; }
+}
+/* Celular: mês e ações na primeira linha, faixa de atenção embaixo */
+@media (max-width: 560px) {
+  .topbar { flex-wrap: wrap; }
+  .topbar-left { display: contents; }
+  .top-actions { gap: 8px; }
+  .faixa { order: 3; width: 100%; gap: 8px; font-size: 11px; }
+  .faixa > span:not(.ico):not(.chip) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }

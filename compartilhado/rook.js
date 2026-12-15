@@ -2,6 +2,8 @@
    Rook · comportamentos compartilhados entre as telas
    - Drawer (abrir/fechar, lembrar a escolha, Esc, modo sobreposto)
    - Campo de pergunta do drawer (cresce com o texto)
+   - Abas do drawer
+   - Seletor Caixa / Competência (data-visao), lembrado entre telas
    - Troca de tema claro/escuro
    Carregar no fim do <body>.
 
@@ -77,7 +79,30 @@
     if (e.key === 'Escape' && !app.classList.contains('drawer-closed')) setOpen(false);
   });
 
+  /* ----- Abas do drawer (opcional): botões role="tab" com id "aba-<nome>" ----- */
+  const abas = [...drawer.querySelectorAll('.dw-abas [role="tab"]')];
+  function mostrarAba(nome) {
+    abas.forEach(t => {
+      const ativa = t.id === 'aba-' + nome;
+      t.setAttribute('aria-selected', String(ativa));
+      t.tabIndex = ativa ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !ativa;
+    });
+    drawer.dispatchEvent(new Event('rook:painel'));
+  }
+  abas.forEach((t, i) => {
+    t.addEventListener('click', () => mostrarAba(t.id.replace('aba-', '')));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const outra = abas[(i + d + abas.length) % abas.length];
+      mostrarAba(outra.id.replace('aba-', '')); outra.focus();
+    });
+  });
+
   window.rookDrawer = {
+    mostrarAba,
+    sobreposto: () => overlay.matches,
     abrir: opts => setOpen(true, opts),
     fechar: opts => setOpen(false, opts),
     aberto: () => !app.classList.contains('drawer-closed'),
@@ -102,4 +127,25 @@
     sync();
     clearTimeout(btn._t); btn._t = setTimeout(() => root.classList.remove('theme-switching'), 450);
   });
+})();
+
+/* ----- Seletor Caixa / Competência -----
+   No protótipo muda só o estado visual. A escolha fica em <html data-visao-atual="…">
+   e dispara "rook:visao", para cada tela trocar os números quando existirem. */
+(() => {
+  const root = document.documentElement;
+  const botoes = [...document.querySelectorAll('[data-visao] button')];
+  if (!botoes.length) return;
+  const KEY = 'rook.visao';
+  const aplicar = v => {
+    root.dataset.visaoAtual = v;
+    botoes.forEach(b => b.setAttribute('aria-pressed', String(b.value === v)));
+  };
+  let salvo = null; try { salvo = localStorage.getItem(KEY); } catch {}
+  aplicar(botoes.some(b => b.value === salvo) ? salvo : botoes[0].value);
+  botoes.forEach(b => b.addEventListener('click', () => {
+    aplicar(b.value);
+    try { localStorage.setItem(KEY, b.value); } catch {}
+    root.dispatchEvent(new CustomEvent('rook:visao', { detail: b.value }));
+  }));
 })();

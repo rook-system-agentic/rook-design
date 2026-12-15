@@ -23,7 +23,6 @@
 <link rel="stylesheet" href="../../compartilhado/rook.css">
 <style>
   /* ================= Atenção ================= */
-  .icone { width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
 
   .pagina { padding: 24px 24px 48px; display: flex; flex-direction: column; gap: 40px; }
   .bloco { display: flex; flex-direction: column; gap: 16px; }
@@ -40,10 +39,6 @@
   .cabecalho .tit { flex: 1; min-width: 0; }
   .cabecalho h1 { font-size: 28px; font-weight: 700; }
   .cabecalho .tit p { font-size: 16px; color: var(--cinza-legenda); margin-top: 6px; }
-  .segmentado { display: flex; gap: 4px; padding: 4px; background: var(--expresso); border: 1px solid var(--coffee); border-radius: var(--radius-l); flex-shrink: 0; }
-  .segmentado button { padding: 8px 16px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--cinza-legenda); }
-  .segmentado button:hover { color: var(--cream); }
-  .segmentado button[aria-pressed="true"] { background: var(--rook-orange); color: #fff; font-weight: 600; }
 
   /* Como setembro fechou */
   .topo-fontes { display: flex; align-items: center; gap: 16px; }
@@ -159,19 +154,8 @@
   .acao, .dw-acao { transition: opacity 240ms var(--ease); }
   .feito { opacity: .65; }
 
-  /* Drawer · abas Atenção / Pergunte ao Rook (cenário "Problemas no drawer") */
-  .dw-abas[hidden] { display: none; }
-  .dw-abas { display: flex; background: var(--coffee); border-radius: var(--radius-l); }
-  .dw-abas button { display: flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 10px; border-radius: var(--radius-l); border: 1px solid transparent; font-size: 12px; color: var(--cream); }
-  .dw-abas button:last-child { flex: 1; }
-  .dw-abas button .icone { width: 16px; height: 16px; color: var(--rook-orange); }
-  .dw-abas button[aria-selected="true"] { background: var(--burnt-orange); border-color: var(--rook-orange); color: #FFFAF8; font-weight: 600; }
-  .dw-abas button[aria-selected="true"] .icone { color: #FFFAF8; }
-  .dw-abas button[aria-selected="false"]:hover { background: var(--caixa-interna); }
-  .dw-painel { display: flex; flex-direction: column; gap: 24px; }
-  .dw-painel[hidden] { display: none; }
+  /* Drawer · problemas (cenário "Problemas no drawer"); as abas ficam na base */
   .dw-painel.atencao { gap: 20px; }
-  .dw-intro { font-size: 16px; }
   .dw-lista { display: flex; flex-direction: column; gap: 12px; }
   .dw-card { background: var(--coffee); border: 1px solid transparent; border-radius: var(--radius-l); padding: 14px; cursor: pointer; }
   .dw-card.aberto { border-color: var(--borda-destaque); cursor: default; }
@@ -294,9 +278,9 @@
           <h1>Atenção</h1>
           <p>O que pede sua atenção em setembro de 2026</p>
         </div>
-        <div class="segmentado" role="group" aria-label="Visão">
-          <button type="button" aria-pressed="true">Caixa</button>
-          <button type="button" aria-pressed="false">Competência</button>
+        <div class="segmentado" role="group" aria-label="Visão" data-visao>
+          <button type="button" value="caixa" aria-pressed="true">Caixa</button>
+          <button type="button" value="competencia" aria-pressed="false">Competência</button>
         </div>
       </section>
 
@@ -397,7 +381,7 @@
    Dados da tela Atenção (setembro de 2026) e cenários
    Cenários (barra do protótipo, ?cenario=):
    - um-problema     → 1 problema (Vendas), aberto e sem botão de recolher
-   - tres-problemas  → 3 problemas; só o de maior impacto começa aberto
+   - tres-problemas  → 3 problemas, todos recolhidos ao abrir
    - drawer          → os problemas saem da página e vão para o drawer (aba Atenção)
    ========================================================================= */
 const CENARIO = document.documentElement.dataset.cenario || 'um-problema';
@@ -638,7 +622,7 @@ document.addEventListener('click', e => {
 function irParaProblema(id) {
   if (NO_DRAWER) {
     if (!rookDrawer.aberto()) rookDrawer.abrir({ focus: false });
-    mostrarAba('atencao');
+    rookDrawer.mostrarAba('atencao');
     abrirNoDrawer(id, { destacar: true });
     return;
   }
@@ -662,36 +646,11 @@ function abrirNoDrawer(id, { alternar: toggle = false, destacar: flash = false }
   });
 }
 
-// Abas do drawer
-function mostrarAba(qual) {
-  document.querySelectorAll('.dw-abas [role="tab"]').forEach(t => {
-    const ativa = t.id === 'aba-' + qual;
-    t.setAttribute('aria-selected', String(ativa));
-    t.tabIndex = ativa ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = !ativa;
-  });
-  document.getElementById('drawer').dispatchEvent(new Event('rook:painel'));
-}
-document.querySelectorAll('.dw-abas [role="tab"]').forEach(t => {
-  t.addEventListener('click', () => mostrarAba(t.id.replace('aba-', '')));
-  t.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      const outra = t.id === 'aba-atencao' ? 'pergunte' : 'atencao';
-      mostrarAba(outra); document.getElementById('aba-' + outra).focus();
-    }
-  });
-});
-
 // "Já fiz" risca a ação
 document.addEventListener('change', e => {
   if (!e.target.matches('.ja-fiz input')) return;
   e.target.closest('.acao, .dw-acao').classList.toggle('feito', e.target.checked);
 });
-
-// Segmentado Caixa / Competência (só o estado visual no protótipo)
-document.querySelectorAll('.segmentado button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.segmentado button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-}));
 </script>
 <script src="../../compartilhado/rook.js"></script>
 </body>

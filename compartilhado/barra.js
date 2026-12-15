@@ -15,6 +15,10 @@
    marcado quando ela está aberta. Se várias telas usam o mesmo item, ele
    abre a primeira pronta. Item sem tela mostra o aviso "Em breve".
 
+   LINKS ENTRE TELAS
+   Em qualquer tela, <a href="#" data-tela="id-da-tela"> abre a tela quando ela
+   estiver pronta; antes disso mostra "Em breve". Ex.: as abas de Vendas.
+
    CENÁRIOS
    Cada cenário vira o parâmetro ?cenario=<id> na URL. A tela lê esse valor
    em document.documentElement.dataset.cenario (definido por esta barra antes
@@ -48,6 +52,21 @@ const TELAS = [
       { id: 'drawer', nome: 'Problemas no drawer', figma: '516-1629' },
     ],
   },
+  {
+    grupo: 'Vendas',
+    id: 'vendas-visao-geral',
+    nome: 'Vendas · Visão Geral',
+    menu: 'Vendas',
+    href: 'telas/vendas-visao-geral/index.html',
+    figma: '331-2065',
+  },
+  { grupo: 'Vendas', id: 'vendas-por-periodo', nome: 'Vendas · Por período', menu: 'Vendas' },
+  { grupo: 'Vendas', id: 'vendas-por-turno', nome: 'Vendas · Por Turno', menu: 'Vendas' },
+  { grupo: 'Vendas', id: 'vendas-media-diaria', nome: 'Vendas · Média Diária', menu: 'Vendas' },
+  { grupo: 'Vendas', id: 'vendas-tickets', nome: 'Vendas · Tickets', menu: 'Vendas' },
+  { grupo: 'Vendas', id: 'vendas-categorias', nome: 'Vendas · Categorias', menu: 'Vendas' },
+  { grupo: 'Vendas', id: 'vendas-produtos', nome: 'Vendas · Produtos', menu: 'Vendas' },
+  { grupo: 'Vendas', id: 'vendas-projecoes', nome: 'Vendas · Projeções', menu: 'Vendas' },
   { grupo: 'Dados', id: 'central-certificado', nome: 'Central de Dados · Certificado Digital', menu: 'Central de Dados', figma: '524-6579' },
   { grupo: 'Dados', id: 'central-erp', nome: 'Central de Dados · ERP / PDV', menu: 'Central de Dados', figma: '533-454' },
 ];
@@ -365,6 +384,13 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
       else a.addEventListener('click', e => { e.preventDefault(); aviso(`${item}: em breve`); });
       if (atual?.menu === item) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
+    });
+    // Links entre telas: <a data-tela="id-da-tela">
+    document.querySelectorAll('a[data-tela]').forEach(a => {
+      const tela = TELAS.find(t => t.id === a.dataset.tela);
+      if (tela?.href) a.href = urlDe(tela);
+      else a.addEventListener('click', e => { e.preventDefault(); aviso(`${tela?.nome ?? a.textContent.trim()}: em breve`); });
+      if (tela && tela === atual) a.setAttribute('aria-current', 'page');
     });
   }
 
