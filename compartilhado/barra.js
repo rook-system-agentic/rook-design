@@ -9,6 +9,12 @@
    3. Cadastre a tela em TELAS, abaixo. Sem "href" ela aparece como "Em breve".
    4. Inclua o link da tela em telas/index.html.
 
+   MENU LATERAL
+   "menu" é o texto do item do menu lateral que abre a tela. Com "href"
+   preenchido, o item passa a abrir essa tela em todas as outras e fica
+   marcado quando ela está aberta. Se várias telas usam o mesmo item, ele
+   abre a primeira pronta. Item sem tela mostra o aviso "Em breve".
+
    CENÁRIOS
    Cada cenário vira o parâmetro ?cenario=<id> na URL. A tela lê esse valor
    em document.documentElement.dataset.cenario (definido por esta barra antes
@@ -21,6 +27,7 @@ const TELAS = [
     grupo: 'Visão geral',
     id: 'home',
     nome: 'Home',
+    menu: 'Home',
     href: 'telas/home/index.html',
     figma: '494-221',
     cenarios: [
@@ -41,8 +48,8 @@ const TELAS = [
       { id: 'drawer', nome: 'Problemas no drawer', figma: '516-1629' },
     ],
   },
-  { grupo: 'Dados', id: 'central-certificado', nome: 'Central de Dados · Certificado Digital', figma: '524-6579' },
-  { grupo: 'Dados', id: 'central-erp', nome: 'Central de Dados · ERP / PDV', figma: '533-454' },
+  { grupo: 'Dados', id: 'central-certificado', nome: 'Central de Dados · Certificado Digital', menu: 'Central de Dados', figma: '524-6579' },
+  { grupo: 'Dados', id: 'central-erp', nome: 'Central de Dados · ERP / PDV', menu: 'Central de Dados', figma: '533-454' },
 ];
 
 const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redesign-Rook-System';
@@ -349,6 +356,18 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
     if (e.code === 'KeyB') { e.preventDefault(); setOculta(!oculta); }
   });
 
-  const montar = () => document.body.prepend(host);
+  /* ---------------- Menu lateral: liga cada item à sua tela ---------------- */
+  function ligarMenu() {
+    document.querySelectorAll('.aside .nav a').forEach(a => {
+      const item = a.textContent.trim();
+      const tela = TELAS.find(t => t.menu === item && t.href);
+      if (tela) a.href = urlDe(tela);
+      else a.addEventListener('click', e => { e.preventDefault(); aviso(`${item}: em breve`); });
+      if (atual?.menu === item) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  const montar = () => { document.body.prepend(host); ligarMenu(); };
   document.body ? montar() : document.addEventListener('DOMContentLoaded', montar);
 })();

@@ -204,7 +204,8 @@ a { color: inherit; text-decoration: none; }
 }
 .nav a :is(img,svg) { width: 18px; height: 18px; }
 .nav a:hover { background: var(--surface-nav); color: var(--cream); }
-.nav a[aria-current="page"] { background: var(--surface-nav); color: var(--rook-orange); }
+.nav a { --nav-icone: var(--warm-gray-700); }
+.nav a[aria-current="page"] { background: var(--surface-nav); color: var(--rook-orange); --nav-icone: var(--rook-orange); }
 
 /* ---------- Content ---------- */
 .content { flex: 1; min-width: 0; border-right: 1px solid var(--divider-shell); display: flex; flex-direction: column; }
