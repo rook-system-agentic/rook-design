@@ -39,6 +39,19 @@ const TELAS = [
       { id: 'drawer-fechado', nome: 'Drawer fechado' },
     ],
   },
+  {
+    // Abre pelo widget "Ative o seu Rook" do menu lateral
+    grupo: 'Visão geral',
+    id: 'ative-seu-rook',
+    nome: 'Ative o seu Rook',
+    menu: 'Home',
+    href: 'telas/ative-seu-rook/index.html',
+    figma: '135-194',
+    cenarios: [
+      { id: 'inicio', nome: '0 de 4 concluídas', figma: '135-194' },
+      { id: 'um-concluido', nome: '1 de 4 concluídas', figma: '137-1729' },
+    ],
+  },
   { grupo: 'Visão geral', id: 'hoje', nome: 'Hoje', figma: '458-1705' },
   {
     grupo: 'Visão geral',
