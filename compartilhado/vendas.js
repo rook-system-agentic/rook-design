@@ -149,7 +149,7 @@ function rookAnalise(grafico, itens) {
 function rookPares(seletor) {
   const fixado = () => document.querySelector('[data-mostrar][aria-pressed="true"]');
   document.querySelectorAll(seletor).forEach(card => {
-    const barra = document.querySelector(`.colunas [data-chave="${card.dataset.chave}"]`);
+    const barra = document.querySelector(`:is(.colunas, .partes) [data-chave="${card.dataset.chave}"]`);
     card.addEventListener('pointerenter', () => { if (!fixado()) barra.classList.add('foco'); });
     card.addEventListener('pointerleave', () => { if (!fixado()) barra.classList.remove('foco'); });
   });

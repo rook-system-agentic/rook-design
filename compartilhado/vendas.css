@@ -95,6 +95,17 @@
 .colunas li:last-child .barra:is(:hover, :focus-visible) .dica { transform: none; }
 .colunas:has(.foco) li:not(.foco) { opacity: .3; }
 
+/* Faixa de participação: cada parte recebe --v (largura proporcional) e --cor */
+.partes { display: flex; gap: 2px; list-style: none; height: 40px; }
+.partes li { flex: var(--v) 1 0; min-width: 0; position: relative; background: var(--cor); outline: none; transition: opacity var(--dur) var(--ease); }
+.partes li:first-child { border-radius: var(--radius-m) 0 0 var(--radius-m); }
+.partes li:last-child { border-radius: 0 var(--radius-m) var(--radius-m) 0; }
+.partes li:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+.partes .dica { top: auto; bottom: calc(100% + 8px); transform: translateY(4px); }
+.partes li:nth-last-child(-n+2) .dica { left: auto; right: 0; }
+.partes li:is(:hover, :focus-visible) .dica { opacity: 1; transform: none; }
+.partes:has(.foco) li:not(.foco) { opacity: .3; }
+
 /* Drawer · aba Análise */
 .an-intro p { font-size: 12px; color: var(--warm-gray-400); margin-top: 8px; }
 .an-caixa { background: var(--coffee); border: 1px solid var(--borda-analise); border-radius: var(--radius-l); }
