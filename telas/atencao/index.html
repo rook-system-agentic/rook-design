@@ -598,10 +598,11 @@ if (NO_DRAWER) {
 } else {
   $('[data-problemas-tit]').textContent = TRES ? '3 problemas encontrados em setembro' : '1 problema encontrado em setembro';
   $('[data-problemas-sub]').textContent = TRES
-    ? 'Com 8 ações sugeridas. O de maior impacto aparece aberto; toque nos outros para ver as ações.'
+    ? 'Com 8 ações sugeridas. Toque em um problema para ver as ações.'
     : 'Com 3 ações sugeridas.';
-  // Regra do Card / Problema: com um único problema não há controle de recolher
-  $('[data-problemas]').innerHTML = ATIVOS.map((p, i) => htmlProblema(p, { aberto: i === 0, recolhivel: TRES })).join('');
+  // Regra do Card / Problema: com um único problema ele vem aberto e sem controle de recolher;
+  // com vários, todos começam recolhidos para o usuário ver a lista inteira primeiro.
+  $('[data-problemas]').innerHTML = ATIVOS.map(p => htmlProblema(p, { aberto: !TRES, recolhivel: TRES })).join('');
 }
 
 /* ---------- Interações ---------- */
