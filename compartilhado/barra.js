@@ -48,7 +48,7 @@ const TELAS = [
     href: 'telas/ative-seu-rook/index.html',
     figma: '135-194',
     cenarios: [
-      { id: 'inicio', nome: '0 de 4 concluídas', figma: '135-194' },
+      { id: 'inicio', nome: '0 de 4 concluídas', zera: 'rook.passos', figma: '135-194' },
       { id: 'um-concluido', nome: '1 de 4 concluídas', figma: '137-1729' },
     ],
   },
@@ -179,6 +179,11 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
     return u.href;
   };
   const ir = (tela, cenario) => { location.href = urlDe(tela, cenario); };
+  // Cenário escolhido pelo nome: se tiver "zera", limpa esse progresso guardado na aba
+  const escolher = (tela, cenario) => {
+    if (cenario?.zera) try { sessionStorage.removeItem(cenario.zera); } catch {}
+    ir(tela, cenario);
+  };
 
   /* ---------------- Interface (Shadow DOM, isolada dos estilos da tela) ---------------- */
   const host = document.createElement('rook-prototipo');
@@ -413,10 +418,10 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
   lista.addEventListener('click', e => {
     const b = e.target.closest('[data-ir]'); if (!b) return;
     const t = TELAS.find(x => x.id === b.dataset.ir);
-    ir(t, t.cenarios?.find(c => c.id === b.dataset.c));
+    escolher(t, t.cenarios?.find(c => c.id === b.dataset.c));
   });
   shadow.querySelectorAll('[data-cenario]').forEach(b => b.addEventListener('click', () =>
-    ir(atual, cenarios.find(c => c.id === b.dataset.cenario))));
+    escolher(atual, cenarios.find(c => c.id === b.dataset.cenario))));
   const passo = d => { const s = sequencia[posicao + d]; if (s) ir(s.tela, s.cenario); };
   $('[data-anterior]').addEventListener('click', () => passo(-1));
   $('[data-proxima]').addEventListener('click', () => passo(1));

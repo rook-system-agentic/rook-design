@@ -5,6 +5,7 @@
    - Abas do drawer
    - Seletor Caixa / Competência (data-visao), só na tela de Atenção
    - Troca de tema claro/escuro
+   - Widget "Ative o seu Rook": mostra os passos ativados no protótipo
    Carregar no fim do <body>.
 
    Estado inicial do drawer:
@@ -148,4 +149,23 @@
     aplicar(b.value);
     try { localStorage.setItem(KEY, b.value); } catch {}
   }));
+})();
+
+/* ----- Widget "Ative o seu Rook" -----
+   Começa zerado e mostra só os passos que a pessoa ativou nesta aba. A tela
+   Ative o seu Rook informa o total em <html data-passos> e avisa com "rook:passos". */
+(() => {
+  const widget = document.querySelector('.setup');
+  if (!widget) return;
+  const mostrar = () => {
+    let salvos = '';
+    try { salvos = sessionStorage.getItem('rook.passos') || ''; } catch {}
+    const n = Number(document.documentElement.dataset.passos ?? salvos.split(',').filter(Boolean).length);
+    widget.querySelector('.count').textContent = `${n} de 4 concluídas`;
+    widget.querySelector('.tag span').textContent = n === 4 ? 'Configuração concluída' : 'Configuração pendente';
+    widget.querySelectorAll('.progress i').forEach((i, p) => i.classList.toggle('on', p < n));
+  };
+  addEventListener('rook:passos', mostrar);
+  addEventListener('pageshow', e => { if (e.persisted) mostrar(); });   // botão Voltar do navegador
+  mostrar();
 })();

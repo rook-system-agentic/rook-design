@@ -185,8 +185,8 @@
     <a class="panel setup" href="#" data-tela="ative-seu-rook">
       <span class="tag"><span>Configuração pendente</span></span>
       <span class="title">Ative o seu Rook</span>
-      <span class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
-      <span class="count">1 de 4 concluídas</span>
+      <span class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="count">0 de 4 concluídas</span>
     </a>
 
     <nav aria-label="Navegação" style="display:flex;flex-direction:column;gap:24px">
@@ -526,19 +526,24 @@
 </div>
 
 <script>
-/* Passos concluídos. O cenário (barra do protótipo) define o ponto de partida e
-   os modais avançam a partir dele. Recarregar a tela volta ao cenário. */
+/* Passos concluídos. Os que a pessoa ativa ficam guardados enquanto a aba estiver
+   aberta (só o nome do passo, nunca o que foi digitado) e aparecem no widget do menu
+   em todas as telas. O cenário "1 de 4" só acrescenta o passo 1 nesta tela.
+   Escolher o cenário "0 de 4" na barra do protótipo zera tudo. */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const PASSOS = ['certificado', 'banco', 'erp', 'equipe'];
-const feitos = new Set(document.documentElement.dataset.cenario === 'um-concluido' ? ['certificado'] : []);
+const ativados = new Set();
+try { (sessionStorage.getItem('rook.passos') || '').split(',').filter(p => PASSOS.includes(p)).forEach(p => ativados.add(p)); } catch {}
+const feitos = new Set(ativados);
+if (document.documentElement.dataset.cenario === 'um-concluido') feitos.add('certificado');
 
 function mostrarPassos() {
   const n = feitos.size;
   $('[data-etapas]').textContent = `${n} de 4 etapas concluídas`;
-  $('.setup .count').textContent = `${n} de 4 concluídas`;
-  $('.setup .tag span').textContent = n === 4 ? 'Configuração concluída' : 'Configuração pendente';
-  $$('.setup .progress i').forEach((i, p) => i.classList.toggle('on', p < n));
+  // O widget do menu é atualizado pelo rook.js
+  document.documentElement.dataset.passos = n;
+  dispatchEvent(new Event('rook:passos'));
   $$('.passo').forEach((el, p) => {
     const botao = $('button', el);
     if (botao && feitos.has(PASSOS[p])) botao.outerHTML = '<span class="feito" tabindex="-1"><img src="assets/concluido.svg" alt="">Concluído</span>';
@@ -569,7 +574,8 @@ function fecharModal() {
   escolherArquivo(false); escolherBanco(null); filtrarBancos(''); editar(null); listarEquipe();
 }
 function concluir(passo) {
-  feitos.add(passo);
+  feitos.add(passo); ativados.add(passo);
+  try { sessionStorage.setItem('rook.passos', [...ativados].join()); } catch {}
   mostrarPassos();
   fecharModal();
   $$('.passo')[PASSOS.indexOf(passo)].querySelector('.feito').focus();
