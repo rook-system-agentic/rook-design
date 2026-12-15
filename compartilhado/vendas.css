@@ -1,0 +1,88 @@
+/* =========================================================================
+   Rook · estilos comuns das telas de Vendas (topo, gráfico, tabela, Análise)
+   Carregar depois de rook.css.
+   ========================================================================= */
+.topo { position: relative; padding: 32px 24px 16px; display: flex; flex-direction: column; gap: 40px; }
+.topo::before { content: ""; position: absolute; inset: 0; background: url(assets/vendas-topo.jpg) center / cover; pointer-events: none; }
+:root[data-theme="light"] .topo::before { filter: invert(1) hue-rotate(180deg); mix-blend-mode: multiply; opacity: .55; }
+.topo > * { position: relative; }
+.topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.topo h1 { font-size: 28px; font-weight: 700; }
+.topo p { font-size: 16px; margin-top: 10px; }
+
+.corpo { padding: 16px 24px 48px; display: flex; flex-direction: column; gap: 16px; }
+.kpi-icon { color: var(--rook-orange); }
+.kpi { transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.kpi.foco { border-color: var(--rook-orange); box-shadow: 0 0 0 3px rgba(252,80,1,.16); }
+
+/* Evolução do Faturamento */
+.evolucao { padding: 24px; }
+.evolucao h2 { font-size: 18px; font-weight: 700; }
+.grafico { position: relative; margin-top: 32px; height: 163px; }
+.grafico svg { display: block; width: 100%; height: 100%; overflow: visible; outline: none; border-radius: var(--radius-m); }
+.grafico svg:focus-visible { outline: 2px solid var(--rook-orange); outline-offset: 6px; }
+.grafico text { font-size: 12px; fill: var(--cream); }
+.grade { stroke: var(--grade-grafico); stroke-width: 1; shape-rendering: crispEdges; }
+.linha-ticket { fill: none; stroke: var(--cream); stroke-width: 1; stroke-dasharray: 6 4; }
+.mira, .ponto, .trecho { opacity: 0; transition: opacity 160ms var(--ease); pointer-events: none; }
+.mira { stroke: var(--cinza-legenda); stroke-width: 1; }
+.ponto { fill: var(--rook-orange); stroke: var(--expresso); stroke-width: 2; }
+.ponto-ticket { fill: var(--cream); }
+.trecho { fill: var(--rook-orange); }
+.grafico.lendo :is(.mira,.ponto) { opacity: 1; }
+.grafico.com-trecho .trecho { opacity: .12; }
+.dica {
+  position: absolute; top: 0; left: 0; pointer-events: none; z-index: 2; white-space: nowrap;
+  padding: 8px 12px; border-radius: var(--radius-m); background: var(--caixa-interna); border: 1px solid var(--borda-destaque);
+  box-shadow: var(--shadow-fab); opacity: 0; transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+.grafico.lendo .dica { opacity: 1; }
+.dica b { display: block; font-size: 14px; font-weight: 600; }
+.dica span { display: block; font-size: 11px; color: var(--warm-gray-400); margin-top: 2px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.legenda { display: flex; justify-content: center; gap: 24px; margin-top: 32px; font-size: 10px; }
+.legenda span { display: flex; align-items: center; gap: 4px; }
+.legenda .bola { width: 8px; height: 8px; border-radius: 50%; background: var(--rook-orange); }
+.legenda .traco { width: 12px; border-top: 1px dashed var(--cream); }
+
+/* Filtro em pílulas (Diário / Semanal / Mensal) */
+.pilulas { align-self: flex-start; display: flex; padding: 4px; }
+.pilulas button { padding: 6px 12px; border-radius: 62px; font-size: 12px; color: var(--warm-gray-400); }
+.pilulas button:hover { color: var(--cream); background: var(--coffee); }
+.pilulas button[aria-pressed="true"] { background: var(--rook-orange); color: #FFFAF8; font-weight: 500; }
+
+/* Tabela de detalhamento */
+.detalhe { padding: 16px 0; }
+.detalhe-tit { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.detalhe-tit h2 { font-size: 18px; font-weight: 700; }
+.tabela { padding: 6px 0; overflow-x: auto; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.tabela.foco { border-color: var(--rook-orange); box-shadow: 0 0 0 3px rgba(252,80,1,.16); }
+.tabela table { width: 100%; min-width: 880px; table-layout: fixed; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.tabela :is(th, td) { padding: 12px 0; text-align: right; font-weight: 400; white-space: nowrap; }
+.tabela thead th { font-weight: 700; }
+.tabela tr > :first-child { text-align: left; padding-left: 16px; }
+.tabela tr > :last-child { padding-right: 16px; }
+.tabela tbody tr { transition: background-color var(--dur) var(--ease); }
+.tabela tbody tr:hover { background: var(--caixa-interna); }
+.var { margin-left: 4px; font-size: 10px; font-weight: 600; }
+.var.sobe { color: var(--verde-saudavel); }
+.var.desce { color: var(--burnt-orange); }
+
+/* Drawer · aba Análise */
+.an-intro p { font-size: 12px; color: var(--warm-gray-400); margin-top: 8px; }
+.an-caixa { background: var(--coffee); border: 1px solid var(--borda-analise); border-radius: var(--radius-l); }
+.an-resumo { padding: 12px; font-size: 12px; }
+.an-resumo ul { margin-top: 8px; padding-left: 18px; line-height: 20px; }
+.an-lista { list-style: none; overflow: hidden; border-radius: 16px; flex-shrink: 0; }
+.an-lista li + li { border-top: 1px solid var(--divisor-analise); }
+.an-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; text-align: left; font-size: 12px; }
+.an-item:hover, .an-item[aria-pressed="true"] { background: var(--caixa-interna); }
+.an-item:focus-visible { outline: 2px solid var(--rook-orange); outline-offset: -2px; border-radius: 16px; }
+.an-item .icone { width: 16px; height: 16px; color: var(--rook-orange); transition: transform var(--dur) var(--ease); }
+.an-item:hover .icone { transform: translateX(3px); }
+.an-item b { display: block; font-weight: 700; }
+.an-item span span { display: block; margin-top: 4px; color: var(--warm-gray-400); }
+
+@media (max-width: 900px) { .topo-linha { flex-wrap: wrap; } }
+@media (max-width: 560px) { .kpis.four { grid-template-columns: 1fr; } }

@@ -60,7 +60,14 @@ const TELAS = [
     href: 'telas/vendas-visao-geral/index.html',
     figma: '331-2065',
   },
-  { grupo: 'Vendas', id: 'vendas-por-periodo', nome: 'Vendas · Por período', menu: 'Vendas' },
+  {
+    grupo: 'Vendas',
+    id: 'vendas-por-periodo',
+    nome: 'Vendas · Por período',
+    menu: 'Vendas',
+    href: 'telas/vendas-por-periodo/index.html',
+    figma: '336-2284',
+  },
   { grupo: 'Vendas', id: 'vendas-por-turno', nome: 'Vendas · Por Turno', menu: 'Vendas' },
   { grupo: 'Vendas', id: 'vendas-media-diaria', nome: 'Vendas · Média Diária', menu: 'Vendas' },
   { grupo: 'Vendas', id: 'vendas-tickets', nome: 'Vendas · Tickets', menu: 'Vendas' },
@@ -385,6 +392,9 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
       if (atual?.menu === item) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    // Opções ainda não desenhadas: <button data-em-breve>
+    document.querySelectorAll('[data-em-breve]').forEach(el =>
+      el.addEventListener('click', () => aviso(`${el.textContent.trim()}: em breve`)));
     // Links entre telas: <a data-tela="id-da-tela">
     document.querySelectorAll('a[data-tela]').forEach(a => {
       const tela = TELAS.find(t => t.id === a.dataset.tela);
