@@ -144,6 +144,17 @@ function rookAnalise(grafico, itens) {
   }));
 }
 
+/* Passar o mouse num card (seletor) destaca a barra de mesmo data-chave,
+   sem mexer no que foi fixado pela Análise */
+function rookPares(seletor) {
+  const fixado = () => document.querySelector('[data-mostrar][aria-pressed="true"]');
+  document.querySelectorAll(seletor).forEach(card => {
+    const barra = document.querySelector(`.colunas [data-chave="${card.dataset.chave}"]`);
+    card.addEventListener('pointerenter', () => { if (!fixado()) barra.classList.add('foco'); });
+    card.addEventListener('pointerleave', () => { if (!fixado()) barra.classList.remove('foco'); });
+  });
+}
+
 /* "Explore mais" e sugestões levam a pergunta para o campo */
 document.querySelectorAll('.drawer .suggestions button').forEach(b => b.addEventListener('click', () => {
   rookDrawer.mostrarAba('pergunte');

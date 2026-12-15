@@ -21,6 +21,7 @@
   /* ================= Vendas · Por Turno ================= */
   :root { --turno-cafe: #B43B01; --turno-almoco: #0F9D59; --turno-jantar: #F2792C; }
   .cafe { --cor: var(--turno-cafe); } .almoco { --cor: var(--turno-almoco); } .jantar { --cor: var(--turno-jantar); }
+  .barras { --max: 140; --plot: 131px; --recuo: 71px; }
   .nome-turno { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--texto-forte); }
   .nome-turno::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cor); flex-shrink: 0; }
 
@@ -36,23 +37,6 @@
   .turno dl { display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px; font-size: 12px; }
   .turno dl > :last-child { min-width: 82px; }
   .turno dd { margin-top: 4px; font-weight: 700; }
-
-  /* Barras: a altura vem de --v (em mil R$) sobre o topo do eixo, 140 mil */
-  .barras { position: relative; margin-top: 32px; height: 202px; font-size: 12px; }
-  .eixo { position: absolute; left: 0; right: 0; height: 131px; top: 7px; }
-  .eixo span { position: absolute; left: 0; right: 0; bottom: calc(var(--m) / 140 * 100%); border-top: 1px solid var(--grade-grafico); margin-left: 71px; }
-  .eixo span::before { content: attr(data-r); position: absolute; right: 100%; top: -8px; margin-right: 24px; white-space: nowrap; }
-  .colunas { position: absolute; inset: 7px 0 0 71px; display: flex; justify-content: space-between; list-style: none; text-align: center; font-size: 10px; font-weight: 500; }
-  .colunas li { width: 78px; transition: opacity var(--dur) var(--ease); }
-  .barra { display: flex; align-items: flex-end; justify-content: center; height: 131px; position: relative; outline: none; }
-  .barra i { width: 65px; height: calc(var(--v) / 140 * 100%); background: var(--cor); border-radius: 3px 3px 0 0; }
-  .barra:focus-visible i { outline: 2px solid var(--cream); outline-offset: 2px; }
-  .colunas b, .colunas span.mom, .colunas span.yoy { display: block; margin-top: 8px; white-space: nowrap; }
-  .colunas b { font-weight: 600; }
-  .mom { color: var(--rook-orange); } .yoy { color: var(--verde-saudavel); }
-  .barra .dica { top: auto; left: 50%; bottom: calc(var(--v) / 140 * 100% + 8px); transform: translate(-50%, 4px); text-align: left; font-weight: 400; }
-  .barra:is(:hover, :focus-visible) .dica { opacity: 1; transform: translate(-50%, 0); }
-  .colunas:has(.foco) li:not(.foco) { opacity: .3; }
 
   @media (max-width: 900px) { .turnos { grid-template-columns: 1fr; } }
 </style>
@@ -186,19 +170,19 @@
           <div class="barras">
             <div class="eixo" aria-hidden="true"><span style="--m:140" data-r="R$ 140k"></span><span style="--m:105" data-r="R$ 105k"></span><span style="--m:70" data-r="R$ 70k"></span><span style="--m:35" data-r="R$ 35k"></span><span style="--m:0" data-r="R$ 0"></span></div>
             <ul class="colunas">
-            <li class="cafe" data-turno="cafe">
+            <li class="cafe" data-chave="cafe">
               <div class="barra" style="--v:8.4" tabindex="0" role="img" aria-label="Café da manhã: R$ 8,4 mil, 4% do total"><i></i><div class="dica"><b>R$ 8,4 mil</b><span>4% do total</span></div></div>
               <b>Café da manhã</b>
               <span class="mom" title="Em relação ao mês anterior">MoM -3,81%</span>
               <span class="yoy" title="Em relação ao mesmo mês do ano anterior">YoY +24,11%</span>
             </li>
-            <li class="almoco" data-turno="almoco">
+            <li class="almoco" data-chave="almoco">
               <div class="barra" style="--v:121.8" tabindex="0" role="img" aria-label="Almoço: R$ 121,8 mil, 58% do total"><i></i><div class="dica"><b>R$ 121,8 mil</b><span>58% do total</span></div></div>
               <b>Almoço</b>
               <span class="mom" title="Em relação ao mês anterior">MoM -3,81%</span>
               <span class="yoy" title="Em relação ao mesmo mês do ano anterior">YoY +24,11%</span>
             </li>
-            <li class="jantar" data-turno="jantar">
+            <li class="jantar" data-chave="jantar">
               <div class="barra" style="--v:79.8" tabindex="0" role="img" aria-label="Jantar: R$ 79,8 mil, 38% do total"><i></i><div class="dica"><b>R$ 79,8 mil</b><span>38% do total</span></div></div>
               <b>Jantar</b>
               <span class="mom" title="Em relação ao mês anterior">MoM -3,81%</span>
@@ -210,7 +194,7 @@
 
         <!-- Em ordem de receita. Passar o mouse num card destaca a barra dele -->
         <section class="turnos-lista" aria-label="Turnos">
-          <article class="card turno" id="turno-almoco" data-turno="almoco">
+          <article class="card turno" id="turno-almoco" data-chave="almoco">
             <h3 class="nome-turno almoco" style="font-weight:400">Almoço (11:00 - 16:00)</h3>
             <dl>
               <div><dt>Receita</dt><dd>R$ 121.800,02</dd></div>
@@ -218,7 +202,7 @@
               <div><dt>Ticket Médio</dt><dd>R$ 4.060,00</dd></div>
             </dl>
           </article>
-          <article class="card turno" id="turno-jantar" data-turno="jantar">
+          <article class="card turno" id="turno-jantar" data-chave="jantar">
             <h3 class="nome-turno jantar" style="font-weight:400">Jantar (16:00 - 23:00)</h3>
             <dl>
               <div><dt>Receita</dt><dd>R$ 79.799,99</dd></div>
@@ -226,7 +210,7 @@
               <div><dt>Ticket Médio</dt><dd>R$ 2.660,00</dd></div>
             </dl>
           </article>
-          <article class="card turno" id="turno-cafe" data-turno="cafe">
+          <article class="card turno" id="turno-cafe" data-chave="cafe">
             <h3 class="nome-turno cafe" style="font-weight:400">Café da manhã (07:00 - 11:00)</h3>
             <dl>
               <div><dt>Receita</dt><dd>R$ 8.399,99</dd></div>
@@ -323,15 +307,9 @@
 <script>
 // Análise: cada leitura destaca o card e a barra do turno
 rookAnalise(null, Object.fromEntries(['almoco', 'jantar', 'cafe'].map(t =>
-  [t, { foco: [`#turno-${t}`, `.colunas [data-turno="${t}"]`] }])));
+  [t, { foco: [`#turno-${t}`, `.colunas [data-chave="${t}"]`] }])));
 
-// Passar o mouse num card destaca a barra (sem mexer no que foi fixado pela Análise)
-document.querySelectorAll('.turno').forEach(card => {
-  const barra = document.querySelector(`.colunas [data-turno="${card.dataset.turno}"]`);
-  const fixado = () => document.querySelector('[data-mostrar][aria-pressed="true"]');
-  card.addEventListener('pointerenter', () => { if (!fixado()) barra.classList.add('foco'); });
-  card.addEventListener('pointerleave', () => { if (!fixado()) barra.classList.remove('foco'); });
-});
+rookPares('.turno');
 </script>
 <script src="../../compartilhado/rook.js"></script>
 </body>

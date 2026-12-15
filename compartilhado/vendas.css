@@ -41,7 +41,7 @@
 .dica span { display: block; font-size: 11px; color: var(--warm-gray-400); margin-top: 2px; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.legenda { display: flex; justify-content: center; gap: 24px; margin-top: 32px; font-size: 10px; }
+.legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; white-space: nowrap; margin-top: 32px; font-size: 10px; }
 .legenda span { display: flex; align-items: center; gap: 4px; }
 .legenda .bola { width: 8px; height: 8px; border-radius: 50%; background: var(--rook-orange); }
 .legenda .traco { width: 12px; border-top: 1px dashed var(--cream); }
@@ -57,7 +57,7 @@
 .detalhe-tit { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .detalhe-tit h2 { font-size: 18px; font-weight: 700; }
 .tabela { padding: 6px 0; overflow-x: auto; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
-.tabela.foco, .turno.foco { border-color: var(--rook-orange); box-shadow: 0 0 0 3px rgba(252,80,1,.16); }
+.tabela.foco, .turno.foco, .linha-dia.foco { border-color: var(--rook-orange); box-shadow: 0 0 0 3px rgba(252,80,1,.16); }
 .tabela table { width: 100%; min-width: 880px; table-layout: fixed; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
 .tabela :is(th, td) { padding: 12px 0; text-align: right; font-weight: 400; white-space: nowrap; }
 .tabela thead th { font-weight: 700; }
@@ -68,6 +68,30 @@
 .var { margin-left: 4px; font-size: 10px; font-weight: 600; }
 .var.sobe { color: var(--verde-saudavel); }
 .var.desce { color: var(--burnt-orange); }
+
+/* Gráfico de barras. Na tela: .barras { --max (topo do eixo); --plot (altura); --recuo (espaço dos rótulos) }
+   Cada barra recebe --v (valor) e --cor. */
+.barras { position: relative; margin-top: 32px; font-size: 12px; }
+.eixo { position: absolute; left: var(--recuo); right: 0; top: 7px; height: var(--plot); }
+.eixo span { position: absolute; left: 0; right: 0; bottom: calc(var(--m) / var(--max) * 100%); border-top: 1px solid var(--grade-grafico); }
+.eixo span::before { content: attr(data-r); position: absolute; right: 100%; top: -8px; margin-right: 24px; white-space: nowrap; }
+.eixo .media { border-top: 1px dashed var(--warm-gray-400); z-index: 1; }
+.colunas { position: relative; margin-left: var(--recuo); padding-top: 7px; display: flex; justify-content: space-between; list-style: none; text-align: center; font-size: 10px; font-weight: 500; }
+.colunas li { flex: 1 1 0; min-width: 0; max-width: 78px; transition: opacity var(--dur) var(--ease); }
+.barra { display: flex; align-items: flex-end; justify-content: center; height: var(--plot); position: relative; outline: none; }
+.barra i { width: min(65px, 84%); height: calc(var(--v) / var(--max) * 100%); background: var(--cor); border-radius: 3px 3px 0 0; }
+.barra:focus-visible i { outline: 2px solid var(--cream); outline-offset: 2px; }
+.colunas b, .colunas span:is(.mom, .yoy) { display: block; margin-top: 8px; white-space: nowrap; }
+.colunas li > b { font-weight: 600; }
+.mom { color: var(--rook-orange); }
+.yoy { color: var(--verde-saudavel); }
+.barra .dica { top: auto; left: 50%; bottom: calc(var(--v) / var(--max) * 100% + 8px); transform: translate(-50%, 4px); text-align: left; font-weight: 400; }
+.barra .dica b { margin: 0; }
+.barra:is(:hover, :focus-visible) .dica { opacity: 1; transform: translate(-50%, 0); }
+/* A última barra abre a dica para a esquerda, para não passar da tela */
+.colunas li:last-child .dica { left: auto; right: 0; transform: translateY(4px); }
+.colunas li:last-child .barra:is(:hover, :focus-visible) .dica { transform: none; }
+.colunas:has(.foco) li:not(.foco) { opacity: .3; }
 
 /* Drawer · aba Análise */
 .an-intro p { font-size: 12px; color: var(--warm-gray-400); margin-top: 8px; }
