@@ -3,6 +3,8 @@
   Tela: Ative o seu Rook (conexões iniciais)
   Figma: https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redesign-Rook-System?node-id=135-194
   Cenário "1 de 4 concluídas": node-id=137-1729
+  Modais: passo 1 (138-2388), passo 2 (220-3143, 220-3207, 220-3286, 223-3354),
+  passo 3 (216-3048, 140-2505, 140-2679) e passo 4 (140-2774)
   A faixa de atenção segue o padrão das telas novas (ainda não está neste
   quadro do Figma).
 -->
@@ -47,6 +49,115 @@
     .passo { flex-direction: column; align-items: stretch; gap: 20px; padding: 28px 0; }
     .passo h2 { font-size: 20px; }
     .passo .btn-primary, .feito { width: 100%; }
+  }
+
+  /* ================= Modais dos passos =================
+     Ficam abaixo da barra do protótipo, que continua clicável. */
+  :root { --campo: #251F1C; --campo-dica: #8F837C; }
+  :root[data-theme="light"] { --campo: #F5EEE9; --campo-dica: #7D7069; }
+  .modais { position: fixed; inset: var(--proto-h, 0px) 0 0; z-index: 60; overflow-y: auto; padding: 24px 16px; background: var(--scrim); display: grid; grid-template-columns: minmax(0, 1fr); opacity: 0; visibility: hidden; transition: opacity var(--dur) var(--ease), visibility var(--dur); }
+  .modais.aberto { opacity: 1; visibility: visible; transition: opacity var(--dur) var(--ease), visibility 0s; }
+  .modal { width: 100%; max-width: 640px; margin: auto; padding: 32px; display: flex; flex-direction: column; gap: 32px; background: var(--expresso); border: 1px solid var(--borda-destaque); border-radius: 24px; box-shadow: var(--shadow-fab); outline: none; }
+  .modais [hidden] { display: none !important; }
+  .modal.largo { max-width: 814px; gap: 24px; }
+  .modal h2 { font-size: 24px; font-weight: 700; }
+  .modal h2 + p { margin-top: 8px; font-size: 14px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .modal:not([hidden]) { animation: modal-entra var(--dur) var(--ease); }
+    @keyframes modal-entra { from { opacity: 0; transform: translateY(12px); } }
+  }
+
+  .campos { display: flex; flex-direction: column; gap: 24px; }
+  .campo { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .campo > :is(label, .rotulo) { font-size: 14px; font-weight: 500; }
+  .caixa { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 52px; padding: 0 24px; background: var(--campo); border: 1px solid transparent; border-radius: var(--radius-l); font-size: 14px; font-weight: 500; transition: border-color var(--dur) var(--ease); }
+  .caixa:hover { border-color: var(--borda-destaque); }
+  .caixa:focus-within, button.caixa:focus-visible { border-color: var(--rook-orange); outline: none; }
+  .caixa :is(input, select) { flex: 1; min-width: 0; align-self: stretch; font: inherit; color: var(--cream); background: none; border: 0; outline: none; appearance: none; }
+  .caixa select { margin: 0 -24px; padding: 0 56px 0 24px; cursor: pointer; }
+  .caixa select:invalid { color: var(--campo-dica); }
+  .caixa option { color: #1B120F; background: #fff; }
+  .caixa select + img { position: absolute; right: 24px; pointer-events: none; }
+  .caixa ::placeholder { color: var(--campo-dica); opacity: 1; }
+  .caixa.arquivo { justify-content: center; color: var(--rook-orange); }
+  .caixa.arquivo.pronto { color: var(--cream); }
+  .erro { display: none; margin-top: -4px; font-size: 12px; color: var(--salmao); }
+  :root[data-theme="light"] .erro { color: #B3261E; }
+  .invalido .erro { display: block; }
+  .invalido .caixa { border-color: var(--salmao); }
+
+  .acoes-modal { display: flex; gap: 24px; }
+  .btn-modal { height: 52px; padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: var(--radius-l); font-size: 16px; font-weight: 600; white-space: nowrap; }
+  .btn-modal.principal { flex: 1; background: var(--rook-orange); color: #FFFAF8; }
+  .btn-modal.principal:hover { background: var(--orange-cta); }
+  .btn-modal.secundario { width: 220px; background: var(--coffee); color: var(--off-white); }
+  .btn-modal.secundario:hover { background: var(--caixa-interna); }
+  .btn-modal:active { transform: scale(.98); }
+  .btn-modal[disabled] { opacity: .5; cursor: default; }
+  .aviso-teste { margin: -12px 0; font-size: 12px; color: var(--warm-gray-400); }
+
+  .largo .aviso-teste { margin: -8px 0 0; }
+
+  .quadros { display: flex; gap: 16px; }
+  .quadro { flex: 1; padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--coffee); border-radius: var(--radius-l); font-size: 12px; }
+  .quadro b { font-size: 13px; }
+  .modal .destrava { margin: 0; }
+  .elo { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 12px; font-weight: 500; color: var(--rook-orange); }
+  .elo:hover, .termos button:hover { text-decoration: underline; }
+  .termos { font-size: 14px; }
+  .termos button { font: inherit; color: var(--rook-orange); }
+
+  .bancos { display: grid; grid-template-columns: repeat(6, 64px); justify-content: space-between; gap: 16px; }
+  .banco { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; background: #FDEDE5; transition: opacity var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .banco img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .banco:hover, .banco:focus-visible { box-shadow: 0 0 0 3px var(--borda-destaque); outline: none; }
+  .bancos.com-escolha .banco:not([aria-pressed="true"]) { opacity: .2; }
+  .bancos.com-escolha .banco:not([aria-pressed="true"]):is(:hover, :focus-visible) { opacity: .7; }
+  .sem-banco { font-size: 14px; color: var(--warm-gray-400); }
+
+  .sincronia { padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; background: var(--campo); border-radius: var(--radius-l); font-size: 11px; }
+  .sincronia .selo-cinza { padding: 4px 8px; border-radius: var(--radius-s); background: var(--selo-neutro-bg); color: var(--warm-gray-400); font-weight: 600; }
+  .sincronia h3 { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; }
+  :root[data-theme="light"] .sincronia h3 img { filter: brightness(0); }
+  .sincronia dl { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; align-items: center; }
+  .sincronia dt { font-weight: 600; }
+
+  .modal.sucesso { align-items: center; text-align: center; }
+  .sucesso .selo-ok { display: inline-grid; place-items: center; width: 58px; height: 58px; border-radius: 50px; background: var(--coffee); border: 1px solid var(--rook-orange); }
+  .sucesso .olho { margin-top: 10px; font-size: 10px; letter-spacing: 3px; }
+  .sucesso h2 { margin-top: 10px; }
+  .sucesso h2 + p { margin-top: 10px; color: var(--warm-gray-400); }
+  .sucesso .btn-modal { flex: none; }
+
+  .novo-colab { display: grid; grid-template-columns: 176px 1fr; gap: 12px; align-items: start; }
+  .modal .adicionar { width: 194px; height: 49px; justify-content: center; background: var(--rook-orange); border-radius: var(--radius-l); font-size: 14px; }
+  .modal .adicionar img { width: 12px; height: 12px; }
+  .modal .adicionar:hover { background: var(--orange-cta); }
+  .colabs { padding-top: 24px; border-top: 1px solid var(--divisor-analise); }
+  .colabs > p { font-size: 14px; }
+  .colabs .rola { margin-top: 24px; overflow-x: auto; }
+  .colabs table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 11px; text-align: left; }
+  .colabs :is(th, td) { padding: 8px; height: 46px; }
+  .colabs th { font-weight: 700; height: auto; }
+  .colabs td:first-child { width: 22%; }
+  .colabs td:last-child { white-space: nowrap; }
+  .colabs td button { padding: 8px; margin: -8px 0 -8px -8px; border-radius: var(--radius-m); }
+  .colabs td button + button { margin-left: 8px; }
+  .colabs td button:hover { background: var(--coffee); }
+  .colabs td img { display: block; }
+
+  @media (max-width: 700px) {
+    .modal { padding: 24px 20px; gap: 24px; border-radius: 20px; }
+    .modal h2 { font-size: 20px; }
+    .caixa { padding: 0 16px; }
+    .caixa select { margin: 0 -16px; padding: 0 48px 0 16px; }
+    .caixa select + img { right: 16px; }
+    .quadros { flex-direction: column; }
+    .acoes-modal { gap: 12px; }
+    .btn-modal { padding: 0 16px; font-size: 14px; }
+    .btn-modal.secundario { width: auto; }
+    .bancos { grid-template-columns: repeat(3, 64px); justify-content: space-around; }
+    .novo-colab { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -155,7 +266,7 @@
             <p class="desc">Suas notas fiscais são importadas direto da SEFAZ, e calculamos automaticamente CMV, compras e impostos.</p>
             <p class="destrava"><img src="assets/destrava.svg" alt=""><span><b>Destrava:</b> captação automática de notas → CMV, compras e impostos calculados sozinhos.</span></p>
           </div>
-          <button class="btn-primary" type="button" data-em-breve><img src="assets/enviar.svg" alt="">Enviar certificado</button>
+          <button class="btn-primary" type="button" aria-haspopup="dialog" data-modal-abrir="certificado"><img src="assets/enviar.svg" alt="">Enviar certificado</button>
         </li>
         <li class="passo">
           <div class="txt">
@@ -164,7 +275,7 @@
             <p class="desc">Conexão oficial via Open Finance (Banco Central). Você escolhe o banco na próxima tela e confirma no app do seu banco.</p>
             <p class="destrava"><img src="assets/destrava.svg" alt=""><span><b>Destrava:</b> receita de caixa, despesas e endividamento entrando sozinhos no Resultado — o dinheiro de verdade, não só o fiscal.</span></p>
           </div>
-          <button class="btn-primary" type="button" data-em-breve><img src="assets/banco.svg" alt="">Conectar banco</button>
+          <button class="btn-primary" type="button" aria-haspopup="dialog" data-modal-abrir="banco-termos"><img src="assets/banco.svg" alt="">Conectar banco</button>
         </li>
         <li class="passo">
           <div class="txt">
@@ -173,7 +284,7 @@
             <p class="desc">Traga as vendas do seu sistema (Omie, Saipos, Colibri, ContaAzul…) para cruzar venda a venda com o fiscal.</p>
             <p class="destrava"><img src="assets/destrava.svg" alt=""><span><b>Destrava:</b> vendas do seu ERP/PDV cruzadas venda a venda com as notas — conferência automática de quebra.</span></p>
           </div>
-          <button class="btn-primary" type="button" data-em-breve><img src="assets/erp.svg" alt="">Conectar ERP</button>
+          <button class="btn-primary" type="button" aria-haspopup="dialog" data-modal-abrir="erp"><img src="assets/erp.svg" alt="">Conectar ERP</button>
         </li>
         <li class="passo">
           <div class="txt">
@@ -182,7 +293,7 @@
             <p class="desc">Com nome e CPF, buscamos os dados no eSocial e incluímos automaticamente os custos de pessoal no seu resultado, sem precisar de planilhas.</p>
             <p class="destrava"><img src="assets/destrava.svg" alt=""><span><b>Destrava:</b> folha captada do eSocial → custo de pessoal no Resultado, sem planilha.</span></p>
           </div>
-          <button class="btn-primary" type="button" data-em-breve><img src="assets/equipe.svg" alt="">Cadastrar equipe</button>
+          <button class="btn-primary" type="button" aria-haspopup="dialog" data-modal-abrir="equipe"><img src="assets/equipe.svg" alt="">Cadastrar equipe</button>
         </li>
       </ol>
     </div>
@@ -226,15 +337,387 @@
   </button>
 </div>
 
+<!-- ========== Modais dos passos ========== -->
+<div class="modais" data-modais>
+    <form class="modal" id="modal-certificado" data-modal="certificado" role="dialog" aria-modal="true" aria-labelledby="tit-certificado" tabindex="-1" novalidate hidden>
+      <div>
+        <h2 id="tit-certificado">Certificado Digital A1</h2>
+        <p>Uma conexão para importar notas da SEFAZ e do Portal Nacional</p>
+      </div>
+      <div class="campos">
+        <div class="campo" data-obrigatorio>
+          <span class="rotulo">Arquivo do certificado (.pfx)</span>
+          <button class="caixa arquivo" type="button" data-arquivo><img src="assets/selecionar.svg" alt=""><span>Clique para selecionar o arquivo .pfx</span></button>
+          <p class="erro">Selecione o arquivo do certificado.</p>
+        </div>
+        <div class="campo">
+          <label for="cert-nome">Nome do certificado (opcional)</label>
+          <div class="caixa"><input id="cert-nome" type="text" placeholder="Ex: Certificado Restaurante ABC" autocomplete="off"></div>
+          <p class="erro">Preencha este campo para continuar.</p>
+        </div>
+        <div class="campo" data-obrigatorio>
+          <label for="cert-senha">Senha do certificado</label>
+          <div class="caixa"><input id="cert-senha" type="password" placeholder="Senha do arquivo .pfx" autocomplete="new-password"></div>
+          <p class="erro">Preencha este campo para continuar.</p>
+        </div>
+      </div>
+      <p class="aviso-teste">Protótipo: use só dados de teste. Nada do que você digita é enviado ou salvo.</p>
+      <div class="acoes-modal">
+        <button class="btn-modal secundario" type="button" data-modal-fechar>Cancelar</button>
+        <button class="btn-modal principal" type="submit"><img src="assets/enviar.svg" alt="">Enviar certificado</button>
+      </div>
+    </form>
+    <form class="modal" id="modal-banco-termos" data-modal="banco-termos" role="dialog" aria-modal="true" aria-labelledby="tit-banco-termos" tabindex="-1" novalidate hidden>
+      <div>
+        <h2 id="tit-banco-termos">Rook System usa a Pluggy para se conectar às suas contas</h2>
+        <p>Conecte as contas bancárias do restaurante para captar automaticamente extratos, faturas de cartão de crédito, comprovantes e dados de endividamento.</p>
+      </div>
+      <div class="quadros">
+        <div class="quadro"><b>Segurança</b><p>Nossa conexão é criptografada e segue os mais altos padrões do mercado.</p></div>
+        <div class="quadro"><b>Privacidade</b><p>Suas credenciais de acesso nunca serão compartilhadas com terceiros.</p></div>
+      </div>
+      <p class="termos">Ao selecionar "Continuar", você concorda com os <button type="button" data-em-breve>Termos e condições</button> e <button type="button" data-em-breve>Política de privacidade</button>.</p>
+      <div class="acoes-modal">
+        <button class="btn-modal secundario" type="button" data-modal-fechar>Cancelar</button>
+        <button class="btn-modal principal" type="submit">Continuar</button>
+      </div>
+    </form>
+    <form class="modal" id="modal-banco" data-modal="banco" role="dialog" aria-modal="true" aria-labelledby="tit-banco" tabindex="-1" novalidate hidden>
+      <div>
+        <h2 id="tit-banco">Selecione a instituição</h2>
+      </div>
+      <div class="caixa"><img src="assets/buscar.svg" alt=""><input id="banco-busca" type="search" placeholder="Digite o nome da instituição" aria-label="Buscar instituição" autocomplete="off"></div>
+      <div class="bancos" role="group" aria-label="Instituições">
+        <button class="banco" type="button" aria-pressed="false" aria-label="Itaú" title="Itaú" data-banco="Itaú"><img src="assets/banco-itau.png" alt=""></button>
+        <button class="banco" type="button" aria-pressed="false" aria-label="Santander" title="Santander" data-banco="Santander"><img src="assets/banco-santander.png" alt=""></button>
+        <button class="banco" type="button" aria-pressed="false" aria-label="Banco do Brasil" title="Banco do Brasil" data-banco="Banco do Brasil"><img src="assets/banco-bb.png" alt=""></button>
+        <button class="banco" type="button" aria-pressed="false" aria-label="Bradesco" title="Bradesco" data-banco="Bradesco"><img src="assets/banco-bradesco.png" alt=""></button>
+        <button class="banco" type="button" aria-pressed="false" aria-label="Caixa" title="Caixa" data-banco="Caixa"><img src="assets/banco-caixa.png" alt=""></button>
+        <button class="banco" type="button" aria-pressed="false" aria-label="Nubank" title="Nubank" data-banco="Nubank"><img src="assets/banco-nubank.png" alt=""></button>
+      </div>
+      <p class="sem-banco" role="status" hidden>Nenhuma instituição encontrada.</p>
+      <div class="campos" data-dados-banco hidden>
+        <div class="campo" data-obrigatorio>
+          <label for="bc-agencia">Agência</label>
+          <div class="caixa"><input id="bc-agencia" type="text" placeholder="Agência" autocomplete="off" inputmode="numeric"></div>
+          <p class="erro">Preencha este campo para continuar.</p>
+        </div>
+        <div class="campo" data-obrigatorio>
+          <label for="bc-conta">Conta</label>
+          <div class="caixa"><input id="bc-conta" type="text" placeholder="Conta bancária" autocomplete="off"></div>
+          <p class="erro">Preencha este campo para continuar.</p>
+        </div>
+        <div class="campo" data-obrigatorio>
+          <label for="bc-senha">Senha eletrônica</label>
+          <div class="caixa"><input id="bc-senha" type="password" placeholder="Senha eletrônica" autocomplete="new-password"></div>
+          <p class="erro">Preencha este campo para continuar.</p>
+        </div>
+        <div class="campo" data-obrigatorio>
+          <label for="bc-operador">CPF ou código do operador</label>
+          <div class="caixa"><input id="bc-operador" type="text" placeholder="CPF ou código do operador" autocomplete="off"></div>
+          <p class="erro">Preencha este campo para continuar.</p>
+        </div>
+        <div><button class="elo" type="button" data-em-breve><img src="assets/ajuda.svg" alt="">Precisa de ajuda? Clique aqui.</button></div>
+      <p class="aviso-teste">Protótipo: use só dados de teste. Nada do que você digita é enviado ou salvo.</p>
+      </div>
+      <div class="acoes-modal">
+        <button class="btn-modal secundario" type="button" data-modal-fechar>Cancelar</button>
+        <button class="btn-modal principal" type="submit"><span data-banco-ok>Continuar</span></button>
+      </div>
+    </form>
+    <form class="modal sucesso" id="modal-banco-ok" data-modal="banco-ok" role="dialog" aria-modal="true" aria-labelledby="tit-banco-ok" tabindex="-1" novalidate hidden>
+      <div>
+        <span class="selo-ok"><img src="assets/sucesso.svg" alt=""></span>
+        <p class="olho">CONTA BANCÁRIA CONECTADA</p>
+        <h2 id="tit-banco-ok">Conexão concluída</h2>
+        <p>Sua conta <span data-nome-banco></span> está conectada. Extratos e faturas vão entrar sozinhos no Rook.</p>
+      </div>
+      <button class="btn-modal principal" type="submit">Concluir</button>
+    </form>
+    <form class="modal" id="modal-erp" data-modal="erp" role="dialog" aria-modal="true" aria-labelledby="tit-erp" tabindex="-1" novalidate hidden>
+      <div>
+        <h2 id="tit-erp">Conectar ERP</h2>
+        <p>Traga as vendas do seu sistema para cruzar venda a venda com o fiscal.</p>
+      </div>
+      <div class="campo" data-obrigatorio>
+        <label for="erp-sistema">Você utiliza algum sistema ERP ou PDV?</label>
+        <div class="caixa"><select id="erp-sistema" required>
+          <option value="" disabled selected hidden>Selecione o sistema</option>
+          <option>Maqplan</option><option>Omie</option><option>Saipos</option><option>Colibri</option><option>ContaAzul</option>
+        </select><img src="assets/abrir-lista.svg" alt=""></div>
+        <p class="erro">Selecione o sistema para continuar.</p>
+      </div>
+      <div class="quadro"><b>Seu sistema de vendas (ERP) não está na lista?</b><p>Informe o nome e entraremos em contato.</p><button class="elo" type="button" data-em-breve>Informar sistema<img src="assets/link-externo.svg" alt=""></button></div>
+      <div class="acoes-modal">
+        <button class="btn-modal secundario" type="button" data-modal-fechar>Cancelar</button>
+        <button class="btn-modal principal" type="submit">Continuar</button>
+      </div>
+    </form>
+    <form class="modal" id="modal-erp-chave" data-modal="erp-chave" role="dialog" aria-modal="true" aria-labelledby="tit-erp-chave" tabindex="-1" novalidate hidden>
+      <div>
+        <h2 id="tit-erp-chave">Conectar <span data-nome-erp></span></h2>
+        <p>Cole a chave de acesso para o Rook buscar as vendas do seu sistema.</p>
+      </div>
+      <div class="campos" style="gap:12px">
+        <div class="campo" data-obrigatorio>
+          <label for="erp-chave-campo">API Key do <span data-nome-erp></span></label>
+          <div class="caixa"><input id="erp-chave-campo" type="password" placeholder="Cole aqui a chave gerada no sistema" autocomplete="new-password"></div>
+          <p class="erro">Preencha este campo para continuar.</p>
+        </div>
+        <p class="destrava"><img src="assets/destrava.svg" alt=""><span><b>No <span data-nome-erp></span>:</b> Configurações → API e automações → API keys → Criar. Uma chave vale para uma filial; o CNPJ precisa ser o do seu estabelecimento.</span></p>
+        <div class="quadro"><b>Onde encontrar a API Key?</b><p>Acesse o painel do <span data-nome-erp></span> ou solicite ao suporte. Suas credenciais são armazenadas de forma segura e criptografada.</p><button class="elo" type="button" data-em-breve>Documentação da API<img src="assets/link-externo.svg" alt=""></button></div>
+      </div>
+      <div class="sincronia">
+        <span class="selo-cinza">Sincronização automática a cada 6 horas</span>
+        <h3><img src="assets/raio.svg" alt="">Dados sincronizados automaticamente</h3>
+        <dl>
+          <dt>Vendas</dt><dd>NFC-e/NF-e autorizadas e pedidos finalizados sem nota</dd>
+          <dt>Compras</dt><dd>NF de entrada confirmada, com itens</dd>
+          <dt>Receitas</dt><dd>Lançamentos financeiros a receber e recebidos</dd>
+          <dt>Despesas</dt><dd>Lançamentos financeiros a pagar e pagos</dd>
+        </dl>
+      </div>
+      <p class="aviso-teste">Protótipo: use só dados de teste. Nada do que você digita é enviado ou salvo.</p>
+      <div class="acoes-modal">
+        <button class="btn-modal secundario" type="button" data-modal-fechar>Cancelar</button>
+        <button class="btn-modal principal" type="submit">Conectar e sincronizar</button>
+      </div>
+    </form>
+    <form class="modal sucesso" id="modal-erp-ok" data-modal="erp-ok" role="dialog" aria-modal="true" aria-labelledby="tit-erp-ok" tabindex="-1" novalidate hidden>
+      <div>
+        <span class="selo-ok"><img src="assets/sucesso.svg" alt=""></span>
+        <p class="olho">SISTEMA CONECTADO</p>
+        <h2 id="tit-erp-ok">Integração concluída</h2>
+        <p>Sua integração com <span data-nome-erp></span> está ativa. Os dados serão sincronizados automaticamente a cada 6 horas.</p>
+      </div>
+      <button class="btn-modal principal" type="submit">Concluir</button>
+    </form>
+    <form class="modal largo" id="modal-equipe" data-modal="equipe" role="dialog" aria-modal="true" aria-labelledby="tit-equipe" tabindex="-1" novalidate hidden>
+      <div>
+        <h2 id="tit-equipe">Gestão de colaboradores (eSocial)</h2>
+        <p>Com nome e CPF, buscamos cargo e salário no eSocial e incluímos o custo de pessoal no seu resultado.</p>
+      </div>
+      <div class="novo-colab">
+        <div class="campo" data-obrigatorio>
+          <label for="col-cpf">CPF</label>
+          <div class="caixa"><input id="col-cpf" type="text" placeholder="000.000.000-00" autocomplete="off" inputmode="numeric" maxlength="14"></div>
+          <p class="erro">Digite os 11 números.</p>
+        </div>
+        <div class="campo" data-obrigatorio>
+          <label for="col-nome">Nome completo</label>
+          <div class="caixa"><input id="col-nome" type="text" placeholder="Digite o nome completo do funcionário" autocomplete="off"></div>
+          <p class="erro">Preencha este campo para continuar.</p>
+        </div>
+      </div>
+      <button class="btn-primary adicionar" type="button" data-adicionar><img src="assets/adicionar.svg" alt=""><span>Adicionar</span></button>
+      <p class="aviso-teste">Protótipo: use só dados de teste. Nada do que você digita é enviado ou salvo.</p>
+      <div class="colabs">
+        <p>Colaboradores cadastrados com eSocial</p>
+        <div class="rola"><table>
+          <thead><tr><th scope="col">Nome</th><th scope="col">CPF</th><th scope="col">Cargo</th><th scope="col">Salário</th><th scope="col">Status</th><th scope="col">Ações</th></tr></thead>
+          <tbody data-colabs></tbody>
+        </table></div>
+      </div>
+      <div class="acoes-modal">
+        <button class="btn-modal secundario" type="button" data-modal-fechar>Cancelar</button>
+        <button class="btn-modal principal" type="submit">Concluir cadastro</button>
+      </div>
+    </form>
+</div>
+
 <script>
-// Cenários (barra do protótipo): quantos passos já foram concluídos
-const FEITOS = document.documentElement.dataset.cenario === 'um-concluido' ? 1 : 0;
-document.querySelector('[data-etapas]').textContent = `${FEITOS} de 4 etapas concluídas`;
-document.querySelector('.setup .count').textContent = `${FEITOS} de 4 concluídas`;
-document.querySelectorAll('.setup .progress i').forEach((i, n) => i.classList.toggle('on', n < FEITOS));
-document.querySelectorAll('.passo').forEach((p, n) => {
-  if (n < FEITOS) p.querySelector('button').outerHTML = '<span class="feito"><img src="assets/concluido.svg" alt="">Concluído</span>';
+/* Passos concluídos. O cenário (barra do protótipo) define o ponto de partida e
+   os modais avançam a partir dele. Recarregar a tela volta ao cenário. */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const PASSOS = ['certificado', 'banco', 'erp', 'equipe'];
+const feitos = new Set(document.documentElement.dataset.cenario === 'um-concluido' ? ['certificado'] : []);
+
+function mostrarPassos() {
+  const n = feitos.size;
+  $('[data-etapas]').textContent = `${n} de 4 etapas concluídas`;
+  $('.setup .count').textContent = `${n} de 4 concluídas`;
+  $('.setup .tag span').textContent = n === 4 ? 'Configuração concluída' : 'Configuração pendente';
+  $$('.setup .progress i').forEach((i, p) => i.classList.toggle('on', p < n));
+  $$('.passo').forEach((el, p) => {
+    const botao = $('button', el);
+    if (botao && feitos.has(PASSOS[p])) botao.outerHTML = '<span class="feito" tabindex="-1"><img src="assets/concluido.svg" alt="">Concluído</span>';
+  });
+}
+mostrarPassos();
+
+/* ---------- Abrir, trocar e fechar ---------- */
+const fundo = $('[data-modais]'), app = $('.app');
+let origem = null, espera = null;
+
+function abrirModal(nome) {
+  $$('.modal').forEach(m => { m.hidden = m.dataset.modal !== nome; });
+  fundo.classList.add('aberto');
+  fundo.scrollTop = 0;
+  app.inert = true;
+  document.body.style.overflow = 'hidden';
+  $(`[data-modal="${nome}"]`).focus({ preventScroll: true });
+}
+function fecharModal() {
+  clearTimeout(espera);
+  fundo.classList.remove('aberto');
+  app.inert = false;
+  document.body.style.overflow = '';
+  origem?.isConnected && origem.focus();
+  // Limpa tudo o que foi digitado
+  $$('form.modal').forEach(f => { f.reset(); ocupado(f, false); $$('.invalido', f).forEach(c => marcar(c, false)); });
+  escolherArquivo(false); escolherBanco(null); filtrarBancos(''); editar(null); listarEquipe();
+}
+function concluir(passo) {
+  feitos.add(passo);
+  mostrarPassos();
+  fecharModal();
+  $$('.passo')[PASSOS.indexOf(passo)].querySelector('.feito').focus();
+}
+document.addEventListener('click', e => {
+  const abrir = e.target.closest('[data-modal-abrir]');
+  if (abrir) { origem = abrir; abrirModal(abrir.dataset.modalAbrir); }
+  if (e.target.closest('[data-modal-fechar]')) fecharModal();
 });
+document.addEventListener('keydown', e => {
+  if (!fundo.classList.contains('aberto')) return;
+  if (e.key === 'Escape') fecharModal();
+  if (e.key !== 'Tab') return;
+  // O foco circula dentro do modal
+  const modal = $('.modal:not([hidden])');
+  const itens = $$('button, input, select', modal).filter(x => !x.disabled && x.offsetParent);
+  const [primeiro, ultimo] = [itens[0], itens[itens.length - 1]];
+  if (e.shiftKey && [primeiro, modal].includes(document.activeElement)) { e.preventDefault(); ultimo.focus(); }
+  else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+});
+
+/* ---------- Validação e envio simulado ---------- */
+function marcar(campo, erro) {
+  campo.classList.toggle('invalido', erro);
+  $('input, select, button', campo).setAttribute('aria-invalid', String(erro));
+}
+const preenchido = campo => {
+  const el = $('input, select', campo);
+  if (!el) return $('[data-arquivo]', campo).classList.contains('pronto');
+  return el.id === 'col-cpf' ? el.value.replace(/\D/g, '').length === 11 : el.value.trim() !== '';
+};
+function validar(area) {
+  const campos = $$('[data-obrigatorio]', area).filter(c => c.offsetParent);
+  campos.forEach(c => marcar(c, !preenchido(c)));
+  const erro = campos.find(c => c.classList.contains('invalido'));
+  if (erro) $('input, select, button', erro).focus();
+  return !erro;
+}
+document.addEventListener('input', e => {
+  const campo = e.target.closest('.invalido');
+  if (campo && preenchido(campo)) marcar(campo, false);
+});
+function ocupado(form, sim) {
+  const b = $('[type="submit"]', form);
+  b.dataset.texto ??= b.innerHTML;
+  if (sim) { b.dataset.texto = b.innerHTML; b.textContent = 'Conectando…'; }
+  else if (b.disabled) b.innerHTML = b.dataset.texto;
+  b.disabled = sim;
+}
+function simular(form, depois) {
+  ocupado(form, true);
+  espera = setTimeout(() => { ocupado(form, false); depois(); }, 900);
+}
+
+const ENVIAR = {
+  'certificado': f => simular(f, () => concluir('certificado')),
+  'banco-termos': () => abrirModal('banco'),
+  'banco': f => {
+    if ($('[data-dados-banco]').hidden) {
+      $('[data-dados-banco]').hidden = false;
+      $('[data-banco-ok]').textContent = 'Conectar';
+      $('#bc-agencia').focus();
+    } else simular(f, () => abrirModal('banco-ok'));
+  },
+  'banco-ok': () => concluir('banco'),
+  'erp': () => {
+    $$('[data-nome-erp]').forEach(el => { el.textContent = $('#erp-sistema').value; });
+    abrirModal('erp-chave');
+  },
+  'erp-chave': f => simular(f, () => abrirModal('erp-ok')),
+  'erp-ok': () => concluir('erp'),
+  'equipe': () => concluir('equipe'),
+};
+document.addEventListener('submit', e => {
+  const form = e.target.closest('.modal');
+  if (!form) return;
+  e.preventDefault();
+  // Na equipe, os campos são só para adicionar alguém à lista
+  if (form.dataset.modal !== 'equipe' && !validar(form)) return;
+  ENVIAR[form.dataset.modal](form);
+});
+
+/* ---------- Passo 1: arquivo de exemplo, sem abrir os arquivos da pessoa ---------- */
+function escolherArquivo(sim) {
+  const b = $('[data-arquivo]');
+  b.classList.toggle('pronto', sim);
+  $('span', b).textContent = sim ? 'certificado-teste.pfx' : 'Clique para selecionar o arquivo .pfx';
+  if (sim) marcar(b.closest('.campo'), false);
+}
+$('[data-arquivo]').addEventListener('click', () => escolherArquivo(true));
+
+/* ---------- Passo 2: banco ---------- */
+function escolherBanco(nome) {
+  $$('.banco').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.banco === nome)));
+  $('.bancos').classList.toggle('com-escolha', !!nome);
+  $('[data-nome-banco]').textContent = nome ?? '';
+  $('[data-modal="banco"] [type="submit"]').disabled = !nome;
+  if (!nome) { $('[data-dados-banco]').hidden = true; $('[data-banco-ok]').textContent = 'Continuar'; }
+}
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function filtrarBancos(busca) {
+  $$('.banco').forEach(b => { b.hidden = !semAcento(b.dataset.banco).includes(semAcento(busca.trim())); });
+  $('.sem-banco').hidden = $$('.banco').some(b => !b.hidden);
+}
+$('.bancos').addEventListener('click', e => { const b = e.target.closest('.banco'); if (b) escolherBanco(b.dataset.banco); });
+$('#banco-busca').addEventListener('input', e => filtrarBancos(e.target.value));
+$('#banco-busca').addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+
+/* ---------- Passo 4: equipe (dados fictícios) ---------- */
+const equipe = [
+  { nome: 'Marina Costa Alves', cpf: '000.000.000-00', cargo: 'Gerente', salario: 'R$ 4.200,00', status: 'Ativo' },
+  { nome: 'Rafael Souza Lima', cpf: '000.000.000-00', cargo: 'Cozinheiro', salario: 'R$ 2.650,00', status: 'Ativo' },
+];
+let editando = null;
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function listarEquipe() {
+  $('[data-colabs]').innerHTML = equipe.map((c, i) => `<tr>
+    <td>${esc(c.nome)}</td><td>${esc(c.cpf)}</td><td>${c.cargo}</td><td>${c.salario}</td><td>${c.status}</td>
+    <td><button type="button" data-editar="${i}" aria-label="Editar ${esc(c.nome)}"><img src="assets/editar.svg" alt=""></button><button type="button" data-excluir="${i}" aria-label="Excluir ${esc(c.nome)}"><img src="assets/excluir.svg" alt=""></button></td>
+  </tr>`).join('') || '<tr><td colspan="6">Nenhum colaborador cadastrado.</td></tr>';
+  $('[data-modal="equipe"] [type="submit"]').disabled = !equipe.length;
+}
+function editar(i) {
+  editando = i;
+  $('#col-cpf').value = i === null ? '' : equipe[i].cpf;
+  $('#col-nome').value = i === null ? '' : equipe[i].nome;
+  $('[data-adicionar] span').textContent = i === null ? 'Adicionar' : 'Salvar';
+}
+function adicionar() {
+  if (!validar($('.novo-colab'))) return;
+  const dados = { nome: $('#col-nome').value.trim(), cpf: $('#col-cpf').value };
+  if (editando !== null) Object.assign(equipe[editando], dados);
+  else equipe.push({ ...dados, cargo: '—', salario: '—', status: 'Buscando no eSocial' });
+  editar(null); listarEquipe(); $('#col-cpf').focus();
+}
+$('[data-adicionar]').addEventListener('click', adicionar);
+$('.novo-colab').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); adicionar(); } });
+$('[data-colabs]').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.editar) { editar(+b.dataset.editar); $('#col-nome').focus(); }
+  if (b.dataset.excluir) { equipe.splice(+b.dataset.excluir, 1); editar(null); listarEquipe(); $('#col-cpf').focus(); }
+});
+$('#col-cpf').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11)
+    .replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/(\d{3})(\d{1,2})$/, (m, a, b, p) => p >= 8 ? `${a}-${b}` : m);
+});
+listarEquipe(); escolherBanco(null);
 </script>
 <script src="../../compartilhado/rook.js"></script>
 </body>
