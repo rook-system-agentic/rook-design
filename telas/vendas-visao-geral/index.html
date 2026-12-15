@@ -319,8 +319,8 @@ svg.setAttribute('role', 'img');
 svg.setAttribute('tabindex', '0');
 svg.setAttribute('aria-label', 'Faturamento por dia, de 17/09 a 30/09. Use as setas para ler cada dia.');
 caixa.prepend(svg);
-caixa.insertAdjacentHTML('beforeend', `<table class="so-leitor"><caption>Evolução do Faturamento</caption>
-  <tr><th>Dia</th><th>Faturamento aproximado</th></tr>${DIAS.map(([d, v]) => `<tr><td>${d}</td><td>${reais(v)}</td></tr>`).join('')}</table>`);
+caixa.insertAdjacentHTML('beforeend', `<div class="so-leitor"><table><caption>Evolução do Faturamento</caption>
+  <tr><th>Dia</th><th>Faturamento aproximado</th></tr>${DIAS.map(([d, v]) => `<tr><td>${d}</td><td>${reais(v)}</td></tr>`).join('')}</table></div>`);
 
 const M = { esq: 101, dir: 18, topo: 7, alt: 113, y: 157 };
 let pts = [], atual = -1;
