@@ -129,7 +129,7 @@ function rookAnalise(grafico, itens) {
     ligado = nome;
     const item = itens[nome] ?? {};
     botoes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mostrar === nome)));
-    focos.forEach(s => document.querySelector(s).classList.toggle('foco', !!item.foco?.includes(s)));
+    focos.forEach(s => document.querySelectorAll(s).forEach(el => el.classList.toggle('foco', !!item.foco?.includes(s))));
     grafico?.marcarTrecho(item.trecho ?? null);
     grafico?.ler(item.dia ? grafico.indice(item.dia) : -1);
   }

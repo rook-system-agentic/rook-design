@@ -11,6 +11,8 @@
 .topo p { font-size: 16px; margin-top: 10px; }
 
 .corpo { padding: 16px 24px 48px; display: flex; flex-direction: column; gap: 16px; }
+/* Duas colunas de indicadores */
+.kpis.dois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .kpi-icon { color: var(--rook-orange); }
 .kpi { transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
 .kpi.foco { border-color: var(--rook-orange); box-shadow: 0 0 0 3px rgba(252,80,1,.16); }
@@ -109,4 +111,4 @@
 .an-item span span { display: block; margin-top: 4px; color: var(--warm-gray-400); }
 
 @media (max-width: 900px) { .topo-linha { flex-wrap: wrap; } }
-@media (max-width: 560px) { .kpis.four { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .kpis:is(.four, .dois) { grid-template-columns: 1fr; } }

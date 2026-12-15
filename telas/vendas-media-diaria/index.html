@@ -22,7 +22,6 @@
   .barras { --max: 12000; --plot: 200px; --recuo: 99px; }
   .acima { --cor: #B43B01; } .abaixo { --cor: #F2792C; }
   .legenda .bola { background: var(--cor); }
-  .kpis.dois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detalhe { display: flex; flex-direction: column; gap: 16px; }
   .detalhe-tit { margin: 0; }
   .linhas { list-style: none; display: flex; flex-direction: column; gap: 16px; }
@@ -37,7 +36,7 @@
     .linha-dia .var { grid-area: 1 / 2; }
     .linha-dia > span:not(.var) { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
   }
-  @media (max-width: 560px) { .kpis.dois { grid-template-columns: 1fr; } .resto { display: none; } }
+  @media (max-width: 560px) { .resto { display: none; } }
 </style>
 </head>
 <body>
