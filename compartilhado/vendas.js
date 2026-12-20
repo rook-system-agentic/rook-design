@@ -5,6 +5,8 @@
    rookGrafico(caixa, { dias, rotulo, ticket })
      dias:   [['17/09', faturamento, ticketMédio?], …]
      ticket: true desenha também a linha tracejada de ticket médio
+     Escala (opcional): marcas do eixo, da maior para a menor, e minimo (base);
+     eixo(v) formata as marcas; coluna é o nome do período (Dia, Mês)
      Passar o mouse (ou usar as setas do teclado) lê o valor de cada dia.
 
    rookAnalise(grafico, { nome: { dia | trecho: [de, até] | foco: [seletores] } })
@@ -14,8 +16,8 @@
 
 const rookReais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/ /g, ' ');
 
-function rookGrafico(caixa, { dias, rotulo, ticket = false }) {
-  const TOPO = 12000, MARCAS = [12000, 9000, 6000, 3000, 0];
+function rookGrafico(caixa, { dias, rotulo, ticket = false, coluna = 'Dia', minimo = 0, marcas = [12000, 9000, 6000, 3000, 0], eixo = rookReais }) {
+  const alturaDe = v => (v - minimo) / (marcas[0] - minimo) * M.alt;
   const M = { esq: 101, dir: 18, topo: 7, alt: 113, y: 157 };
   // O ticket (cerca de R$ 52) não cabe na escala do faturamento: usa escala
   // própria, numa faixa no alto do gráfico. O valor real aparece na leitura.
@@ -27,10 +29,10 @@ function rookGrafico(caixa, { dias, rotulo, ticket = false }) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('role', 'img');
   svg.setAttribute('tabindex', '0');
-  svg.setAttribute('aria-label', `${rotulo}. Use as setas para ler cada dia.`);
+  svg.setAttribute('aria-label', `${rotulo}. Use as setas para ler cada ${coluna.toLowerCase()}.`);
   caixa.append(svg, dica);
   caixa.insertAdjacentHTML('beforeend', `<div class="so-leitor"><table><caption>${rotulo}</caption>
-    <tr><th>Dia</th><th>Faturamento aproximado</th>${ticket ? '<th>Ticket médio</th>' : ''}</tr>${dias.map(([d, v, t]) =>
+    <tr><th>${coluna}</th><th>Faturamento aproximado</th>${ticket ? '<th>Ticket médio</th>' : ''}</tr>${dias.map(([d, v, t]) =>
       `<tr><td>${d}</td><td>${rookReais(v)}</td>${ticket ? `<td>${rookReais(t)}</td>` : ''}</tr>`).join('')}</table></div>`);
 
   let pts = [], atual = -1, trecho = null;
@@ -53,7 +55,7 @@ function rookGrafico(caixa, { dias, rotulo, ticket = false }) {
   function desenhar() {
     const W = caixa.clientWidth, x1 = W - M.dir, base = M.topo + M.alt;
     if (W < 200) return;
-    pts = dias.map(([d, v, t], i) => ({ d, v, t, x: M.esq + (x1 - M.esq) * i / (dias.length - 1), y: base - v / TOPO * M.alt }));
+    pts = dias.map(([d, v, t], i) => ({ d, v, t, x: M.esq + (x1 - M.esq) * i / (dias.length - 1), y: base - alturaDe(v) }));
     const passo = Math.ceil(44 / (pts[1].x - pts[0].x));   // pula datas quando não cabem
     const linha = curva(pts);
     svg.setAttribute('viewBox', `0 0 ${W} 163`);
@@ -64,8 +66,8 @@ function rookGrafico(caixa, { dias, rotulo, ticket = false }) {
         <linearGradient id="g-area" x1="0" x2="0" y1="${Math.min(...pts.map(p => p.y))}" y2="${base - 14}" gradientUnits="userSpaceOnUse">
           <stop stop-color="#FF5A1F" stop-opacity=".5"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></linearGradient>
       </defs>
-      ${MARCAS.map(v => { const y = base - v / TOPO * M.alt;
-        return `<line class="grade" x1="${M.esq}" x2="${x1}" y1="${y}" y2="${y}"/><text x="${M.esq - 26}" y="${y + 4}" text-anchor="end">${rookReais(v)}</text>`; }).join('')}
+      ${marcas.map(v => { const y = base - alturaDe(v);
+        return `<line class="grade" x1="${M.esq}" x2="${x1}" y1="${y}" y2="${y}"/><text x="${M.esq - 26}" y="${y + 4}" text-anchor="end">${eixo(v)}</text>`; }).join('')}
       ${pts.map((p, i) => `<line class="grade" x1="${p.x}" x2="${p.x}" y1="${M.topo}" y2="${base}"/>` +
         (i % passo ? '' : `<text x="${p.x}" y="${M.y}" text-anchor="middle">${p.d}</text>`)).join('')}
       <rect class="trecho" y="${M.topo}" height="${M.alt}" rx="4"/>

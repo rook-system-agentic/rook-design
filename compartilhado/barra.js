@@ -13,7 +13,9 @@
    "menu" é o texto do item do menu lateral que abre a tela. Com "href"
    preenchido, o item passa a abrir essa tela em todas as outras e fica
    marcado quando ela está aberta. Se várias telas usam o mesmo item, ele
-   abre a primeira pronta. Item sem tela mostra o aviso "Em breve".
+   abre a primeira pronta; uma tela com "ativo" passa na frente quando essa
+   chave está guardada na aba (sessionStorage). Item sem tela mostra o aviso
+   "Em breve". Item com selo (ex.: PRO) informa o nome em data-item.
 
    LINKS ENTRE TELAS
    Em qualquer tela, <a href="#" data-tela="id-da-tela"> abre a tela quando ela
@@ -24,6 +26,8 @@
    em document.documentElement.dataset.cenario (definido por esta barra antes
    da pintura) e ajusta o que for preciso. O primeiro cenário é o padrão.
    Um cenário pode ter seu próprio "figma" (frame); senão vale o da tela.
+   Tela que troca de cenário sem recarregar (ex.: abas do Chess) avisa com
+   dispatchEvent(new CustomEvent('rook:cenario', { detail: '<id>' })).
    ========================================================================= */
 
 const TELAS = [
@@ -129,6 +133,29 @@ const TELAS = [
     href: 'telas/vendas-projecoes/index.html',
     figma: '386-3227',
   },
+  {
+    // Convite para ativar o recurso. Com ele ativo, o menu abre a tela seguinte.
+    grupo: 'Chess',
+    id: 'chess-sem-pro',
+    nome: 'Chess · Sem PRO',
+    menu: 'Chess',
+    href: 'telas/chess-sem-pro/index.html',
+    figma: '408-2623',
+  },
+  {
+    grupo: 'Chess',
+    id: 'chess',
+    nome: 'Chess · Com PRO',
+    menu: 'Chess',
+    ativo: 'rook.chess',
+    href: 'telas/chess/index.html',
+    figma: '407-1906',
+    cenarios: [
+      { id: 'unidades', nome: 'Unidades', figma: '407-1906' },
+      { id: 'fornecedores', nome: 'Fornecedores', figma: '413-3429' },
+      { id: 'dre', nome: 'DRE', figma: '413-3954' },
+    ],
+  },
   { grupo: 'Dados', id: 'central-certificado', nome: 'Central de Dados · Certificado Digital', menu: 'Central de Dados', figma: '524-6579' },
   { grupo: 'Dados', id: 'central-erp', nome: 'Central de Dados · ERP / PDV', menu: 'Central de Dados', figma: '533-454' },
 ];
@@ -155,7 +182,7 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
   const atual = TELAS.find(t => t.href && caminho.endsWith('/' + t.href.replace(/index\.html$/, ''))
     || t.href && caminho.endsWith('/' + t.href));
   const cenarios = atual?.cenarios ?? [];
-  const cenarioAtual = cenarios.find(c => c.id === params.get('cenario')) ?? cenarios[0];
+  let cenarioAtual = cenarios.find(c => c.id === params.get('cenario')) ?? cenarios[0];
 
   // Antes da pintura: expõe o cenário e reserva o espaço da barra
   if (cenarioAtual) root.dataset.cenario = cenarioAtual.id;
@@ -171,7 +198,8 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
   // Sequência navegável (telas prontas × cenários) para anterior/próxima
   const sequencia = TELAS.filter(t => t.href).flatMap(t =>
     (t.cenarios?.length ? t.cenarios : [null]).map(c => ({ tela: t, cenario: c })));
-  const posicao = sequencia.findIndex(s => s.tela === atual && (s.cenario ?? null) === (cenarioAtual ?? null));
+  const acharPosicao = () => sequencia.findIndex(s => s.tela === atual && (s.cenario ?? null) === (cenarioAtual ?? null));
+  let posicao = acharPosicao();
 
   const urlDe = (tela, cenario) => {
     const u = new URL(tela.href, raiz);
@@ -422,6 +450,19 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
   });
   shadow.querySelectorAll('[data-cenario]').forEach(b => b.addEventListener('click', () =>
     escolher(atual, cenarios.find(c => c.id === b.dataset.cenario))));
+  // A tela trocou de cenário sem recarregar: acompanha na barra e na URL
+  addEventListener('rook:cenario', e => {
+    const c = cenarios.find(x => x.id === e.detail);
+    if (!c || c === cenarioAtual) return;
+    cenarioAtual = c; posicao = acharPosicao();
+    root.dataset.cenario = c.id;
+    shadow.querySelectorAll('[data-cenario]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cenario === c.id)));
+    $('.contador').textContent = `${posicao + 1} / ${sequencia.length}`;
+    $('[data-anterior]').disabled = posicao <= 0;
+    $('[data-proxima]').disabled = posicao >= sequencia.length - 1;
+    const figma = $('.nav a'); if (figma) figma.href = `${FIGMA_ARQUIVO}?node-id=${c.figma ?? atual.figma}`;
+    try { history.replaceState(null, '', urlDe(atual, c)); } catch {}
+  });
   const passo = d => { const s = sequencia[posicao + d]; if (s) ir(s.tela, s.cenario); };
   $('[data-anterior]').addEventListener('click', () => passo(-1));
   $('[data-proxima]').addEventListener('click', () => passo(1));
@@ -443,10 +484,12 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
   });
 
   /* ---------------- Menu lateral: liga cada item à sua tela ---------------- */
+  const guardado = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
   function ligarMenu() {
     document.querySelectorAll('.aside .nav a').forEach(a => {
-      const item = a.textContent.trim();
-      const tela = TELAS.find(t => t.menu === item && t.href);
+      const item = a.dataset.item ?? a.textContent.trim();
+      const telas = TELAS.filter(t => t.menu === item && t.href);
+      const tela = telas.find(t => t.ativo && guardado(t.ativo)) ?? telas[0];
       if (tela) a.href = urlDe(tela);
       else a.addEventListener('click', e => { e.preventDefault(); aviso(`${item}: em breve`); });
       if (atual?.menu === item) a.setAttribute('aria-current', 'page');
