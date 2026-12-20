@@ -27,10 +27,13 @@
   /* A arte é escura nos dois temas, então a seção mantém as cores do escuro */
   .convite {
     --cream: #DDD4CE; --coffee: #301D16;
-    flex: 1; color: var(--cream); background: #000 url(assets/fundo.jpg) center / cover no-repeat;
+    flex: 1; position: relative; overflow: hidden; color: var(--cream); background: #000;
     padding: clamp(40px, calc(100vh - 945px), 140px) 24px 40px 40px;
   }
-  .convite-texto { width: 394px; max-width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
+  /* A arte cabe inteira na altura (4% de sobra é só margem preta), para o
+     círculo nunca ser cortado pelo topo. No quadro do Figma dá o mesmo tamanho. */
+  .convite::before { content: ""; position: absolute; inset: -2% 0; background: url(assets/fundo.jpg) right center / contain no-repeat; pointer-events: none; }
+  .convite-texto { position: relative; width: 394px; max-width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
   .recurso { display: inline-block; padding: 4px 8px; border-radius: var(--radius-s); background: var(--coffee); color: var(--rook-orange); font-size: 14px; font-weight: 600; }
   .marca-chess { position: relative; width: 195px; height: 64px; margin: 16px 0; overflow: hidden; }
   .marca-chess img { position: absolute; width: 197.83%; height: 202.22%; left: -50%; top: -51.11%; max-width: none; mix-blend-mode: screen; }
@@ -49,10 +52,12 @@
 
   /* Sem espaço ao lado do texto, a arte desce para baixo dele */
   @media (max-width: 1320px) {
-    .convite { padding-bottom: 520px; background-size: auto 560px; background-position: 78% 100%; }
+    .convite { padding-bottom: 520px; }
+    .convite::before { inset: 0; background-size: auto 560px; background-position: 78% 100%; }
   }
   @media (max-width: 560px) {
-    .convite { padding: 32px 24px 400px; background-size: auto 420px; background-position: 86% 100%; }
+    .convite { padding: 32px 24px 400px; }
+    .convite::before { background-size: auto 420px; background-position: 86% 100%; }
   }
 </style>
 </head>
