@@ -37,10 +37,10 @@ const TELAS = [
     nome: 'Home',
     menu: 'Home',
     href: 'telas/home/index.html',
-    figma: '494-221',
+    figma: '608-2718',
     cenarios: [
       { id: 'padrao', nome: 'Padrão' },
-      { id: 'drawer-fechado', nome: 'Drawer fechado' },
+      { id: 'drawer-aberto', nome: 'Drawer aberto', figma: '610-7890' },
     ],
   },
   {
@@ -56,17 +56,30 @@ const TELAS = [
       { id: 'um-concluido', nome: '1 de 4 concluídas', figma: '137-1729' },
     ],
   },
-  { grupo: 'Visão geral', id: 'hoje', nome: 'Hoje', figma: '458-1705' },
+  {
+    // Abre pela Atenção (área Hoje) e pelo card de previsão da Home
+    grupo: 'Visão geral',
+    id: 'hoje',
+    nome: 'Hoje',
+    href: 'telas/hoje/index.html',
+    figma: '609-4096',
+    cenarios: [
+      { id: 'padrao', nome: 'Padrão' },
+      { id: 'detalhe-aberto', nome: 'Detalhe aberto', figma: '609-4675' },
+      { id: 'drawer-aberto', nome: 'Drawer aberto', figma: '610-6848' },
+    ],
+  },
   {
     grupo: 'Visão geral',
     id: 'atencao',
     nome: 'Atenção',
     href: 'telas/atencao/index.html',
-    figma: '456-4369',
+    figma: '607-2495',
     cenarios: [
+      { id: 'tres-problemas', nome: '3 problemas · recolhidos', figma: '607-2495' },
+      { id: 'drawer-aberto', nome: 'Drawer aberto', figma: '610-7404' },
+      { id: 'drawer-resposta', nome: 'Drawer com resposta', figma: '610-7670' },
       { id: 'um-problema', nome: '1 problema', figma: '456-4369' },
-      { id: 'tres-problemas', nome: '3 problemas · recolhidos', figma: '508-1938' },
-      { id: 'drawer', nome: 'Problemas no drawer', figma: '516-1629' },
     ],
   },
   {

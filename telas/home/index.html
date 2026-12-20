@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   Tela: Home
-  Figma: https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redesign-Rook-System?node-id=494-221
+  Figma (v2): https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redesign-Rook-System?node-id=608-2718
+  Drawer aberto (?cenario=drawer-aberto): https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redesign-Rook-System?node-id=610-7890
 -->
 <html lang="pt-BR">
 <head>
@@ -33,32 +34,16 @@
   .hero-number .foot b { font-weight: 700; }
 
 
-  /* ---------- Waterfall ---------- */
-  .waterfall { padding: 18px 16px; }
-  .section-title { font-size: 18px; font-weight: 700; }
-  .wf { margin-top: 24px; display: flex; flex-direction: column; }
-  .wf-row {
-    --label: 146px;
-    display: grid; grid-template-columns: var(--label) 1fr 108px 52px; align-items: center; column-gap: 0;
-    min-height: 44px; padding: 0 0 0 11px; font-size: 13.5px; color: var(--cream-strong);
-  }
-  .wf-row.total { background: var(--linha-destaque); border-radius: var(--radius-m); min-height: 40px; margin: 2px 0; }
-  .wf-row.total + .wf-row { margin-top: 2px; }
-  .wf-row .name small { display: block; font-size: 10.5px; color: var(--cinza-legenda); margin-top: 2px; }
-  .wf-row.total .name, .wf-row.strong .name, .wf-row.total .amount, .wf-row.strong .amount { font-weight: 700; }
-  .wf-row .amount { text-align: right; white-space: nowrap; }
-  .wf-row .pct { text-align: right; font-size: 12px; color: var(--cinza-legenda); }
-  .track { position: relative; height: 24px; margin-right: 32px; }
-  .bar { position: absolute; top: 0; height: 24px; border-radius: 3px; left: var(--l); width: var(--w); }
-  .bar.in { background: var(--verde-barra); }
-  .bar.out { background: var(--salmao); }
-  .bar.result { background: var(--azul-resultado); }
-  /* linha conectando o fim de uma barra ao início da próxima */
-  .bar[data-link]::after {
-    content: ""; position: absolute; top: 24px; height: 20px; width: 1px; background: var(--conector);
-  }
-  .bar[data-link="start"]::after { left: 0; }
-  .bar[data-link="end"]::after { right: 0; }
+  /* ---------- De cada R$ 100 que entraram ---------- */
+  .destino { padding: 24px; }
+  .destino h2 { font-size: 20px; font-weight: 700; }
+  .destino > p { font-size: 14px; color: var(--warm-gray-400); margin-top: 6px; }
+  .destino .fatias { margin: 24px 0; }
+  .destino ul { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .destino li span { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--warm-gray-400); }
+  .destino li span::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--cor); flex-shrink: 0; }
+  .destino li b { display: block; font-size: 22px; font-weight: 400; margin-top: 6px; white-space: nowrap; }
+  .destino .sobrou b { color: var(--verde-positivo); }
 
   /* ---------- Atenção do mês ---------- */
   .stack { padding: 16px 24px; display: flex; flex-direction: column; gap: 32px; }
@@ -70,23 +55,6 @@
   .att-head h2 { font-size: 20px; margin-top: 4px; }
 
 
-  .areas-label { font-size: 11px; font-weight: 600; letter-spacing: 1.2px; color: var(--cinza-legenda); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; list-style: none; }
-  .chip-area {
-    display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 20px;
-    background: var(--caixa-interna); font-size: 12px; font-weight: 500; color: var(--cinza-legenda);
-  }
-  .chip-area > :is(img,svg):first-child { width: 14px; height: 14px; }
-  .chip-area .status { width: 12px; height: 12px; }
-  .chip-area.warn { color: var(--cream); font-weight: 600; }
-  .chip-area.alert {
-    background: var(--laranja-tinta); border: 1px solid var(--orange-cta);
-    color: var(--cream); font-weight: 600; padding: 6px 9px;
-  }
-  .badge {
-    width: 16px; height: 16px; border-radius: 16px; background: var(--orange-cta);
-    color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center;
-  }
   .divider { height: 1px; background: var(--coffee); }
 
   .problem { display: flex; align-items: center; gap: 16px; border-radius: var(--radius-m); }
@@ -114,12 +82,23 @@
   }
   @media (max-width: 900px) {
     .att-head, .banner .body { flex-wrap: wrap; }
-    .wf-row { --label: 110px; grid-template-columns: var(--label) 1fr 96px 44px; }
+    .destino ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .att-head .titles { flex-basis: calc(100% - 64px); }
+    .problem { flex-wrap: wrap; }
+    .problem .text { flex-basis: calc(100% - 56px); }
+    .problem .more { margin-left: 56px; }
+    .banner { flex-direction: column-reverse; align-items: stretch; }
+    .banner .art { align-self: center; }
+    .banner .body { padding-bottom: 0; }
+    .banner .copy { flex-basis: 100%; }
   }
 </style>
 </head>
 <body>
-<div class="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-chev" viewBox="0 0 18 18"><g><path d="M6.75 14.25L12 9L6.75 3.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></symbol></svg>
+<div class="app drawer-closed">
 
   <!-- ========== Aside ========== -->
   <aside class="aside" aria-label="Menu principal">
@@ -212,7 +191,7 @@
 
       <div class="page-title">
         <h1>Boa tarde, Jackson</h1>
-        <p>Seu restaurante está <span class="ok">saudável</span> em novembro de 2026.</p>
+        <p>Seu restaurante está <span class="ok">saudável</span> em setembro de 2026.</p>
       </div>
 
       <div class="hero-number">
@@ -240,6 +219,14 @@
         </article>
       </div>
 
+      <div class="detalhe">
+        <button class="card" type="button" data-detalhe aria-expanded="false" aria-controls="mais-indicadores">
+          <span class="kpi-icon"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none"><g><path d="M21 10C21.1313 10 21.2614 9.97419 21.3827 9.92395C21.5041 9.87371 21.6143 9.80005 21.7072 9.70718C21.8 9.61432 21.8737 9.50407 21.9239 9.38272C21.9742 9.26138 22 9.13133 22 9V6C22.0001 5.79018 21.9341 5.58565 21.8114 5.41545C21.6887 5.24524 21.5155 5.11799 21.3164 5.05176L12.3164 2.05176C12.111 1.9834 11.889 1.9834 11.6836 2.05176L2.68359 5.05176C2.48449 5.11799 2.31131 5.24524 2.18861 5.41545C2.0659 5.58565 1.99991 5.79018 2 6V9C1.99997 9.13133 2.02581 9.26138 2.07605 9.38272C2.12629 9.50407 2.19995 9.61432 2.29282 9.70718C2.38568 9.80005 2.49594 9.87371 2.61728 9.92395C2.73862 9.97419 2.86867 10 3 10H4V17.1843C3.41674 17.3897 2.91137 17.7707 2.55327 18.2748C2.19517 18.779 2.0019 19.3816 2 20V22C1.99997 22.1313 2.02581 22.2614 2.07605 22.3827C2.12629 22.5041 2.19995 22.6143 2.29282 22.7072C2.38568 22.8 2.49594 22.8737 2.61728 22.9239C2.73862 22.9742 2.86867 23 3 23H21C21.1313 23 21.2614 22.9742 21.3827 22.9239C21.5041 22.8737 21.6143 22.8 21.7072 22.7072C21.8 22.6143 21.8737 22.5041 21.9239 22.3827C21.9742 22.2614 22 22.1313 22 22V20C21.9981 19.3816 21.8048 18.779 21.4467 18.2748C21.0886 17.7707 20.5833 17.3897 20 17.1843V10H21ZM20 21H4V20C4.00026 19.7349 4.10571 19.4807 4.29319 19.2932C4.48066 19.1057 4.73486 19.0003 5 19H19C19.2651 19.0003 19.5193 19.1057 19.7068 19.2932C19.8943 19.4807 19.9997 19.7349 20 20V21ZM6 17V10H8V17H6ZM10 17V10H14V17H10ZM16 17V10H18V17H16ZM4 8V6.7207L12 4.0537L20 6.7207V8H4Z" fill="#FC5001"/></g></svg></span>
+          <span class="txt"><b>Mais indicadores</b><span>Endividamento, investimentos e retiradas dos sócios</span></span>
+          <span class="valor">R$ 11.268</span>
+          <span class="chev-circ"><svg class="icone" aria-hidden="true"><use href="#i-chev"/></svg></span>
+        </button>
+        <div class="colapso" id="mais-indicadores" inert><div><div class="conteudo">
       <div class="kpis three">
         <article class="card kpi">
           <span class="kpi-icon"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none"><g><path d="M21 10C21.1313 10 21.2614 9.97419 21.3827 9.92395C21.5041 9.87371 21.6143 9.80005 21.7072 9.70718C21.8 9.61432 21.8737 9.50407 21.9239 9.38272C21.9742 9.26138 22 9.13133 22 9V6C22.0001 5.79018 21.9341 5.58565 21.8114 5.41545C21.6887 5.24524 21.5155 5.11799 21.3164 5.05176L12.3164 2.05176C12.111 1.9834 11.889 1.9834 11.6836 2.05176L2.68359 5.05176C2.48449 5.11799 2.31131 5.24524 2.18861 5.41545C2.0659 5.58565 1.99991 5.79018 2 6V9C1.99997 9.13133 2.02581 9.26138 2.07605 9.38272C2.12629 9.50407 2.19995 9.61432 2.29282 9.70718C2.38568 9.80005 2.49594 9.87371 2.61728 9.92395C2.73862 9.97419 2.86867 10 3 10H4V17.1843C3.41674 17.3897 2.91137 17.7707 2.55327 18.2748C2.19517 18.779 2.0019 19.3816 2 20V22C1.99997 22.1313 2.02581 22.2614 2.07605 22.3827C2.12629 22.5041 2.19995 22.6143 2.29282 22.7072C2.38568 22.8 2.49594 22.8737 2.61728 22.9239C2.73862 22.9742 2.86867 23 3 23H21C21.1313 23 21.2614 22.9742 21.3827 22.9239C21.5041 22.8737 21.6143 22.8 21.7072 22.7072C21.8 22.6143 21.8737 22.5041 21.9239 22.3827C21.9742 22.2614 22 22.1313 22 22V20C21.9981 19.3816 21.8048 18.779 21.4467 18.2748C21.0886 17.7707 20.5833 17.3897 20 17.1843V10H21ZM20 21H4V20C4.00026 19.7349 4.10571 19.4807 4.29319 19.2932C4.48066 19.1057 4.73486 19.0003 5 19H19C19.2651 19.0003 19.5193 19.1057 19.7068 19.2932C19.8943 19.4807 19.9997 19.7349 20 20V21ZM6 17V10H8V17H6ZM10 17V10H14V17H10ZM16 17V10H18V17H16ZM4 8V6.7207L12 4.0537L20 6.7207V8H4Z" fill="#FC5001"/></g></svg></span>
@@ -254,58 +241,42 @@
           <div><p class="label">Retiradas dos sócios</p><p class="value">R$ 8.000</p><p class="hint">R$ 8.000 retirados · nenhum aporte</p></div>
         </article>
       </div>
+        </div></div></div>
+      </div>
 
-      <!-- Cascata: posições em % de R$ 207.026 (vendas recebidas) -->
-      <article class="card waterfall">
-        <h2 class="section-title">Do que entrou ao que sobrou</h2>
-        <div class="wf" role="table" aria-label="Do que entrou ao que sobrou">
-          <div class="wf-row strong" role="row">
-            <span class="name">Vendas recebidas</span>
-            <span class="track"><span class="bar in" data-link="end" style="--l:0%;--w:100%"></span></span>
-            <span class="amount">R$ 207.026</span><span class="pct">100,0%</span>
-          </div>
-          <div class="wf-row" role="row">
-            <span class="name">Impostos</span>
-            <span class="track"><span class="bar out" data-link="start" style="--l:91.9%;--w:8.1%"></span></span>
-            <span class="amount">− R$ 16.800</span><span class="pct">8,1%</span>
-          </div>
-          <div class="wf-row" role="row">
-            <span class="name">Compras</span>
-            <span class="track"><span class="bar out" data-link="start" style="--l:66.7%;--w:25.2%"></span></span>
-            <span class="amount">− R$ 52.164</span><span class="pct">25,2%</span>
-          </div>
-          <div class="wf-row" role="row">
-            <span class="name">Despesas</span>
-            <span class="track"><span class="bar out" data-link="start" style="--l:33.3%;--w:33.4%"></span></span>
-            <span class="amount">− R$ 69.226</span><span class="pct">33,4%</span>
-          </div>
-          <div class="wf-row" role="row">
-            <span class="name">Outros da operação</span>
-            <span class="track"><span class="bar out" data-link="start" style="--l:32.4%;--w:0.9%"></span></span>
-            <span class="amount">− R$ 1.776</span><span class="pct">0,9%</span>
-          </div>
-          <div class="wf-row total" role="row">
-            <span class="name">Operação<small>resultado operacional</small></span>
-            <span class="track"><span class="bar result" data-link="end" style="--l:0%;--w:32.4%"></span></span>
-            <span class="amount">R$ 67.060</span><span class="pct">32,4%</span>
-          </div>
-          <div class="wf-row" role="row">
-            <span class="name">Parcelas<small>empréstimos</small></span>
-            <span class="track"><span class="bar out" data-link="start" style="--l:30.8%;--w:1.6%"></span></span>
-            <span class="amount">− R$ 3.268</span><span class="pct">1,6%</span>
-          </div>
-          <div class="wf-row" role="row">
-            <span class="name">Retiradas<small>e pró-labore</small></span>
-            <span class="track"><span class="bar out" data-link="start" style="--l:26.9%;--w:3.9%"></span></span>
-            <span class="amount">− R$ 8.000</span><span class="pct">3,9%</span>
-          </div>
-          <div class="wf-row total" role="row">
-            <span class="name">Sobrou<small>resultado final</small></span>
-            <span class="track"><span class="bar result" style="--l:0%;--w:26.9%"></span></span>
-            <span class="amount">R$ 55.792</span><span class="pct">26,9%</span>
-          </div>
+      <!-- As fatias somam R$ 207.026 (o que entrou); --v é o valor de cada uma -->
+      <article class="card destino">
+        <h2>De cada R$ 100 que entraram, sobraram R$ 27</h2>
+        <p>Entraram R$ 207.026 em setembro e sobraram R$ 55.792.</p>
+        <div class="fatias" aria-hidden="true">
+          <i style="--v:71002;--cor:var(--laranja-barra)"></i>
+          <i style="--v:52164;--cor:var(--laranja-barra-escuro)"></i>
+          <i style="--v:16800;--cor:var(--warm-gray-400)"></i>
+          <i style="--v:11268;--cor:var(--warm-gray-700)"></i>
+          <i style="--v:55792;--cor:var(--verde-positivo)"></i>
         </div>
+        <ul>
+          <li style="--cor:var(--laranja-barra)"><span>Despesas</span><b>R$ 71.002</b></li>
+          <li style="--cor:var(--laranja-barra-escuro)"><span>Compras</span><b>R$ 52.164</b></li>
+          <li style="--cor:var(--warm-gray-400)"><span>Impostos</span><b>R$ 16.800</b></li>
+          <li style="--cor:var(--warm-gray-700)"><span>Parcelas e retiradas</span><b>R$ 11.268</b></li>
+          <li class="sobrou" style="--cor:var(--verde-positivo)"><span>Sobrou</span><b>R$ 55.792</b></li>
+        </ul>
       </article>
+
+      <a class="card previsao" href="../hoje/index.html">
+        <div class="txt">
+          <p class="olho"><span class="selo s-ok">TUDO CERTO</span>PREVISÃO DE OUTUBRO</p>
+          <h2>Outubro deve sobrar R$ 51.927</h2>
+          <p>No ritmo atual, o mês vende cerca de R$ 192.919.</p>
+        </div>
+        <div class="meta">
+          <p>Vendido × contas do mês</p>
+          <p class="num"><b>R$ 41.028</b> de R$ 112.505</p>
+          <div class="medidor" style="--w:36%"><i></i></div>
+          <p class="falta">36% · faltam R$ 71.477</p>
+        </div>
+      </a>
     </section>
 
     <section class="stack" id="atencao">
@@ -316,28 +287,12 @@
             <p class="eyebrow">Setembro</p>
             <h2>1 problema em setembro, com 3 ações sugeridas</h2>
           </div>
-          <a class="btn-primary" href="../atencao/index.html">Ver o problema <svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none"><g><path d="M3.33333 8H12.6667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M8 3.33333L12.6667 8L8 12.6667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></g></svg></a>
-        </div>
-
-        <div>
-          <p class="areas-label">ÁREAS ANALISADAS</p>
-          <ul class="chips">
-            <li class="chip-area alert"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none"><g><path d="M12.8333 4.08333L7.875 9.04167L4.95833 6.125L1.16667 9.91667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#EC5F2A"/><path d="M9.33333 4.08333H12.8333V7.58333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#EC5F2A"/></g></svg>Vendas<span class="badge">1</span></li>
-            <li class="chip-area warn"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none"><g clip-path="url(#clip0_0_606-33)"><path d="M1.75 1.16667V5.25C1.75 5.89167 2.275 6.41667 2.91667 6.41667H5.25C5.55942 6.41667 5.85617 6.29375 6.07496 6.07496C6.29375 5.85617 6.41667 5.55942 6.41667 5.25V1.16667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cream)"/><path d="M4.08333 1.16667V12.8333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cream)"/><path d="M12.25 8.75V1.16667C11.4765 1.16667 10.7346 1.47396 10.1876 2.02094C9.64062 2.56792 9.33333 3.30979 9.33333 4.08333V7.58333C9.33333 8.225 9.85833 8.75 10.5 8.75H12.25ZM12.25 8.75V12.8333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cream)"/></g><defs><clipPath id="clip0_0_606-33"><rect width="14" height="14" fill="white"/></clipPath></defs></svg>Ficha Técnica<svg class="icon status" role="img" aria-label="Sem dados" preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none"><g clip-path="url(#clip0_0_785-34)"><path d="M11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M4.545 4.5C4.66255 4.16583 4.89458 3.88405 5.19998 3.70457C5.50538 3.52508 5.86445 3.45947 6.21359 3.51936C6.56273 3.57924 6.87941 3.76076 7.10754 4.03176C7.33567 4.30277 7.46053 4.64576 7.46 5C7.46 6 5.96 6.5 5.96 6.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M6 8.5H6.005" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/></g><defs><clipPath id="clip0_0_785-34"><rect width="12" height="12" fill="white"/></clipPath></defs></svg></li>
-            <li class="chip-area"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none"><g><path d="M3.5 1.16667H10.5C11.1443 1.16667 11.6667 1.689 11.6667 2.33333V11.6667C11.6667 12.311 11.1443 12.8333 10.5 12.8333H3.5C2.85567 12.8333 2.33333 12.311 2.33333 11.6667V2.33333C2.33333 1.689 2.85567 1.16667 3.5 1.16667Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M4.66667 3.5H9.33333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M9.33333 8.16667V10.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M9.33333 5.83333H9.33917" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M7 5.83333H7.00583" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M4.66667 5.83333H4.6725" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M7 8.16667H7.00583" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M4.66667 8.16667H4.6725" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M7 10.5H7.00583" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M4.66667 10.5H4.6725" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/></g></svg>Impostos<svg class="icon status" role="img" aria-label="OK" preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none"><g><path d="M10 3L4.5 8.5L2 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#4FA36B"/></g></svg></li>
-            <li class="chip-area"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none"><g clip-path="url(#clip0_0_704-37)"><path d="M5.25 12.25C5.25 12.5722 4.98883 12.8333 4.66667 12.8333C4.3445 12.8333 4.08333 12.5722 4.08333 12.25C4.08333 11.9278 4.3445 11.6667 4.66667 11.6667C4.98883 11.6667 5.25 11.9278 5.25 12.25Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M11.6667 12.25C11.6667 12.5722 11.4055 12.8333 11.0833 12.8333C10.7612 12.8333 10.5 12.5722 10.5 12.25C10.5 11.9278 10.7612 11.6667 11.0833 11.6667C11.4055 11.6667 11.6667 11.9278 11.6667 12.25Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M1.19583 1.19583H2.3625L3.91417 8.44083C3.97109 8.70617 4.11872 8.94336 4.33166 9.11158C4.54461 9.27981 4.80953 9.36854 5.08083 9.3625H10.7858C11.0514 9.36207 11.3088 9.27108 11.5156 9.10457C11.7224 8.93806 11.8662 8.70598 11.9233 8.44667L12.8858 4.1125H2.98667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/></g><defs><clipPath id="clip0_0_704-37"><rect width="14" height="14" fill="white"/></clipPath></defs></svg>Compras<svg class="icon status" role="img" aria-label="OK" preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none"><g><path d="M10 3L4.5 8.5L2 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#4FA36B"/></g></svg></li>
-            <li class="chip-area"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none"><g><path d="M2.33333 1.16667V12.8333L3.5 12.25L4.66667 12.8333L5.83333 12.25L7 12.8333L8.16667 12.25L9.33333 12.8333L10.5 12.25L11.6667 12.8333V1.16667L10.5 1.75L9.33333 1.16667L8.16667 1.75L7 1.16667L5.83333 1.75L4.66667 1.16667L3.5 1.75L2.33333 1.16667Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M9.33333 4.66667H5.83333C5.52391 4.66667 5.22717 4.78958 5.00838 5.00838C4.78958 5.22717 4.66667 5.52391 4.66667 5.83333C4.66667 6.14275 4.78958 6.4395 5.00838 6.65829C5.22717 6.87708 5.52391 7 5.83333 7H8.16667C8.47609 7 8.77283 7.12292 8.99162 7.34171C9.21042 7.5605 9.33333 7.85725 9.33333 8.16667C9.33333 8.47609 9.21042 8.77283 8.99162 8.99162C8.77283 9.21042 8.47609 9.33333 8.16667 9.33333H4.66667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M7 10.2083V3.79167" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/></g></svg>Despesas<svg class="icon status" role="img" aria-label="OK" preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none"><g><path d="M10 3L4.5 8.5L2 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#4FA36B"/></g></svg></li>
-            <li class="chip-area"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none"><g clip-path="url(#clip0_0_689-41)"><path d="M2.91667 2.33333H11.0833C11.7277 2.33333 12.25 2.85567 12.25 3.5V11.6667C12.25 12.311 11.7277 12.8333 11.0833 12.8333H2.91667C2.27233 12.8333 1.75 12.311 1.75 11.6667V3.5C1.75 2.85567 2.27233 2.33333 2.91667 2.33333Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M9.33333 1.16667V3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M4.66667 1.16667V3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M1.75 5.83333H12.25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M4.66667 8.16667H4.6725" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M7 8.16667H7.00583" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M9.33333 8.16667H9.33917" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M4.66667 10.5H4.6725" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M7 10.5H7.00583" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M9.33333 10.5H9.33917" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/></g><defs><clipPath id="clip0_0_689-41"><rect width="14" height="14" fill="white"/></clipPath></defs></svg>Hoje<svg class="icon status" role="img" aria-label="OK" preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none"><g><path d="M10 3L4.5 8.5L2 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#4FA36B"/></g></svg></li>
-            <li class="chip-area"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none"><g clip-path="url(#clip0_0_932-43)"><path d="M12.3725 9.26917C12.0014 10.1468 11.421 10.9201 10.6819 11.5216C9.9429 12.1231 9.06778 12.5343 8.13309 12.7195C7.19839 12.9046 6.23258 12.8579 5.32009 12.5835C4.40759 12.3092 3.5762 11.8155 2.89859 11.1455C2.22099 10.4756 1.71781 9.64994 1.43304 8.74064C1.14827 7.83133 1.09058 6.86612 1.26501 5.92937C1.43945 4.99262 1.84071 4.11287 2.43369 3.36702C3.02668 2.62117 3.79335 2.03194 4.66667 1.65083" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M12.8333 7C12.8333 6.23396 12.6825 5.47541 12.3893 4.76768C12.0961 4.05995 11.6665 3.41689 11.1248 2.87521C10.5831 2.33354 9.94005 1.90386 9.23232 1.6107C8.52459 1.31755 7.76604 1.16667 7 1.16667V7H12.8333Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/></g><defs><clipPath id="clip0_0_932-43"><rect width="14" height="14" fill="white"/></clipPath></defs></svg>Resultado<svg class="icon status" role="img" aria-label="OK" preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none"><g><path d="M10 3L4.5 8.5L2 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#4FA36B"/></g></svg></li>
-            <li class="chip-area"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none"><g clip-path="url(#clip0_0_903-45)"><path d="M1.75 12.8333H12.25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M3.5 10.5V6.41667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M5.83333 10.5V6.41667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M8.16667 10.5V6.41667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M10.5 10.5V6.41667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M7 1.16667L11.6667 4.08333H2.33333L7 1.16667Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/></g><defs><clipPath id="clip0_0_903-45"><rect width="14" height="14" fill="white"/></clipPath></defs></svg>Endividamento<svg class="icon status" role="img" aria-label="OK" preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none"><g><path d="M10 3L4.5 8.5L2 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#4FA36B"/></g></svg></li>
-            <li class="chip-area"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none"><g clip-path="url(#clip0_0_812-47)"><path d="M3.5 12.8333V2.33333C3.5 2.02391 3.62292 1.72717 3.84171 1.50838C4.0605 1.28958 4.35725 1.16667 4.66667 1.16667H9.33333C9.64275 1.16667 9.9395 1.28958 10.1583 1.50838C10.3771 1.72717 10.5 2.02391 10.5 2.33333V12.8333H3.5Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M3.5 7H2.33333C2.02391 7 1.72717 7.12292 1.50838 7.34171C1.28958 7.5605 1.16667 7.85725 1.16667 8.16667V11.6667C1.16667 11.9761 1.28958 12.2728 1.50838 12.4916C1.72717 12.7104 2.02391 12.8333 2.33333 12.8333H3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M10.5 5.25H11.6667C11.9761 5.25 12.2728 5.37292 12.4916 5.59171C12.7104 5.8105 12.8333 6.10725 12.8333 6.41667V11.6667C12.8333 11.9761 12.7104 12.2728 12.4916 12.4916C12.2728 12.7104 11.9761 12.8333 11.6667 12.8333H10.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M5.83333 3.5H8.16667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M5.83333 5.83333H8.16667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M5.83333 8.16667H8.16667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M5.83333 10.5H8.16667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/></g><defs><clipPath id="clip0_0_812-47"><rect width="14" height="14" fill="white"/></clipPath></defs></svg>Investimentos<svg class="icon status" role="img" aria-label="OK" preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none"><g><path d="M10 3L4.5 8.5L2 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#4FA36B"/></g></svg></li>
-            <li class="chip-area"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none"><g clip-path="url(#clip0_0_681-49)"><path d="M12.25 2.91667C12.25 3.88316 9.89949 4.66667 7 4.66667C4.1005 4.66667 1.75 3.88316 1.75 2.91667C1.75 1.95017 4.1005 1.16667 7 1.16667C9.89949 1.16667 12.25 1.95017 12.25 2.91667Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M1.75 2.91667V11.0833C1.75 11.5475 2.30312 11.9926 3.28769 12.3208C4.27226 12.649 5.60761 12.8333 7 12.8333C8.39239 12.8333 9.72774 12.649 10.7123 12.3208C11.6969 11.9926 12.25 11.5475 12.25 11.0833V2.91667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/><path d="M1.75 7C1.75 7.46413 2.30312 7.90925 3.28769 8.23744C4.27226 8.56563 5.60761 8.75 7 8.75C8.39239 8.75 9.72774 8.56563 10.7123 8.23744C11.6969 7.90925 12.25 7.46413 12.25 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--cinza-legenda)"/></g><defs><clipPath id="clip0_0_681-49"><rect width="14" height="14" fill="white"/></clipPath></defs></svg>Central de Dados<svg class="icon status" role="img" aria-label="OK" preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none"><g><path d="M10 3L4.5 8.5L2 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#4FA36B"/></g></svg></li>
-          </ul>
+          <a class="btn-primary" href="../atencao/index.html?cenario=um-problema">Ver o problema <svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none"><g><path d="M3.33333 8H12.6667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M8 3.33333L12.6667 8L8 12.6667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></g></svg></a>
         </div>
 
         <div class="divider"></div>
 
-        <a class="problem" href="../atencao/index.html#problema-vendas">
+        <a class="problem" href="../atencao/index.html?cenario=um-problema#problema-vendas">
           <span class="num">1</span>
           <span class="text">
             <strong>As vendas ficaram R$ 8.317 abaixo de agosto</strong>
@@ -360,6 +315,12 @@
         </div>
       </article>
     </section>
+    <!-- Barra do Rook: fica fixa no rodapé da janela e abre o drawer (rook.js) -->
+    <button class="barra-rook" type="button" aria-controls="drawer" aria-expanded="false" data-drawer-open>
+      <svg class="simbolo" aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><g><g><path d="M9.44591 14.7792L11.4018 8.9117H13.9316L15.8874 14.7792L21.755 16.7351V19.2649L15.8874 21.2208L13.9316 27.0883H11.4018L9.44591 21.2208L3.57836 19.2649V16.7351L9.44591 14.7792ZM12.6667 13.5497L11.7649 16.255L10.9216 17.0982L8.21637 18L10.9216 18.9018L11.7649 19.745L12.6667 22.4503L13.5684 19.745L14.4117 18.9018L17.117 18L14.4117 17.0982L13.5684 16.255L12.6667 13.5497Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/><path d="M21.5342 6.86754L22.5744 3.74702H24.0923L25.1325 6.86754L28.253 7.90772V9.42561L25.1325 10.4658L24.0923 13.5863H22.5744L21.5342 10.4658L18.4137 9.42561V7.90772L21.5342 6.86754Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/></g></g></svg>
+      <span class="txt">O que você quer entender hoje?</span>
+      <span class="send" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><g><path d="M8 2.66667C5.05448 2.66667 2.66667 5.05448 2.66667 8C2.66667 9.12809 3.01616 10.1726 3.61278 11.0336C3.81022 11.3185 3.85782 11.6989 3.70142 12.0354L3.09819 13.3333H8C10.9455 13.3333 13.3333 10.9455 13.3333 8C13.3333 5.05448 10.9455 2.66667 8 2.66667ZM1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667H2.57439C1.81824 14.6667 1.33991 13.8622 1.68937 13.201L2.4145 11.6409C1.73081 10.5939 1.33333 9.34246 1.33333 8Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFAF8"/><path d="M7.5286 5.5286C7.78895 5.26825 8.21106 5.26825 8.4714 5.5286L10.4714 7.5286C10.5964 7.65362 10.6667 7.82319 10.6667 8C10.6667 8.17681 10.5964 8.34638 10.4714 8.47141L8.4714 10.4714C8.21105 10.7318 7.78894 10.7318 7.5286 10.4714C7.26825 10.2111 7.26825 9.78894 7.5286 9.5286L8.39052 8.66667L6 8.66667C5.63181 8.66667 5.33333 8.36819 5.33333 8C5.33333 7.63181 5.63181 7.33333 6 7.33333L8.39052 7.33333L7.5286 6.4714C7.26825 6.21106 7.26825 5.78895 7.5286 5.5286Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFAF8"/></g></svg></span>
+    </button>
   </main>
 
   <!-- ========== Drawer · Pergunte ao Rook ========== -->
@@ -375,9 +336,15 @@
       <button class="send" type="submit" aria-label="Enviar"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none"><g><path d="M8 2.66667C5.05448 2.66667 2.66667 5.05448 2.66667 8C2.66667 9.12809 3.01616 10.1726 3.61278 11.0336C3.81022 11.3185 3.85782 11.6989 3.70142 12.0354L3.09819 13.3333H8C10.9455 13.3333 13.3333 10.9455 13.3333 8C13.3333 5.05448 10.9455 2.66667 8 2.66667ZM1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667H2.57439C1.81824 14.6667 1.33991 13.8622 1.68937 13.201L2.4145 11.6409C1.73081 10.5939 1.33333 9.34246 1.33333 8Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFAF8"/><path d="M7.5286 5.5286C7.78895 5.26825 8.21106 5.26825 8.4714 5.5286L10.4714 7.5286C10.5964 7.65362 10.6667 7.82319 10.6667 8C10.6667 8.17681 10.5964 8.34638 10.4714 8.47141L8.4714 10.4714C8.21105 10.7318 7.78894 10.7318 7.5286 10.4714C7.26825 10.2111 7.26825 9.78894 7.5286 9.5286L8.39052 8.66667L6 8.66667C5.63181 8.66667 5.33333 8.36819 5.33333 8C5.33333 7.63181 5.63181 7.33333 6 7.33333L8.39052 7.33333L7.5286 6.4714C7.26825 6.21106 7.26825 5.78895 7.5286 5.5286Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFAF8"/></g></svg></button>
     </form>
 
+    <section class="leitura-rook">
+      <span class="olho">LEITURA DO ROOK</span>
+      <b>Setembro foi um bom mês</b>
+      <p>Sobraram R$ 55.792, e outubro deve sobrar R$ 51.927. As vendas ficaram R$ 8.317 abaixo de agosto.</p>
+    </section>
+
     <h4>Sugestões para você</h4>
     <div class="suggestions">
-      <button type="button">Por que meu lucro caiu?</button>
+      <button type="button">Por que sobrou esse valor?</button>
       <button type="button">Onde estou gastando mais?</button>
       <button type="button">Posso contratar alguém?</button>
       <button type="button">Como melhorar minha margem?</button>
@@ -395,11 +362,32 @@
   </aside>
   </div>
 
-  <button class="ask-fab" type="button" aria-controls="drawer" aria-expanded="false" data-drawer-open>
-    <svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none"><g><g><path d="M9.44591 14.7792L11.4018 8.9117H13.9316L15.8874 14.7792L21.755 16.7351V19.2649L15.8874 21.2208L13.9316 27.0883H11.4018L9.44591 21.2208L3.57836 19.2649V16.7351L9.44591 14.7792ZM12.6667 13.5497L11.7649 16.255L10.9216 17.0982L8.21637 18L10.9216 18.9018L11.7649 19.745L12.6667 22.4503L13.5684 19.745L14.4117 18.9018L17.117 18L14.4117 17.0982L13.5684 16.255L12.6667 13.5497Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/><path d="M21.5342 6.86754L22.5744 3.74702H24.0923L25.1325 6.86754L28.253 7.90772V9.42561L25.1325 10.4658L24.0923 13.5863H22.5744L21.5342 10.4658L18.4137 9.42561V7.90772L21.5342 6.86754Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/></g></g></svg>Pergunte ao Rook
-  </button>
 </div>
 
+<script>
+window.rookRespostas = {
+  'Por que sobrou esse valor?': {
+    t: 'Entrou mais do que saiu: de cada R$ 100, sobraram R$ 27.',
+    d: 'Entraram R$ 207.026 e saíram R$ 151.234 em setembro. As despesas foram a maior saída, com R$ 71.002.',
+    mais: ['Onde estou gastando mais?', 'Como melhorar minha margem?'],
+  },
+  'Onde estou gastando mais?': {
+    t: 'Nas despesas: R$ 71.002, ou R$ 34 de cada R$ 100 que entraram.',
+    d: 'Depois vêm as compras, com R$ 52.164, e os impostos, com R$ 16.800.',
+    mais: ['Como melhorar minha margem?'],
+  },
+  'Posso contratar alguém?': {
+    t: 'Há folga, mas espere as vendas reagirem.',
+    d: 'Outubro deve sobrar R$ 51.927. Como setembro vendeu R$ 8.317 a menos, teste primeiro um reforço só nos dias de maior movimento.',
+    mais: ['Por que sobrou esse valor?'],
+  },
+  'Como melhorar minha margem?': {
+    t: 'Comece pela segunda-feira, o dia mais fraco.',
+    d: 'Uma oferta nesse dia pode trazer até R$ 2.495 a mais no mês, sem aumentar as contas fixas.',
+    mais: ['Onde estou gastando mais?'],
+  },
+};
+</script>
 <script src="../../compartilhado/rook.js"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 /* =========================================================================
    Rook · comportamentos compartilhados entre as telas
-   - Drawer (abrir/fechar, lembrar a escolha, Esc, modo sobreposto)
+   - Barra do Rook no rodapé e drawer (abrir/fechar, Esc, modo sobreposto)
+   - Conversa no drawer (perguntar, responder, continuar, começar de novo)
+   - Detalhes que abrem e fecham ([data-detalhe])
    - Campo de pergunta do drawer (cresce com o texto)
    - Abas do drawer
    - Seletor Caixa / Competência (data-visao), só na tela de Atenção
@@ -8,19 +10,26 @@
    - Widget "Ative o seu Rook": mostra os passos ativados no protótipo
    Carregar no fim do <body>.
 
-   Estado inicial do drawer:
-   - <html data-drawer="aberto|fechado"> força o estado (não é salvo).
-   - Cenário "drawer-fechado" da barra do protótipo também força fechado.
-   - Sem isso, vale a última escolha da pessoa (telas largas).
-   API: window.rookDrawer.abrir() / .fechar()
+   Regra do Rook IA:
+   - Tudo do Rook IA (leitura, sugestões, conversas) fica dentro do drawer.
+   - O drawer começa SEMPRE fechado. Quem abre é a barra fixa no rodapé
+     (.barra-rook, com data-drawer-open), que some enquanto ele está aberto
+     e volta ao fechar (X, Esc ou clique fora, em telas menores).
+   - Só os cenários do protótipo "drawer-aberto" e "drawer-resposta" abrem sozinhos.
+
+   Respostas: cada tela pode definir, antes deste arquivo,
+     window.rookRespostas = { 'Pergunta': { t: 'Resposta curta', d: 'Explicação', mais: ['Outra pergunta'] } }
+   Pergunta sem resposta cadastrada mostra um aviso de protótipo.
+
+   API: window.rookDrawer.abrir() / .fechar() / .perguntar(texto)
    ========================================================================= */
 
 (() => {
   const root = document.documentElement;
   const app = document.querySelector('.app');
   const drawer = document.getElementById('drawer');
-  const fab = document.querySelector('[data-drawer-open]');
-  if (!app || !drawer || !fab) return;
+  const barra = document.querySelector('[data-drawer-open]');
+  if (!app || !drawer || !barra) return;
 
   /* ----- Campo de pergunta ----- */
   const input = drawer.querySelector('.ask textarea');
@@ -45,36 +54,25 @@
 
   /* ----- Abrir / fechar ----- */
   const overlay = matchMedia('(max-width: 1360px)');
-  const KEY = 'rook.drawer';
-  const store = {
-    get: () => { try { return localStorage.getItem(KEY); } catch { return null; } },
-    set: v => { try { localStorage.setItem(KEY, v); } catch {} },
-  };
-  const forcado = root.dataset.drawer || (root.dataset.cenario === 'drawer-fechado' ? 'fechado' : null);
-
   function setOpen(open, { focus = true } = {}) {
     app.classList.toggle('drawer-closed', !open);
     drawer.inert = !open;
-    fab.setAttribute('aria-expanded', String(open));
-    if (!overlay.matches && !forcado) store.set(open ? 'open' : 'closed');
+    barra.setAttribute('aria-expanded', String(open));
     if (!focus) return;
     if (open) setTimeout(() => {
       const alvo = input && input.offsetParent ? input : drawer.querySelector('[data-drawer-close]');
       alvo?.focus({ preventScroll: true });
     }, 200);
-    else fab.focus({ preventScroll: true });
+    else barra.focus({ preventScroll: true });
   }
 
-  // No modo sobreposto começa fechado; senão respeita o estado forçado ou a última escolha.
-  const initial = () => overlay.matches ? false
-    : forcado ? forcado === 'aberto'
-    : store.get() !== 'closed';
+  const cenario = root.dataset.cenario;
   app.classList.add('no-anim');
-  setOpen(initial(), { focus: false });
+  setOpen(cenario === 'drawer-aberto' || cenario === 'drawer-resposta', { focus: false });
   requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('no-anim')));
 
-  overlay.addEventListener('change', () => setOpen(initial(), { focus: false }));
-  fab.addEventListener('click', () => setOpen(true));
+  // A barra é um convite para perguntar: abre na aba do campo, pronto para digitar
+  barra.addEventListener('click', () => { mostrarAba('pergunte'); setOpen(true); });
   document.querySelectorAll('[data-drawer-close]').forEach(el => el.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !app.classList.contains('drawer-closed')) setOpen(false);
@@ -101,14 +99,97 @@
     });
   });
 
+  /* ----- Conversa ----- */
+  const respostas = window.rookRespostas ?? {};
+  const SEM_RESPOSTA = {
+    t: 'Esta pergunta ainda não tem resposta no protótipo.',
+    d: 'No sistema, a resposta aparece aqui, com os dados da tela que você está vendo.',
+  };
+  const form = input?.form;
+  const painel = form?.parentElement;          // o drawer ou o painel "Pergunte ao Rook"
+  const convite = input?.placeholder;
+  let conversa = null;
+  const cria = (tag, classe, texto) => {
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto) el.textContent = texto;
+    return el;
+  };
+
+  function iniciarConversa() {
+    conversa = cria('div', 'conversa');
+    conversa.setAttribute('aria-live', 'polite');
+    const nova = cria('button', 'nova', 'Nova conversa');
+    nova.type = 'button';
+    nova.addEventListener('click', encerrarConversa);
+    conversa.append(nova);
+    form.before(conversa);
+    painel.append(form);                       // o campo passa para o rodapé do drawer
+    painel.classList.add('em-conversa');
+    input.placeholder = 'Continue a conversa';
+  }
+  function encerrarConversa() {
+    conversa.before(form);
+    conversa.remove(); conversa = null;
+    painel.classList.remove('em-conversa');
+    input.placeholder = convite;
+    input.dispatchEvent(new Event('input'));
+    drawer.scrollTop = 0;
+    input.focus({ preventScroll: true });
+  }
+  function perguntar(texto, { focus = true } = {}) {
+    texto = texto.trim();
+    if (!texto || !form) return;
+    mostrarAba('pergunte');
+    if (!conversa) iniciarConversa();
+    conversa.querySelectorAll('.troca .suggestions').forEach(el => el.remove());   // só a última resposta sugere
+    const r = respostas[texto] ?? SEM_RESPOSTA;
+    const troca = cria('div', 'troca');
+    const resposta = cria('div', 'resposta');
+    const autor = cria('span', 'autor');
+    autor.append(barra.querySelector('.simbolo').cloneNode(true), 'Rook');
+    resposta.append(autor, cria('b', '', r.t), cria('p', '', r.d));
+    troca.append(cria('p', 'pergunta', texto), resposta);
+    if (r.mais) {
+      const mais = cria('div', 'suggestions');
+      r.mais.forEach(q => { const b = cria('button', '', q); b.type = 'button'; mais.append(b); });
+      troca.append(mais);
+    }
+    conversa.append(troca);
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    drawer.scrollTo({ top: conversa.children.length > 2 ? drawer.scrollHeight : 0, behavior: 'smooth' });
+    if (focus) input.focus({ preventScroll: true });
+  }
+
+  form?.addEventListener('submit', e => { e.preventDefault(); perguntar(input.value); });
+  // Sugestões, "Explore mais" e conversas recentes já fazem a pergunta
+  drawer.addEventListener('click', e => {
+    const sugestao = e.target.closest('.suggestions button');
+    if (sugestao) return perguntar(sugestao.textContent);
+    const recente = e.target.closest('.recent a');
+    if (recente) { e.preventDefault(); perguntar(recente.querySelector('.q').textContent); }
+    else if (e.target.closest('.recent-head a')) e.preventDefault();
+  });
+  if (cenario === 'drawer-resposta') perguntar(Object.keys(respostas)[0] ?? '', { focus: false });
+
   window.rookDrawer = {
     mostrarAba,
+    perguntar,
     sobreposto: () => overlay.matches,
     abrir: opts => setOpen(true, opts),
     fechar: opts => setOpen(false, opts),
     aberto: () => !app.classList.contains('drawer-closed'),
   };
 })();
+
+/* ----- Detalhes que abrem e fecham (Home e Hoje) -----
+   <div class="detalhe"><button data-detalhe>…</button><div class="colapso" inert>…</div></div> */
+document.querySelectorAll('[data-detalhe]').forEach(btn => btn.addEventListener('click', () => {
+  const aberto = btn.parentElement.classList.toggle('aberto');
+  btn.setAttribute('aria-expanded', String(aberto));
+  btn.nextElementSibling.inert = !aberto;
+}));
 
 /* ----- Tema claro / escuro ----- */
 (() => {

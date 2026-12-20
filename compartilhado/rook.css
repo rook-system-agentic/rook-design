@@ -24,6 +24,7 @@
   --linha-destaque: #231A17;
   --fundo-tela: #080504;
   --fundo-profundo: #0F0B09;
+  --campo: #251F1C;
   --input-bg: #0A0704;
   --surface-nav: #18140F;
   --cream: #DDD4CE;
@@ -47,6 +48,7 @@
   --linha-area: #2A160E;
   --verde-positivo: #6CD48A;
   --verde-fundo: #1D3324;
+  --verde-borda: #2E4A36;
   --selo-ok-bg: #6CD48A;
   --selo-ok-txt: #0F3D1F;
   --selo-neutro-bg: #3A302C;
@@ -59,10 +61,14 @@
   /* Abas de seção, gráficos e caixas da análise */
   --aba-ativa: #18140F;
   --grade-grafico: rgba(255,255,255,.08);
+  --laranja-barra: #F2792C;
+  --laranja-barra-escuro: #B43B01;
+  --barra-dia: #5A4B44;
+  --barra-abaixo: #8A4A35;
   --borda-analise: #675C56;
   --divisor-analise: #54403A;
   --shadow-drawer: 0 -6px 20px rgba(0,0,0,.6);
-  --shadow-fab: 0 8px 24px rgba(0,0,0,.55);
+  --shadow-barra: 0 8px 24px rgba(0,0,0,.5);
   --scrim: rgba(8,5,4,.6);
   --hero-fade-start: rgba(0,0,0,.1);
   --hero-fade-end: #000;
@@ -94,6 +100,7 @@
   --linha-destaque: #F8F2EE;
   --fundo-tela: #F6F1EE;
   --fundo-profundo: #FAF6F3;
+  --campo: #FFFFFF;
   --input-bg: #FBF8F6;
   --surface-nav: #EFE7E2;
   --cream: #2B1D17;
@@ -114,6 +121,7 @@
   --linha-area: #FFFBF8;
   --verde-positivo: #1E8A47;
   --verde-fundo: #E2F4E8;
+  --verde-borda: #B4DDC2;
   --selo-ok-bg: #D7F0DF;
   --selo-ok-txt: #146B35;
   --selo-neutro-bg: #EFE6E0;
@@ -124,10 +132,12 @@
   --alert-hover: #FFDCCB;
   --aba-ativa: #FFFFFF;
   --grade-grafico: rgba(43,29,23,.10);
+  --barra-dia: #B7A69C;
+  --barra-abaixo: #C97F66;
   --borda-analise: #DCCEC5;
   --divisor-analise: #E0D3CB;
   --shadow-drawer: 0 0 28px rgba(60,32,18,.10);
-  --shadow-fab: 0 8px 24px rgba(60,32,18,.16);
+  --shadow-barra: 0 8px 24px rgba(60,32,18,.16);
   --scrim: rgba(43,29,23,.32);
   --hero-fade-start: rgba(246,241,238,0);
   --hero-fade-end: #F6F1EE;
@@ -305,6 +315,8 @@ a { color: inherit; text-decoration: none; }
 .kpi .value { font-size: 21px; font-weight: 500; margin-top: 4px; }
 .kpi .hint { font-size: 12px; color: var(--warm-gray-400); margin-top: 4px; }
 .kpi.muted .hint { color: var(--off-white); }
+/* Na linha de quatro, os ícones ficam alinhados mesmo quando um texto quebra */
+.kpis.four .kpi { justify-content: flex-start; }
 /* Rótulo em cinza, sem negrito (telas de jornada, ex.: Vendas) */
 .kpis.suave .label { font-weight: 400; color: var(--warm-gray-400); }
 
@@ -332,24 +344,26 @@ a { color: inherit; text-decoration: none; }
 .app.drawer-closed .drawer-slot { width: 0; }
 .app.drawer-closed .drawer { transform: translateX(32px); opacity: 0; }
 
-/* Botão flutuante para reabrir */
-.ask-fab {
-  position: fixed; right: 24px; bottom: 24px; z-index: 40;
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 8px 18px 8px 8px; border-radius: 40px;
-  background: var(--expresso); border: 1px solid var(--borda-destaque);
-  box-shadow: var(--shadow-fab);
-  font-size: 14px; font-weight: 600; color: var(--cream);
-  opacity: 0; transform: translateY(12px) scale(.96); pointer-events: none; visibility: hidden;
+/* Barra do Rook: última linha do conteúdo, presa a 24px do rodapé da janela.
+   Como faz parte do conteúdo, acompanha a largura dele e nunca cobre o último card.
+   Some com o drawer aberto e volta quando ele fecha. */
+.barra-rook {
+  position: sticky; bottom: 24px; z-index: 40; margin: auto 24px 24px; height: 58px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 20px; text-align: left;
+  background: var(--campo); border: 1px solid var(--borda-destaque); border-radius: 16px;
+  box-shadow: var(--shadow-barra); font-size: 14px; color: var(--cream);
   transition:
-    opacity 240ms var(--ease), transform 320ms var(--ease),
-    visibility 0s linear 320ms, border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+    opacity 240ms var(--ease) 160ms, transform 320ms var(--ease) 160ms, visibility 0s,
+    border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
-.ask-fab :is(img,svg) { width: 32px; height: 32px; }
-.ask-fab:hover { border-color: var(--rook-orange); background-color: var(--caixa-interna); }
-.app.drawer-closed .ask-fab {
-  opacity: 1; transform: none; pointer-events: auto; visibility: visible;
-  transition-delay: 160ms, 160ms, 0s, 0s, 0s;
+.barra-rook .simbolo { width: 24px; height: 24px; flex-shrink: 0; }
+.barra-rook .txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-rook:hover { border-color: var(--rook-orange); }
+.barra-rook:hover .send { background-color: #FF6A26; }
+.barra-rook:focus-visible { outline: 2px solid var(--rook-orange); outline-offset: 3px; }
+.app:not(.drawer-closed) .barra-rook {
+  opacity: 0; transform: translateY(24px); visibility: hidden; pointer-events: none;
+  transition: opacity 200ms var(--ease), transform 280ms var(--ease), visibility 0s linear 280ms;
 }
 
 .app.no-anim *, .app.no-anim *::before, .app.no-anim *::after { transition: none !important; }
@@ -399,6 +413,33 @@ a { color: inherit; text-decoration: none; }
 .recent a:hover { transform: translateX(2px); }
 .recent-head a:hover { color: #FF7A3D; }
 
+/* Leitura do Rook: resumo da tela, no topo do drawer */
+.leitura-rook { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: var(--caixa-interna); border: 1px solid var(--borda-destaque); border-radius: var(--radius-l); }
+.leitura-rook .olho { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--rook-orange); }
+.leitura-rook b { font-size: 14px; font-weight: 600; }
+.leitura-rook p { font-size: 12px; line-height: 1.35; color: var(--warm-gray-400); }
+
+/* Conversa: ocupa o drawer depois da primeira pergunta; o campo desce para o rodapé */
+.em-conversa > :not(.drawer-head, .dw-abas, .conversa, .ask) { display: none; }
+.dw-painel.em-conversa { flex: 1; }
+.conversa { display: flex; flex-direction: column; gap: 24px; }
+.conversa .nova { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--rook-orange); }
+.conversa .nova:hover { color: #FF7A3D; }
+.troca { display: flex; flex-direction: column; gap: 16px; }
+.troca .pergunta { align-self: flex-end; max-width: 90%; padding: 10px 14px; border-radius: var(--radius-l); background: var(--laranja-tinta); font-size: 12px; overflow-wrap: anywhere; }
+.troca .resposta { display: flex; flex-direction: column; gap: 8px; }
+.troca .autor { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+.troca .autor svg { width: 18px; height: 18px; }
+.troca .resposta b { font-size: 14px; font-weight: 600; }
+.troca .resposta p { font-size: 12px; line-height: 1.35; color: var(--warm-gray-400); }
+.troca .suggestions { flex-direction: column; align-items: flex-start; }
+.suggestions button { text-align: left; }
+.em-conversa > .ask { margin-top: auto; position: sticky; bottom: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .troca { animation: troca .3s var(--ease); }
+  @keyframes troca { from { opacity: 0; transform: translateY(8px); } }
+}
+
 /* Abas do drawer (ex.: Atenção / Pergunte ao Rook, Análise / Pergunte ao Rook) */
 .dw-abas[hidden] { display: none; }
 .dw-abas { display: flex; background: var(--coffee); border-radius: var(--radius-l); }
@@ -411,6 +452,69 @@ a { color: inherit; text-decoration: none; }
 .dw-painel { display: flex; flex-direction: column; gap: 24px; }
 .dw-painel[hidden] { display: none; }
 .dw-intro { font-size: 16px; }
+
+/* ---------- Página com cabeçalho em destaque (Atenção e Hoje) ---------- */
+.pagina { padding: 24px 24px 48px; display: flex; flex-direction: column; gap: 40px; }
+.cabecalho {
+  display: flex; align-items: center; gap: 16px; padding: 24px; border-radius: 16px;
+  background: linear-gradient(to right, transparent 0%, transparent 55%, var(--brilho-cabecalho) 100%);
+}
+.cabecalho .ico { width: 56px; height: 56px; border-radius: 56px; background: var(--coffee); display: grid; place-items: center; flex-shrink: 0; color: var(--rook-orange); }
+.cabecalho .ico .icone { width: 26px; height: 26px; }
+.cabecalho .tit { flex: 1; min-width: 0; }
+.cabecalho h1 { font-size: 28px; font-weight: 700; }
+.cabecalho .tit p { font-size: 16px; color: var(--cinza-legenda); margin-top: 6px; }
+.titulo-secao h2 { font-size: 18px; font-weight: 700; }
+.titulo-secao p { font-size: 14px; color: var(--cinza-legenda); margin-top: 4px; }
+
+/* ---------- Selos ---------- */
+.selo { padding: 4px 8px; border-radius: var(--radius-s); font-size: 11px; font-weight: 700; letter-spacing: .6px; white-space: nowrap; }
+.selo.s-problema { background: var(--rook-orange); color: #fff; }
+.selo.s-ok { background: var(--selo-ok-bg); color: var(--selo-ok-txt); }
+.selo.s-neutro { background: var(--selo-neutro-bg); color: var(--selo-neutro-txt); }
+
+/* ---------- Recolher / expandir com altura animada ----------
+   Quem tem .aberto mostra o .colapso. O recolhido fica inert (fora do Tab). */
+.chev-circ { width: 32px; height: 32px; border-radius: 16px; background: var(--caixa-interna); display: grid; place-items: center; flex-shrink: 0; color: var(--warm-gray-400); transition: background-color var(--dur) var(--ease); }
+.chev-circ .icone { fill: none; transform: rotate(90deg); transition: transform 360ms var(--ease); }
+.aberto > * > .chev-circ .icone, .aberto > * > * > .chev-circ .icone { transform: rotate(-90deg); }
+.colapso { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--ease); }
+.aberto > .colapso { grid-template-rows: 1fr; }
+.colapso > div { overflow: hidden; min-height: 0; }
+.colapso .conteudo { opacity: 0; transition: opacity 260ms var(--ease); }
+.aberto > .colapso .conteudo { opacity: 1; transition-delay: 120ms; }
+
+/* ---------- Card / Detalhe recolhido (Home e Hoje) ----------
+   <div class="detalhe"><button data-detalhe>…</button><div class="colapso">…</div></div> */
+.detalhe > button { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 20px; text-align: left; }
+.detalhe > button:hover { border-color: var(--borda-destaque); }
+.detalhe > button:focus-visible { outline: 2px solid var(--rook-orange); outline-offset: 2px; }
+.detalhe .kpi-icon { color: var(--rook-orange); flex-shrink: 0; }
+.detalhe .txt { flex: 1; min-width: 0; }
+.detalhe .txt b { display: block; font-size: 16px; font-weight: 600; }
+.detalhe .txt span { display: block; font-size: 12px; color: var(--warm-gray-400); margin-top: 4px; }
+.detalhe .valor { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.detalhe > button:hover .chev-circ { background: var(--coffee); }
+.detalhe .conteudo { padding-top: 16px; }
+
+/* ---------- Card / Previsão do mês (Home e Hoje) ---------- */
+.previsao { display: flex; align-items: center; gap: 24px; padding: 24px; border-color: var(--verde-borda); }
+.previsao .txt { flex: 1; min-width: 0; }
+.previsao .olho { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 1.2px; color: var(--warm-gray-400); }
+.previsao h2 { font-size: 24px; font-weight: 700; margin-top: 10px; }
+.previsao h2 + p { font-size: 14px; color: var(--warm-gray-400); margin-top: 10px; }
+.previsao .meta { width: 300px; flex-shrink: 0; padding: 18px 16px; border-radius: var(--radius-l); background: var(--caixa-interna); font-size: 13px; color: var(--warm-gray-400); }
+.previsao .meta b { font-size: 26px; font-weight: 400; color: var(--cream); }
+.previsao .meta .num { margin-top: 8px; }
+.medidor { height: 8px; border-radius: 4px; background: var(--neutro); overflow: hidden; }
+.medidor i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--cor, var(--barra-dia)); }
+.previsao .medidor { --cor: var(--verde-positivo); margin: 10px 0 12px; }
+.previsao .falta { font-size: 12px; font-weight: 600; color: var(--verde-positivo); }
+a.previsao:hover { border-color: var(--verde-positivo); }
+
+/* ---------- Barra única dividida em partes (para onde foi o dinheiro) ---------- */
+.fatias { display: flex; gap: 3px; height: 40px; border-radius: var(--radius-m); overflow: hidden; }
+.fatias i { flex: var(--v) 0 0; min-width: 3px; background: var(--cor); }
 
 /* ---------- Hover suave (complementos) ---------- */
 .icon-btn:hover, .send:hover { background-color: var(--caixa-interna); }
@@ -448,15 +552,21 @@ a { color: inherit; text-decoration: none; }
   .app:not(.drawer-closed) .drawer-scrim { opacity: 1; pointer-events: auto; }
 }
 @media (max-width: 1100px) {
+  .cabecalho { flex-wrap: wrap; }
   .kpis.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
+  .previsao { flex-direction: column; align-items: stretch; }
+  .previsao .meta { width: auto; }
   .kpis.three { grid-template-columns: 1fr; }
   .aside { display: none; }
   .top-actions .icon-btn:not(.avatar):not(.theme-toggle) { display: none; }
 }
 /* Celular: mês e ações na primeira linha, faixa de atenção embaixo */
 @media (max-width: 560px) {
+  .barra-rook { margin: auto 16px 16px; bottom: 16px; }
+  .detalhe > button { gap: 12px; padding: 16px; }
+  .detalhe .kpi-icon { width: 40px; height: 40px; }
   .topbar { flex-wrap: wrap; }
   .topbar-left { display: contents; }
   .top-actions { gap: 8px; }

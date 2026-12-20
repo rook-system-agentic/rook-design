@@ -35,7 +35,7 @@
 .dica {
   position: absolute; top: 0; left: 0; pointer-events: none; z-index: 2; white-space: nowrap;
   padding: 8px 12px; border-radius: var(--radius-m); background: var(--caixa-interna); border: 1px solid var(--borda-destaque);
-  box-shadow: var(--shadow-fab); opacity: 0; transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+  box-shadow: var(--shadow-barra); opacity: 0; transition: opacity 160ms var(--ease), transform 160ms var(--ease);
 }
 .grafico.lendo .dica { opacity: 1; }
 .dica b { display: block; font-size: 14px; font-weight: 600; }

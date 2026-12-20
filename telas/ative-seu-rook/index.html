@@ -57,7 +57,7 @@
   :root[data-theme="light"] { --campo: #F5EEE9; --campo-dica: #7D7069; }
   .modais { position: fixed; inset: var(--proto-h, 0px) 0 0; z-index: 60; overflow-y: auto; padding: 24px 16px; background: var(--scrim); display: grid; grid-template-columns: minmax(0, 1fr); opacity: 0; visibility: hidden; transition: opacity var(--dur) var(--ease), visibility var(--dur); }
   .modais.aberto { opacity: 1; visibility: visible; transition: opacity var(--dur) var(--ease), visibility 0s; }
-  .modal { width: 100%; max-width: 640px; margin: auto; padding: 32px; display: flex; flex-direction: column; gap: 32px; background: var(--expresso); border: 1px solid var(--borda-destaque); border-radius: 24px; box-shadow: var(--shadow-fab); outline: none; }
+  .modal { width: 100%; max-width: 640px; margin: auto; padding: 32px; display: flex; flex-direction: column; gap: 32px; background: var(--expresso); border: 1px solid var(--borda-destaque); border-radius: 24px; box-shadow: var(--shadow-barra); outline: none; }
   .modais [hidden] { display: none !important; }
   .modal.largo { max-width: 814px; gap: 24px; }
   .modal h2 { font-size: 24px; font-weight: 700; }
@@ -162,7 +162,7 @@
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app drawer-closed">
 
   <!-- ========== Aside ========== -->
   <aside class="aside" aria-label="Menu principal">
@@ -297,6 +297,12 @@
         </li>
       </ol>
     </div>
+    <!-- Barra do Rook: fica fixa no rodapé da janela e abre o drawer (rook.js) -->
+    <button class="barra-rook" type="button" aria-controls="drawer" aria-expanded="false" data-drawer-open>
+      <svg class="simbolo" aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><g><g><path d="M9.44591 14.7792L11.4018 8.9117H13.9316L15.8874 14.7792L21.755 16.7351V19.2649L15.8874 21.2208L13.9316 27.0883H11.4018L9.44591 21.2208L3.57836 19.2649V16.7351L9.44591 14.7792ZM12.6667 13.5497L11.7649 16.255L10.9216 17.0982L8.21637 18L10.9216 18.9018L11.7649 19.745L12.6667 22.4503L13.5684 19.745L14.4117 18.9018L17.117 18L14.4117 17.0982L13.5684 16.255L12.6667 13.5497Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/><path d="M21.5342 6.86754L22.5744 3.74702H24.0923L25.1325 6.86754L28.253 7.90772V9.42561L25.1325 10.4658L24.0923 13.5863H22.5744L21.5342 10.4658L18.4137 9.42561V7.90772L21.5342 6.86754Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/></g></g></svg>
+      <span class="txt">O que você quer entender hoje?</span>
+      <span class="send" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><g><path d="M8 2.66667C5.05448 2.66667 2.66667 5.05448 2.66667 8C2.66667 9.12809 3.01616 10.1726 3.61278 11.0336C3.81022 11.3185 3.85782 11.6989 3.70142 12.0354L3.09819 13.3333H8C10.9455 13.3333 13.3333 10.9455 13.3333 8C13.3333 5.05448 10.9455 2.66667 8 2.66667ZM1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667H2.57439C1.81824 14.6667 1.33991 13.8622 1.68937 13.201L2.4145 11.6409C1.73081 10.5939 1.33333 9.34246 1.33333 8Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFAF8"/><path d="M7.5286 5.5286C7.78895 5.26825 8.21106 5.26825 8.4714 5.5286L10.4714 7.5286C10.5964 7.65362 10.6667 7.82319 10.6667 8C10.6667 8.17681 10.5964 8.34638 10.4714 8.47141L8.4714 10.4714C8.21105 10.7318 7.78894 10.7318 7.5286 10.4714C7.26825 10.2111 7.26825 9.78894 7.5286 9.5286L8.39052 8.66667L6 8.66667C5.63181 8.66667 5.33333 8.36819 5.33333 8C5.33333 7.63181 5.63181 7.33333 6 7.33333L8.39052 7.33333L7.5286 6.4714C7.26825 6.21106 7.26825 5.78895 7.5286 5.5286Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFAF8"/></g></svg></span>
+    </button>
   </main>
 
   <!-- ========== Drawer · Pergunte ao Rook ========== -->
@@ -332,9 +338,6 @@
   </aside>
   </div>
 
-  <button class="ask-fab" type="button" aria-controls="drawer" aria-expanded="false" data-drawer-open>
-    <svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none"><g><g><path d="M9.44591 14.7792L11.4018 8.9117H13.9316L15.8874 14.7792L21.755 16.7351V19.2649L15.8874 21.2208L13.9316 27.0883H11.4018L9.44591 21.2208L3.57836 19.2649V16.7351L9.44591 14.7792ZM12.6667 13.5497L11.7649 16.255L10.9216 17.0982L8.21637 18L10.9216 18.9018L11.7649 19.745L12.6667 22.4503L13.5684 19.745L14.4117 18.9018L17.117 18L14.4117 17.0982L13.5684 16.255L12.6667 13.5497Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/><path d="M21.5342 6.86754L22.5744 3.74702H24.0923L25.1325 6.86754L28.253 7.90772V9.42561L25.1325 10.4658L24.0923 13.5863H22.5744L21.5342 10.4658L18.4137 9.42561V7.90772L21.5342 6.86754Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/></g></g></svg>Pergunte ao Rook
-  </button>
 </div>
 
 <!-- ========== Modais dos passos ========== -->

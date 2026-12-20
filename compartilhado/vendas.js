@@ -156,12 +156,3 @@ function rookPares(seletor) {
     card.addEventListener('pointerleave', () => { if (!fixado()) barra.classList.remove('foco'); });
   });
 }
-
-/* "Explore mais" e sugestões levam a pergunta para o campo */
-document.querySelectorAll('.drawer .suggestions button').forEach(b => b.addEventListener('click', () => {
-  rookDrawer.mostrarAba('pergunte');
-  const campo = document.querySelector('.ask textarea');
-  campo.value = b.textContent.trim();
-  campo.dispatchEvent(new Event('input'));
-  campo.focus();
-}));
