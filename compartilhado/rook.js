@@ -10,8 +10,8 @@
    - Widget "Ative o seu Rook": mostra os passos ativados no protótipo
    Carregar no fim do <body>.
 
-   Regra do Rook IA:
-   - Tudo do Rook IA (leitura, sugestões, conversas) fica dentro do drawer.
+   Regra do Rook AI:
+   - Tudo do Rook AI (leitura, sugestões, conversas) fica dentro do drawer.
    - O drawer começa SEMPRE fechado. Quem abre é a barra fixa no rodapé
      (.barra-rook, com data-drawer-open), que some enquanto ele está aberto
      e volta ao fechar (X, Esc ou clique fora, em telas menores).
