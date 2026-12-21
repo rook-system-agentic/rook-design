@@ -57,10 +57,11 @@ const TELAS = [
     ],
   },
   {
-    // Abre pela Atenção (área Hoje) e pelo card de previsão da Home
+    // Abre pelo menu, pela Atenção (área Hoje) e pelo card de previsão da Home
     grupo: 'Visão geral',
     id: 'hoje',
     nome: 'Hoje',
+    menu: 'Hoje',
     href: 'telas/hoje/index.html',
     figma: '609-4096',
     cenarios: [
