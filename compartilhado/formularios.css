@@ -1,0 +1,59 @@
+/* =========================================================================
+   Rook · campos de formulário e modais (Ative o seu Rook, Configurações)
+   Carregar depois de rook.css.
+   ========================================================================= */
+/* Os modais ficam abaixo da barra do protótipo, que continua clicável. */
+:root { --campo: #251F1C; --campo-dica: #8F837C; }
+:root[data-theme="light"] { --campo: #F5EEE9; --campo-dica: #7D7069; }
+.modais { position: fixed; inset: var(--proto-h, 0px) 0 0; z-index: 60; overflow-y: auto; padding: 24px 16px; background: var(--scrim); display: grid; grid-template-columns: minmax(0, 1fr); opacity: 0; visibility: hidden; transition: opacity var(--dur) var(--ease), visibility var(--dur); }
+.modais.aberto { opacity: 1; visibility: visible; transition: opacity var(--dur) var(--ease), visibility 0s; }
+.modal { width: 100%; max-width: 640px; margin: auto; padding: 32px; display: flex; flex-direction: column; gap: 32px; background: var(--expresso); border: 1px solid var(--borda-destaque); border-radius: 24px; box-shadow: var(--shadow-barra); outline: none; }
+.modais [hidden] { display: none !important; }
+.modal.largo { max-width: 814px; gap: 24px; }
+.modal h2 { font-size: 24px; font-weight: 700; }
+.modal h2 + p { margin-top: 8px; font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .modal:not([hidden]) { animation: modal-entra var(--dur) var(--ease); }
+  @keyframes modal-entra { from { opacity: 0; transform: translateY(12px); } }
+}
+
+.campos { display: flex; flex-direction: column; gap: 24px; }
+.campo { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.campo > :is(label, .rotulo) { font-size: 14px; font-weight: 500; }
+.caixa { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 52px; padding: 0 24px; background: var(--campo); border: 1px solid transparent; border-radius: var(--radius-l); font-size: 14px; font-weight: 500; transition: border-color var(--dur) var(--ease); }
+.caixa:hover { border-color: var(--borda-destaque); }
+.caixa:focus-within, button.caixa:focus-visible { border-color: var(--rook-orange); outline: none; }
+.caixa :is(input, select) { flex: 1; min-width: 0; align-self: stretch; font: inherit; color: var(--cream); background: none; border: 0; outline: none; appearance: none; }
+.caixa select { margin: 0 -24px; padding: 0 56px 0 24px; cursor: pointer; }
+.caixa select:invalid { color: var(--campo-dica); }
+.caixa option { color: #1B120F; background: #fff; }
+.caixa select + img { position: absolute; right: 24px; pointer-events: none; }
+.caixa ::placeholder { color: var(--campo-dica); opacity: 1; }
+.caixa.arquivo { justify-content: center; color: var(--rook-orange); }
+.caixa.arquivo.pronto { color: var(--cream); }
+.erro { display: none; margin-top: -4px; font-size: 12px; color: var(--salmao); }
+:root[data-theme="light"] .erro { color: #B3261E; }
+.invalido .erro { display: block; }
+.invalido .caixa { border-color: var(--salmao); }
+
+.acoes-modal { display: flex; gap: 24px; }
+.btn-modal { height: 52px; padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: var(--radius-l); font-size: 16px; font-weight: 600; white-space: nowrap; }
+.btn-modal.principal { flex: 1; background: var(--rook-orange); color: #FFFAF8; }
+.btn-modal.principal:hover { background: var(--orange-cta); }
+.btn-modal.secundario { width: 220px; background: var(--coffee); color: var(--off-white); }
+.btn-modal.secundario:hover { background: var(--caixa-interna); }
+.btn-modal:active { transform: scale(.98); }
+.btn-modal[disabled] { opacity: .5; cursor: default; }
+.caixa select + .icone { position: absolute; right: 24px; width: 24px; height: 24px; color: var(--rook-orange); pointer-events: none; }
+
+@media (max-width: 700px) {
+  .modal { padding: 24px 20px; gap: 24px; border-radius: 20px; }
+  .modal h2 { font-size: 20px; }
+  .caixa { padding: 0 16px; }
+  .caixa select { margin: 0 -16px; padding: 0 48px 0 16px; }
+  .caixa select + img { right: 16px; }
+  .acoes-modal { gap: 12px; }
+  .btn-modal { padding: 0 16px; font-size: 14px; }
+  .btn-modal.secundario { width: auto; }
+  .caixa select + .icone { right: 16px; }
+}
