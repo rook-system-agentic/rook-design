@@ -326,13 +326,13 @@ const TRES = document.documentElement.dataset.cenario !== 'um-problema';
 const PROBLEMAS = [
   {
     id: 'vendas', area: 'Vendas', alerta: 'Fora do esperado',
-    titulo: 'As vendas ficaram R$ 8.317 abaixo de agosto',
-    dif: '− R$ 8.317', difSub: 'abaixo de agosto',
-    comparacao: [['Agosto', 'R$ 218.317'], ['Setembro', 'R$ 210.000'], ['Diferença', '− R$ 8.317', 'a menos que agosto']],
+    titulo: 'As vendas ficaram R$ 7.129 abaixo de agosto',
+    dif: '− R$ 7.129', difSub: 'abaixo de agosto',
+    comparacao: [['Agosto', 'R$ 187.129'], ['Setembro', 'R$ 180.000'], ['Diferença', '− R$ 7.129', 'a menos que agosto']],
     leitura: 'Segunda-feira é o dia que mais se repete como o mais fraco.',
     fonte: 'Vendas lidas das notas e do sistema da loja',
     acoes: [
-      { p: 'agora', t: 'Crie uma oferta para segunda-feira', d: 'É o dia que mais se repete como o mais fraco. Um prato do dia ou um combo ajuda a encher a casa.', i: 'Até R$ 2.495 a mais nas vendas', l: 'Ver vendas por dia da semana' },
+      { p: 'agora', t: 'Crie uma oferta para segunda-feira', d: 'É o dia que mais se repete como o mais fraco. Um prato do dia ou um combo ajuda a encher a casa.', i: 'Até R$ 2.139 a mais nas vendas', l: 'Ver vendas por dia da semana' },
       { p: 'agora', t: 'Veja se caiu o número de clientes ou o valor de cada venda', d: 'Menos clientes pede divulgação. Venda menor pede sugestão de bebida, entrada e sobremesa.', l: 'Ver o valor médio de cada venda' },
       { p: 'repetir', t: 'Acompanhe as vendas pela tela Hoje', d: 'Ela mostra, todo dia, quanto falta vender para pagar as contas do mês.', i: 'Você vê a queda nos primeiros dias, e não no fim do mês', l: 'Abrir a tela Hoje', href: '../hoje/index.html' },
     ],
@@ -345,7 +345,7 @@ const PROBLEMAS = [
     leitura: 'Proteínas e bebidas ficaram mais caras e o preço dos pratos não mudou.',
     fonte: 'Compras lidas das notas fiscais de entrada',
     acoes: [
-      { p: 'agora', t: 'Reveja o preço dos pratos com proteína', d: 'Picanha e frango subiram 12% no mês. Um ajuste de R$ 3 nos 5 pratos mais vendidos cobre a alta.', i: 'Até R$ 6.510 a menos de CMV no mês', l: 'Ver Ficha Técnica' },
+      { p: 'agora', t: 'Reveja o preço dos pratos com proteína', d: 'Picanha e frango subiram 12% no mês. Um ajuste de R$ 3 nos 5 pratos mais vendidos cobre a alta.', i: 'Até R$ 5.580 a menos de CMV no mês', l: 'Ver Ficha Técnica' },
       { p: 'agora', t: 'Negocie com os 2 fornecedores que mais subiram', d: 'Frigorífico Boi Bom e Distribuidora Sul concentram 64% da alta do mês.', l: 'Ver compras por fornecedor' },
       { p: 'repetir', t: 'Ative o alerta de CMV acima da meta', d: 'O Rook avisa assim que as compras passarem de R$ 30 a cada R$ 100.', i: 'Você vê a alta na semana, e não no fechamento', l: 'Configurar alerta' },
     ],
@@ -354,7 +354,7 @@ const PROBLEMAS = [
     id: 'despesas', area: 'Despesas', alerta: 'Fora do esperado',
     titulo: 'As despesas subiram R$ 4.860 em relação a agosto',
     dif: '+ R$ 4.860', difSub: 'a mais que agosto',
-    comparacao: [['Agosto', 'R$ 67.340'], ['Setembro', 'R$ 72.200'], ['Diferença', '+ R$ 4.860', 'a mais que agosto']],
+    comparacao: [['Agosto', 'R$ 67.800'], ['Setembro', 'R$ 72.660'], ['Diferença', '+ R$ 4.860', 'a mais que agosto']],
     leitura: 'Energia e horas extras explicam 80% do aumento.',
     fonte: 'Despesas lidas do extrato do banco',
     acoes: [
@@ -371,38 +371,38 @@ const temProblema = id => ATIVOS.some(p => p.id === id);
    Os problemas são os mesmos nas duas visões. */
 const VISOES = {
   caixa: {
-    titulo: 'Setembro fechou com R$ 55.792 a mais em conta',
-    sub: 'Entraram R$ 207.026 das vendas e saíram R$ 139.966 para pagar o mês.',
+    titulo: 'Setembro fechou com R$ 29.341 a mais em conta',
+    sub: 'Entraram R$ 180.000 das vendas e saíram R$ 136.409 para pagar o mês.',
     indicadores: [
-      { icone: 'kpi-growth', rot: 'Entrou das vendas', val: 'R$ 207.026', chip: 'recebido no mês' },
-      { icone: 'kpi-money', rot: 'Saiu para pagar o mês', val: 'R$ 139.966', chip: '67,6% do que entrou' },
-      { icone: 'kpi-calendar', rot: 'Em conta no fim do mês', val: 'R$ 1.065.918', chip: '+ R$ 55.792 no mês', positivo: true },
+      { icone: 'kpi-growth', rot: 'Entrou das vendas', val: 'R$ 180.000', chip: 'recebido no mês' },
+      { icone: 'kpi-money', rot: 'Saiu para pagar o mês', val: 'R$ 136.409', chip: '75,8% do que entrou' },
+      { icone: 'kpi-calendar', rot: 'Em conta no fim do mês', val: 'R$ 949.969', chip: '+ R$ 29.341 no mês', positivo: true },
     ],
     linhas: {
-      vendas: 'R$ 207.026 recebidas no mês',
-      impostos: 'R$ 16.800 pagos no mês',
-      compras: TRES ? 'R$ 33,58 a cada R$ 100 recebidos' : 'R$ 25,20 a cada R$ 100 recebidos',
-      despesas: 'R$ 71.002 pagas no mês',
-      resultado: 'R$ 67.060 sobrou no caixa no mês',
-      endividamento: 'R$ 3.268 em parcelas pagas no mês',
+      vendas: 'R$ 180.000 recebidas no mês',
+      impostos: 'R$ 14.400 pagos no mês',
+      compras: TRES ? 'R$ 33,10 a cada R$ 100 recebidos' : 'R$ 29,80 a cada R$ 100 recebidos',
+      despesas: 'R$ 72.660 pagas no mês',
+      resultado: 'R$ 43.591 sobrou no caixa no mês',
+      endividamento: 'R$ 6.250 em parcelas pagas no mês',
       investimentos: 'R$ 0 em equipamentos no mês',
     },
   },
   competencia: {
-    titulo: 'Setembro fechou com R$ 67.060 de sobra',
-    sub: 'Vendas de R$ 210.000 contra R$ 142.940 de custos e despesas.',
+    titulo: 'Setembro fechou com R$ 43.591 de sobra',
+    sub: 'Vendas de R$ 180.000 contra R$ 136.409 de custos e despesas.',
     indicadores: [
-      { icone: 'kpi-growth', rot: 'Vendas do mês', val: 'R$ 210.000', chip: 'vendido no mês' },
-      { icone: 'kpi-money', rot: 'Custos e despesas', val: 'R$ 142.940', chip: '68,1% das vendas' },
-      { icone: 'kpi-calendar', rot: 'Sobrou no mês', val: 'R$ 67.060', chip: '31,9% das vendas', positivo: true },
+      { icone: 'kpi-growth', rot: 'Vendas do mês', val: 'R$ 180.000', chip: 'vendido no mês' },
+      { icone: 'kpi-money', rot: 'Custos e despesas', val: 'R$ 136.409', chip: '75,8% das vendas' },
+      { icone: 'kpi-calendar', rot: 'Sobrou no mês', val: 'R$ 43.591', chip: '24,2% das vendas', positivo: true },
     ],
     linhas: {
-      vendas: 'R$ 210.000 vendidos no mês',
-      impostos: 'R$ 16.800 ou R$ 8,00 a cada R$ 100 vendidos',
-      compras: TRES ? 'R$ 33,10 a cada R$ 100 vendidos' : 'R$ 27,00 a cada R$ 100 vendidos',
-      despesas: TRES ? 'R$ 72.200 no mês · R$ 4.860 a mais' : 'R$ 72.200 ou R$ 37,37 a cada R$ 100 vendidos',
-      resultado: 'R$ 67.060 sobrou no mês',
-      endividamento: 'R$ 5.044 de parcelas por mês',
+      vendas: 'R$ 180.000 vendidos no mês',
+      impostos: 'R$ 14.400 ou R$ 8,00 a cada R$ 100 vendidos',
+      compras: TRES ? 'R$ 33,10 a cada R$ 100 vendidos' : 'R$ 29,80 a cada R$ 100 vendidos',
+      despesas: TRES ? 'R$ 70.760 no mês · R$ 4.860 a mais' : 'R$ 70.760 ou R$ 42,73 a cada R$ 100 vendidos',
+      resultado: 'R$ 43.591 sobrou no mês',
+      endividamento: 'R$ 8.150 de parcelas por mês',
       investimentos: 'R$ 0 em equipamentos no período',
     },
   },
@@ -415,7 +415,7 @@ const AREAS = [
     { id: 'impostos', nome: 'Impostos', icone: 'area-calc' },
     { id: 'compras', nome: 'Compras', icone: 'area-cart' },
     { id: 'despesas', nome: 'Despesas', icone: 'area-money' },
-    { id: 'hoje', nome: 'Hoje', icone: 'area-calendar', linha: 'R$ 1.065.918 em conta no fim de setembro', href: '../hoje/index.html' },
+    { id: 'hoje', nome: 'Hoje', icone: 'area-calendar', linha: 'R$ 949.969 em conta no fim de setembro', href: '../hoje/index.html' },
   ],
   [
     { id: 'resultado', nome: 'Resultado', icone: 'area-goal' },
@@ -509,7 +509,7 @@ document.documentElement.addEventListener('rook:visao', e => {
   $('[data-leitura] b').textContent = TRES ? 'Três pontos pedem sua atenção' : 'Um ponto pede sua atenção';
   $('[data-leitura] p').textContent = `${VISOES[e.detail].titulo}, mas ${TRES
     ? 'vendas, compras e despesas saíram do esperado.'
-    : 'as vendas ficaram R$ 8.317 abaixo de agosto.'}`;
+    : 'as vendas ficaram R$ 7.129 abaixo de agosto.'}`;
 });
 // rook.js avisa a visão escolhida ao abrir a tela e a cada clique no seletor
 document.documentElement.addEventListener('rook:visao', e => mostrarVisao(e.detail));
@@ -529,17 +529,17 @@ $('[data-problemas]').innerHTML = ATIVOS.map(p => htmlProblema(p, { aberto: !TRE
 window.rookRespostas = {
   'Por que as vendas caíram?': {
     t: 'A segunda-feira é o dia que mais se repete como o mais fraco.',
-    d: 'As vendas ficaram R$ 8.317 abaixo de agosto. Uma oferta de segunda pode trazer até R$ 2.495 a mais. Comece por ela e acompanhe o efeito na tela Hoje.',
+    d: 'As vendas ficaram R$ 7.129 abaixo de agosto. Uma oferta de segunda pode trazer até R$ 2.139 a mais. Comece por ela e acompanhe o efeito na tela Hoje.',
     mais: ['Como montar a oferta?', 'Compare agosto e setembro'],
   },
   'Qual problema resolver primeiro?': {
     t: 'Compras: é onde dá para recuperar mais.',
-    d: 'Rever o preço dos pratos com proteína pode poupar até R$ 6.510 no mês. Vendas pode trazer até R$ 2.495 e despesas, até R$ 2.300.',
+    d: 'Rever o preço dos pratos com proteína pode poupar até R$ 5.580 no mês. Vendas pode trazer até R$ 2.139 e despesas, até R$ 2.300.',
     mais: ['Por que as vendas caíram?', 'Compare agosto e setembro'],
   },
   'Como vender mais na segunda?': {
     t: 'Crie uma oferta só para a segunda-feira.',
-    d: 'Um prato do dia ou um combo ajuda a encher a casa e pode trazer até R$ 2.495 a mais no mês.',
+    d: 'Um prato do dia ou um combo ajuda a encher a casa e pode trazer até R$ 2.139 a mais no mês.',
     mais: ['Como montar a oferta?'],
   },
   'Como montar a oferta?': {
@@ -549,7 +549,7 @@ window.rookRespostas = {
   },
   'Compare agosto e setembro': {
     t: 'Setembro vendeu menos e gastou mais.',
-    d: 'As vendas foram de R$ 218.317 para R$ 210.000. As despesas subiram de R$ 67.340 para R$ 72.200.',
+    d: 'As vendas foram de R$ 187.129 para R$ 180.000. As despesas subiram de R$ 67.800 para R$ 72.660.',
     mais: ['Por que as vendas caíram?'],
   },
 };
