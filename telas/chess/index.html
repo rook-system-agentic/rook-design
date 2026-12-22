@@ -10,7 +10,7 @@
 
   Números corrigidos para a tela fechar (no Figma estavam provisórios):
     - DRE: valores e percentuais calculados a partir do card "DRE (resumo)";
-    - Margem do Bistrô Alameda: 31,9% (67.060 / 210.000);
+    - Margem do Bistrô Alameda: 24,2% (43.591 / 180.000), como na demo;
     - Evolução: setembro é o faturamento do indicador e agosto, 4,5% menor.
 -->
 <html lang="pt-BR">
@@ -205,10 +205,10 @@
 
     <div class="corpo">
       <section class="kpis four suave" aria-label="Indicadores do grupo">
-        <article class="card kpi" id="kpi-faturamento"><div><p class="label">Faturamento</p><p class="value">R$ 1.052.000</p></div><p class="comparado"><span class="selo alta">+4,5%</span>vs período anterior</p></article>
-        <article class="card kpi" id="kpi-resultado"><div><p class="label">Resultado líquido</p><p class="value">R$ 335.280</p></div><p><span class="selo">Margem 31,9%</span></p></article>
-        <article class="card kpi" id="kpi-compras"><div><p class="label">Compras</p><p class="value">R$ 262.800</p></div><p><span class="selo">25,0% da receita</span></p></article>
-        <article class="card kpi" id="kpi-divida"><div><p class="label">Dívida do grupo</p><p class="value">R$ 782.040</p></div><p><span class="selo">2,24 x EBITDA</span></p></article>
+        <article class="card kpi" id="kpi-faturamento"><div><p class="label">Faturamento</p><p class="value">R$ 1.022.000</p></div><p class="comparado"><span class="selo alta">+4,5%</span>vs período anterior</p></article>
+        <article class="card kpi" id="kpi-resultado"><div><p class="label">Resultado líquido</p><p class="value">R$ 311.811</p></div><p><span class="selo">Margem 30,5%</span></p></article>
+        <article class="card kpi" id="kpi-compras"><div><p class="label">Compras</p><p class="value">R$ 259.985</p></div><p><span class="selo">25,4% da receita</span></p></article>
+        <article class="card kpi" id="kpi-divida"><div><p class="label">Dívida do grupo</p><p class="value">R$ 782.040</p></div><p><span class="selo">2,01 x EBITDA</span></p></article>
       </section>
 
       <div class="linha-dupla">
@@ -219,10 +219,10 @@
         <section class="card resumo" aria-labelledby="dre-resumo-tit">
           <h2 id="dre-resumo-tit">DRE (resumo)</h2>
           <dl>
-            <div><dt>Receita líquida</dt><dd>R$ 968.640</dd></div>
-            <div><dt>Lucro bruto</dt><dd>R$ 706.960</dd></div>
-            <div><dt>EBITDA</dt><dd>R$ 412.480</dd></div>
-            <div class="total"><dt>Resultado líquido</dt><dd>R$ 335.280</dd></div>
+            <div><dt>Receita líquida</dt><dd>R$ 941.040</dd></div>
+            <div><dt>Lucro bruto</dt><dd>R$ 682.175</dd></div>
+            <div><dt>EBITDA</dt><dd>R$ 389.135</dd></div>
+            <div class="total"><dt>Resultado líquido</dt><dd>R$ 311.811</dd></div>
           </dl>
           <button class="link" type="button" data-ir-aba="dre">Ver DRE completa</button>
         </section>
@@ -245,13 +245,13 @@
             <colgroup><col style="width:19.7%"><col style="width:13.7%"><col style="width:16.9%"><col style="width:16%"><col style="width:16.9%"><col style="width:12.4%"><col style="width:4.4%"></colgroup>
             <thead><tr><th scope="col">Unidade</th><th scope="col" class="esq">Estado</th><th scope="col">Faturamento</th><th scope="col">Compras</th><th scope="col">Resultado Líq.</th><th scope="col">Margem</th><td></td></tr></thead>
             <tbody>
-              <tr data-chave="alameda"><th scope="row">Bistrô Alameda</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 210.000</td><td>R$ 52.164</td><td>R$ 67.060</td><td>31,9%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Alameda</span></button></td></tr>
+              <tr data-chave="alameda"><th scope="row">Bistrô Alameda</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 180.000</td><td>R$ 49.349</td><td>R$ 43.591</td><td>24,2%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Alameda</span></button></td></tr>
               <tr data-chave="barra"><th scope="row">Bistrô Barra</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 198.000</td><td>R$ 48.200</td><td>R$ 61.980</td><td>31,3%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Barra</span></button></td></tr>
               <tr data-chave="recreio"><th scope="row">Bistrô Recreio</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 220.000</td><td>R$ 55.600</td><td>R$ 72.160</td><td>32,8%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Recreio</span></button></td></tr>
               <tr data-chave="niterói"><th scope="row">Bistrô Niterói</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 205.000</td><td>R$ 51.800</td><td>R$ 64.980</td><td>31,7%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Niterói</span></button></td></tr>
               <tr data-chave="ipanema"><th scope="row">Bistrô Ipanema</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 219.000</td><td>R$ 55.036</td><td>R$ 69.100</td><td>31,6%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Ipanema</span></button></td></tr>
             </tbody>
-            <tfoot><tr><th scope="row">Total do grupo</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 1.052.000</td><td>R$ 262.800</td><td>R$ 335.280</td><td>31,9%</td><td></td></tr></tfoot>
+            <tfoot><tr><th scope="row">Total do grupo</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 1.022.000</td><td>R$ 259.985</td><td>R$ 311.811</td><td>30,5%</td><td></td></tr></tfoot>
           </table>
         </div>
       </section>
@@ -266,14 +266,14 @@
             <colgroup><col style="width:29.7%"><col style="width:16%"><col style="width:20.4%"><col style="width:16.7%"><col style="width:17.2%"></colgroup>
             <thead><tr><th scope="col">Fornecedor</th><th scope="col" class="esq">Categoria</th><th scope="col">Compras (R$)</th><th scope="col">Participação</th><th scope="col"><span class="com-info" title="Em relação ao período anterior">Variação <svg class="icone" aria-hidden="true"><use href="#i-info"/></svg></span></th></tr></thead>
             <tbody id="linhas-fornecedor">
-              <tr><th scope="row">FrigoSul Alimentos</th><td class="esq"><span class="categoria">Carnes</span></td><td>R$ 87.560,00</td><td>33,3%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+6,8%</span></td></tr>
-              <tr><th scope="row">Hortifruti Campo Bom</th><td class="esq"><span class="categoria">Hortifruti</span></td><td>R$ 42.180,00</td><td>16,1%</td><td><span class="variacao desce"><svg class="icone" aria-hidden="true"><use href="#i-desce"/></svg>−4,2%</span></td></tr>
-              <tr><th scope="row">Laticínios Serra Azul</th><td class="esq"><span class="categoria">Laticínios</span></td><td>R$ 28.640,00</td><td>10,9%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+2,5%</span></td></tr>
-              <tr><th scope="row">Bebidas Imperial</th><td class="esq"><span class="categoria">Bebidas</span></td><td>R$ 24.950,00</td><td>9,5%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+8,1%</span></td></tr>
+              <tr><th scope="row">FrigoSul Alimentos</th><td class="esq"><span class="categoria">Carnes</span></td><td>R$ 87.560,00</td><td>33,7%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+6,8%</span></td></tr>
+              <tr><th scope="row">Hortifruti Campo Bom</th><td class="esq"><span class="categoria">Hortifruti</span></td><td>R$ 42.180,00</td><td>16,2%</td><td><span class="variacao desce"><svg class="icone" aria-hidden="true"><use href="#i-desce"/></svg>−4,2%</span></td></tr>
+              <tr><th scope="row">Laticínios Serra Azul</th><td class="esq"><span class="categoria">Laticínios</span></td><td>R$ 28.640,00</td><td>11,0%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+2,5%</span></td></tr>
+              <tr><th scope="row">Bebidas Imperial</th><td class="esq"><span class="categoria">Bebidas</span></td><td>R$ 24.950,00</td><td>9,6%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+8,1%</span></td></tr>
               <tr><th scope="row">Embalagens Real</th><td class="esq"><span class="categoria">Embalagens</span></td><td>R$ 18.320,00</td><td>7,0%</td><td><span class="variacao desce"><svg class="icone" aria-hidden="true"><use href="#i-desce"/></svg>−1,9%</span></td></tr>
               <tr class="vazio" hidden><td colspan="5" role="status">Nenhum fornecedor encontrado</td></tr>
             </tbody>
-            <tfoot><tr><th scope="row">Total de compras</th><td></td><td>R$ 262.800,00</td><td>100,0%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+3,9%</span></td></tr></tfoot>
+            <tfoot><tr><th scope="row">Total de compras</th><td></td><td>R$ 259.985,00</td><td>100,0%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+3,9%</span></td></tr></tfoot>
           </table>
         </div>
       </section>
@@ -285,13 +285,13 @@
             <colgroup><col><col style="width:148px"><col style="width:118px"></colgroup>
             <thead><tr><th scope="col">Conta</th><th scope="col">Valor (R$)</th><th scope="col">% da receita</th></tr></thead>
             <tbody>
-              <tr class="forte"><th scope="row">Receita líquida</th><td>R$ 968.640,00</td><td>100,0%</td></tr>
-              <tr><th scope="row">(−) Custos das vendas (CMV)</th><td>R$ 261.680,00</td><td>−27,0%</td></tr>
-              <tr class="forte"><th scope="row">Lucro bruto</th><td>R$ 706.960,00</td><td>73,0%</td></tr>
-              <tr><th scope="row">(−) Despesas operacionais</th><td>R$ 294.480,00</td><td>−30,4%</td></tr>
-              <tr class="forte"><th scope="row">= EBITDA</th><td>R$ 412.480,00</td><td>42,6%</td></tr>
+              <tr class="forte"><th scope="row">Receita líquida</th><td>R$ 941.040,00</td><td>100,0%</td></tr>
+              <tr><th scope="row">(−) Custos das vendas (CMV)</th><td>R$ 258.865,00</td><td>−27,5%</td></tr>
+              <tr class="forte"><th scope="row">Lucro bruto</th><td>R$ 682.175,00</td><td>72,5%</td></tr>
+              <tr><th scope="row">(−) Despesas operacionais</th><td>R$ 293.040,00</td><td>−31,1%</td></tr>
+              <tr class="forte"><th scope="row">= EBITDA</th><td>R$ 389.135,00</td><td>41,4%</td></tr>
             </tbody>
-            <tfoot><tr><th scope="row">= Resultado líquido</th><td>R$ 335.280,00</td><td>34,6%</td></tr></tfoot>
+            <tfoot><tr><th scope="row">= Resultado líquido</th><td>R$ 311.811,00</td><td>33,1%</td></tr></tfoot>
           </table>
         </div>
       </section>
@@ -321,19 +321,19 @@
       <div class="an-caixa an-resumo">
         <b>Resumo executivo</b>
         <ul>
-          <li>Faturamento: R$ 1.052.000 (+4,5%)</li>
-          <li>Resultado líquido: R$ 335.280</li>
-          <li>Margem: 31,9%</li>
-          <li>Compras: 25,0% da receita</li>
-          <li>Dívida / EBITDA: 2,24×</li>
+          <li>Faturamento: R$ 1.022.000 (+4,5%)</li>
+          <li>Resultado líquido: R$ 311.811</li>
+          <li>Margem: 30,5%</li>
+          <li>Compras: 25,4% da receita</li>
+          <li>Dívida / EBITDA: 2,01×</li>
         </ul>
       </div>
       <!-- Cada leitura abre a aba certa e destaca o número de que fala -->
       <h4>O que está acontecendo?</h4>
       <ul class="an-caixa an-lista">
         <li><button type="button" class="an-item" data-mostrar="alta" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg><span><b>Faturamento em alta</b><span>Subiu 4,5% vs. período anterior, puxado por Bistrô Recreio (+8,1%) e Bistrô Ipanema (+6,9%).</span></span></button></li>
-        <li><button type="button" class="an-item" data-mostrar="compras" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg><span><b>Compras em 25,0%</b><span>Dentro da meta do grupo e estável no período.</span></span></button></li>
-        <li><button type="button" class="an-item" data-mostrar="fornecedores" data-aba-alvo="fornecedores" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg><span><b>Concentração de fornecedores</b><span>5 fornecedores representam 76,7% das compras.</span></span></button></li>
+        <li><button type="button" class="an-item" data-mostrar="compras" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg><span><b>Compras em 25,4%</b><span>Dentro da meta do grupo e estável no período.</span></span></button></li>
+        <li><button type="button" class="an-item" data-mostrar="fornecedores" data-aba-alvo="fornecedores" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg><span><b>Concentração de fornecedores</b><span>5 fornecedores representam 77,6% das compras.</span></span></button></li>
       </ul>
       <h4>O que você pode fazer?</h4>
       <ul class="an-caixa an-lista">
@@ -379,7 +379,7 @@
 <script src="../../compartilhado/vendas.js"></script>
 <script>
 const grafico = rookGrafico(document.getElementById('grafico'), {
-  dias: [['Abr', 858000], ['Mai', 886000], ['Jun', 941000], ['Jul', 962000], ['Ago', 1006700], ['Set', 1052000]],
+  dias: [['Abr', 858000], ['Mai', 886000], ['Jun', 941000], ['Jul', 962000], ['Ago', 978000], ['Set', 1022000]],
   rotulo: 'Evolução do faturamento do grupo, de abril a setembro de 2026',
   coluna: 'Mês', minimo: 700000, marcas: [1100000, 1000000, 900000, 800000, 700000],
   eixo: v => v >= 1e6 ? `R$ ${(v / 1e6).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} mi` : `R$ ${v / 1000} mil`,
