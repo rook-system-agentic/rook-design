@@ -195,8 +195,31 @@ const TELAS = [
       { id: 'ajuda', nome: 'Ajuda', figma: '323-6338' },
     ],
   },
-  { grupo: 'Dados', id: 'central-certificado', nome: 'Central de Dados · Certificado Digital', menu: 'Central de Dados', figma: '524-6579' },
-  { grupo: 'Dados', id: 'central-erp', nome: 'Central de Dados · ERP / PDV', menu: 'Central de Dados', figma: '533-454' },
+  {
+    grupo: 'Dados',
+    id: 'central-de-dados',
+    nome: 'Central de Dados',
+    menu: 'Central de Dados',
+    href: 'telas/central-de-dados/index.html',
+    figma: '524-6579',
+    cenarios: [
+      { id: 'certificado', nome: 'Fontes · Certificado Digital', figma: '524-6579' },
+      { id: 'erp', nome: 'Fontes · ERP / PDV', figma: '533-454' },
+      { id: 'agente', nome: 'Fontes · Agente Rook', figma: '670-815' },
+      { id: 'open-finance', nome: 'Fontes · Open Finance', figma: '670-1253' },
+      { id: 'adquirentes', nome: 'Fontes · Adquirentes', figma: '670-1668' },
+      { id: 'importacao', nome: 'Importação', figma: '671-1824' },
+      { id: 'documentos', nome: 'Documentos', figma: '671-2373' },
+      { id: 'socios', nome: 'Beneficiários · Sócios', figma: '671-2773' },
+      { id: 'funcionarios', nome: 'Beneficiários · Funcionários', figma: '671-3142' },
+      { id: 'fornecedores', nome: 'Beneficiários · Fornecedores', figma: '671-3712' },
+      { id: 'produtos-compras', nome: 'Produtos · Compras', figma: '672-3147' },
+      { id: 'produtos-vendas', nome: 'Produtos · Vendas', figma: '672-3569' },
+      { id: 'normalizar', nome: 'Produtos · Normalizar', figma: '672-3965' },
+      { id: 'auditoria', nome: 'Auditoria', figma: '672-4325' },
+      { id: 'status', nome: 'Status', figma: '672-4670' },
+    ],
+  },
 ];
 
 const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redesign-Rook-System';
@@ -499,9 +522,15 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
     $('.contador').textContent = `${posicao + 1} / ${sequencia.length}`;
     $('[data-anterior]').disabled = posicao <= 0;
     $('[data-proxima]').disabled = posicao >= sequencia.length - 1;
+    mostrarCenario();
     const figma = $('.nav a'); if (figma) figma.href = `${FIGMA_ARQUIVO}?node-id=${c.figma ?? atual.figma}`;
     try { history.replaceState(null, '', urlDe(atual, c)); } catch {}
   });
+  // Muitos cenários: rola a lista até o que está aberto
+  const mostrarCenario = () => {
+    const seg = $('.seg'), b = seg?.querySelector('[aria-pressed="true"]');
+    if (b) seg.scrollLeft = b.offsetLeft - seg.offsetLeft - (seg.clientWidth - b.offsetWidth) / 2;
+  };
   const passo = d => { const s = sequencia[posicao + d]; if (s) ir(s.tela, s.cenario); };
   $('[data-anterior]').addEventListener('click', () => passo(-1));
   $('[data-proxima]').addEventListener('click', () => passo(1));
@@ -534,9 +563,9 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
       if (atual?.menu === item) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    // Opções ainda não desenhadas: <button data-em-breve>
+    // Opções ainda não desenhadas: <button data-em-breve> (ou data-em-breve="nome no aviso")
     document.querySelectorAll('[data-em-breve]').forEach(el =>
-      el.addEventListener('click', () => aviso(`${el.textContent.trim()}: em breve`)));
+      el.addEventListener('click', () => aviso(`${el.dataset.emBreve || el.textContent.trim()}: em breve`)));
     // Links entre telas: <a data-tela="id-da-tela">
     document.querySelectorAll('a[data-tela]').forEach(a => {
       const tela = TELAS.find(t => t.id === a.dataset.tela);
@@ -546,6 +575,6 @@ const FIGMA_ARQUIVO = 'https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redes
     });
   }
 
-  const montar = () => { document.body.prepend(host); ligarMenu(); };
+  const montar = () => { document.body.prepend(host); ligarMenu(); mostrarCenario(); };
   document.body ? montar() : document.addEventListener('DOMContentLoaded', montar);
 })();
