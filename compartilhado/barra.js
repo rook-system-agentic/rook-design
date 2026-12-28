@@ -32,6 +32,34 @@
 
 const TELAS = [
   {
+    grupo: 'Acesso',
+    id: 'login',
+    nome: 'Login',
+    href: 'telas/login/index.html',
+    figma: '17-18',
+    cenarios: [
+      { id: 'senha', nome: 'Entrar com senha', figma: '17-18' },
+      { id: 'codigo', nome: 'Código por e-mail', figma: '18-4085' },
+      { id: 'termos', nome: 'Termos de Uso', figma: '437-2056' },
+    ],
+  },
+  {
+    grupo: 'Acesso',
+    id: 'criar-conta',
+    nome: 'Criar conta',
+    href: 'telas/criar-conta/index.html',
+    figma: '20-4148',
+    cenarios: [
+      { id: 'dados', nome: '1 · Dados pessoais', figma: '20-4148' },
+      { id: 'restaurante', nome: '2 · Seu restaurante', figma: '20-4363' },
+      { id: 'faixa', nome: '3 · Até R$ 250 mil', figma: '27-4543' },
+      { id: 'faixa-acima', nome: '3 · Acima de R$ 250 mil', figma: '27-4692' },
+      { id: 'carregando', nome: 'Carregando', figma: '27-4760' },
+      { id: 'plano', nome: 'Plano recomendado', figma: '27-5025' },
+      { id: 'pronto', nome: 'Assinatura ativa', figma: '35-5217' },
+    ],
+  },
+  {
     grupo: 'Visão geral',
     id: 'home',
     nome: 'Home',

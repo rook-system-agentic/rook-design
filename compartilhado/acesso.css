@@ -1,0 +1,53 @@
+/* =========================================================================
+   Rook · telas fora do sistema (Login e Criar conta)
+   Carregar depois de rook.css e formularios.css.
+   Estas telas existem só no tema escuro: a página fixa data-theme="dark".
+   ========================================================================= */
+[hidden] { display: none !important; }
+html { background: var(--expresso); }
+body { min-height: 100vh; background: none; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: center / cover no-repeat; }
+.acesso { min-height: calc(100vh - var(--proto-h, 0px)); display: flex; flex-direction: column; align-items: center; }
+.painel-acesso { background: var(--expresso); border: 1px solid var(--borda-destaque); border-radius: 40px; box-shadow: 0 -6px 40px rgba(0,0,0,.6); }
+.acesso .logo:hover { opacity: 1; }
+.acesso h1 { font-size: 24px; font-weight: 700; }
+.acesso .sub { text-wrap: balance; margin-top: 10px; font-size: 14px; color: var(--warm-gray-400); }
+.olho-claro { font-size: 10px; font-weight: 300; letter-spacing: 3px; color: var(--off-white); text-transform: uppercase; }
+
+/* Campos: mesma base de formularios.css, com a altura destas telas */
+.acesso .caixa { height: 64px; font-size: 16px; }
+.acesso .caixa > .icone { width: 24px; height: 24px; }
+.acesso .caixa select + .icone { color: var(--off-white); }
+.acesso .caixa.com-icone select { margin-left: -58px; padding-left: 58px; }
+.acesso .dica { font-size: 11px; font-weight: 300; color: var(--warm-gray-400); }
+.acesso .invalido .dica { display: none; }
+.acesso .caixa input:-webkit-autofill { -webkit-text-fill-color: var(--cream); transition: background-color 9999s; }
+.marca-check { position: relative; display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.marca-check input { appearance: none; width: 24px; height: 24px; flex-shrink: 0; border: 1px solid var(--checkbox); border-radius: 5px; cursor: pointer; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.marca-check input:checked { background: var(--rook-orange); border-color: var(--rook-orange); }
+.marca-check .icone { position: absolute; left: 0; width: 24px; height: 24px; color: #FFFAF8; opacity: 0; pointer-events: none; }
+.marca-check input:checked + .icone { opacity: 1; }
+.marca-check label { cursor: pointer; }
+
+/* Botões e links */
+.btn-acesso { height: 64px; padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: var(--radius-l); font-size: 16px; font-weight: 600; color: #FFFAF8; white-space: nowrap; }
+.btn-acesso .icone { width: 24px; height: 24px; }
+.btn-acesso.principal { background: var(--rook-orange); }
+.btn-acesso.principal:hover { background: var(--orange-cta); }
+.btn-acesso.contorno { border-color: var(--rook-orange); }
+.btn-acesso.contorno:hover { background: var(--coffee); }
+.btn-acesso.neutro { border-color: var(--warm-gray-700); color: var(--warm-gray-400); }
+.btn-acesso.neutro:hover { border-color: var(--warm-gray-400); color: var(--cream); }
+.btn-acesso:active { transform: scale(.98); }
+.btn-acesso[disabled] { opacity: .6; cursor: default; }
+.link { color: var(--rook-orange); font-weight: 500; }
+.link:hover { color: #FF7A3D; text-decoration: underline; }
+.acesso .rodape { padding-top: 32px; font-size: 14px; text-align: center; color: var(--warm-gray-400); }
+.acesso :is(a, button, input[type="checkbox"], input[type="radio"]):focus-visible { outline: 2px solid var(--rook-orange); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .painel-acesso { border-radius: 24px; }
+  .acesso h1 { font-size: 20px; }
+  .acesso .caixa, .btn-acesso { height: 56px; }
+  .acesso .dica { font-size: 12px; font-weight: 400; }
+}

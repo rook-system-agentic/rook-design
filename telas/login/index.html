@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!--
+  Tela: Login (com senha, com código por e-mail e aviso de Termos de Uso)
+  Figma: https://www.figma.com/design/FCC3YrIUFo9eIXRxwO2MFg/Redesign-Rook-System?node-id=17-18
+  Fluxo: entrar > Termos de Uso atualizados > Home. "Criar uma conta gratuita" abre telas/criar-conta.
+  Protótipo: nada do que se digita é enviado nem guardado.
+-->
+<html lang="pt-BR" data-theme="dark">
+<head>
+<script src="../../compartilhado/barra.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entrar · Rook System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../compartilhado/rook.css">
+<link rel="stylesheet" href="../../compartilhado/formularios.css">
+<link rel="stylesheet" href="../../compartilhado/acesso.css">
+<style>
+  body::before { background-image: url("./assets/fundo.jpg"); }
+  .acesso { justify-content: center; padding: 40px 60px; }
+  .login { width: 100%; max-width: 1390px; min-height: min(858px, calc(100vh - var(--proto-h, 0px) - 80px)); display: grid; grid-template-columns: 828fr 562fr; overflow: hidden; }
+  .banner { display: flex; flex-direction: column; padding: 48px; background: #0D0705 url("./assets/banner.jpg") center / cover no-repeat; }
+  .banner .logo { gap: 6px; }
+  .banner .symbol { width: 68px; height: 69px; }
+  .banner .word { width: 108px; height: 31px; }
+  .banner .chamada { max-width: 310px; margin-top: 100px; }
+  .banner .olho-claro { font-size: 12px; letter-spacing: 3.6px; }
+  .banner h2 { margin: 12px 0; font-size: 38px; font-weight: 700; line-height: 46px; color: #FFFAF8; }
+  .banner h2 em { font-style: normal; color: var(--rook-orange); }
+  .banner p { font-size: 16px; color: var(--warm-gray-400); }
+  .voltar { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-top: auto; font-size: 16px; color: var(--warm-gray-400); }
+  .voltar:hover { color: var(--off-white); }
+  .voltar .icone { width: 24px; height: 24px; }
+  .entrar { display: flex; flex-direction: column; gap: 24px; padding: 24px 48px; }
+  .idioma { align-self: flex-end; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--warm-gray-400); }
+  .idioma:hover { color: var(--off-white); }
+  .idioma .icone { width: 24px; height: 24px; }
+  .modos { display: flex; gap: 10px; padding: 6px; background: var(--campo); border-radius: var(--radius-l); }
+  .modos button { flex: 1; height: 52px; border: 1px solid transparent; border-radius: var(--radius-l); font-size: 14px; font-weight: 500; color: var(--campo-dica); }
+  .modos button:hover { color: var(--cream); }
+  .modos button[aria-selected="true"] { background: var(--coffee); border-color: var(--rook-orange); color: var(--cream); }
+  .entrar form { display: flex; flex-direction: column; gap: 24px; }
+  .lembrar { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
+  .lembrar .link { font-weight: 600; }
+  .ou { font-size: 14px; text-align: center; color: var(--warm-gray-400); }
+  .btn-acesso img { width: 24px; height: 24px; }
+  .termos { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+  .termos .ler { height: 64px; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--coffee); border-radius: var(--radius-l); color: var(--rook-orange); }
+  .termos .ler:hover { background: var(--caixa-interna); }
+  .termos .ler .icone { width: 16px; height: 16px; }
+  @media (max-width: 1180px) {
+    .acesso { padding: 32px 24px; }
+    .login { grid-template-columns: 1fr 1fr; }
+    .banner { background-position: 72% center; padding: 32px; }
+    .banner .chamada { margin-top: 64px; max-width: 280px; }
+    .banner h2 { font-size: 30px; line-height: 38px; }
+    .banner { background-image: linear-gradient(90deg, rgba(8,5,4,.72), rgba(8,5,4,.15)), url("./assets/banner.jpg"); }
+    .entrar { padding: 24px 32px; }
+  }
+  @media (max-width: 860px) {
+    .acesso { padding: 16px; justify-content: flex-start; }
+    .login { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .banner { padding: 24px 20px; background-position: 80% 20%; }
+    .banner .symbol { width: 45px; height: 46px; }
+    .banner .word { width: 72px; height: 20.5px; }
+    .banner .chamada { margin-top: 32px; }
+    .banner h2 { margin-bottom: 0; font-size: 24px; line-height: 30px; }
+    .banner p, .voltar { display: none; }
+    .entrar { padding: 16px 20px 24px; }
+  }
+  @media (max-width: 400px) { .lembrar { font-size: 12px; } .lembrar .marca-check { gap: 8px; font-size: 12px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-baixo" viewBox="-6.729 -8.877 24 24"><path d="M10.2458 0.290792C10.0584 0.104542 9.80498 0 9.5408 0C9.27661 0 9.02316 0.104542 8.8358 0.290792L5.2458 3.83079L1.7058 0.290792C1.51844 0.104542 1.26498 0 1.0008 0C0.736612 0 0.483161 0.104542 0.295798 0.290792C0.20207 0.383755 0.127675 0.494356 0.0769067 0.616216C0.026138 0.738075 0 0.868781 0 1.00079C0 1.1328 0.026138 1.26351 0.0769067 1.38537C0.127675 1.50723 0.20207 1.61783 0.295798 1.71079L4.5358 5.95079C4.62876 6.04452 4.73936 6.11891 4.86122 6.16968C4.98308 6.22045 5.11379 6.24659 5.2458 6.24659C5.37781 6.24659 5.50852 6.22045 5.63037 6.16968C5.75223 6.11891 5.86283 6.04452 5.9558 5.95079L10.2458 1.71079C10.3395 1.61783 10.4139 1.50723 10.4647 1.38537C10.5155 1.26351 10.5416 1.1328 10.5416 1.00079C10.5416 0.868781 10.5155 0.738075 10.4647 0.616216C10.4139 0.494356 10.3395 0.383755 10.2458 0.290792Z"/></symbol>
+  <symbol id="i-cadeado" viewBox="-2 -1 12 12"><path d="M6.5 3.5V2.5C6.5 1.83696 6.23661 1.20107 5.76777 0.732233C5.29893 0.263392 4.66304 0 4 0C3.33696 0 2.70107 0.263392 2.23223 0.732233C1.76339 1.20107 1.5 1.83696 1.5 2.5V3.5C1.10218 3.5 0.720644 3.65804 0.43934 3.93934C0.158035 4.22064 0 4.60218 0 5V8.5C0 8.89782 0.158035 9.27936 0.43934 9.56066C0.720644 9.84196 1.10218 10 1.5 10H6.5C6.89782 10 7.27936 9.84196 7.56066 9.56066C7.84196 9.27936 8 8.89782 8 8.5V5C8 4.60218 7.84196 4.22064 7.56066 3.93934C7.27936 3.65804 6.89782 3.5 6.5 3.5ZM2.5 2.5C2.5 2.10218 2.65804 1.72064 2.93934 1.43934C3.22064 1.15804 3.60218 1 4 1C4.39782 1 4.77936 1.15804 5.06066 1.43934C5.34196 1.72064 5.5 2.10218 5.5 2.5V3.5H2.5V2.5ZM7 8.5C7 8.63261 6.94732 8.75979 6.85355 8.85355C6.75979 8.94732 6.63261 9 6.5 9H1.5C1.36739 9 1.24021 8.94732 1.14645 8.85355C1.05268 8.75979 1 8.63261 1 8.5V5C1 4.86739 1.05268 4.74021 1.14645 4.64645C1.24021 4.55268 1.36739 4.5 1.5 4.5H6.5C6.63261 4.5 6.75979 4.55268 6.85355 4.64645C6.94732 4.74021 7 4.86739 7 5V8.5Z"/></symbol>
+  <symbol id="i-chave" viewBox="-2 -2 24 24"><path d="M19 2.4L19.7 1.7C20.1 1.3 20.1 0.7 19.7 0.3C19.3 -0.1 18.7 -0.1 18.3 0.3L7.8 10.8C7 10.3 6 10 5 10C2.2 10 0 12.2 0 15C0 17.8 2.2 20 5 20C7.8 20 10 17.8 10 15C10 14 9.7 13 9.2 12.2L14.8 6.6L16.9 8.7C17.3 9.1 17.9 9.1 18.3 8.7C18.7 8.3 18.7 7.7 18.3 7.3L16.2 5.2L17.6 3.8L18.3 4.5C18.7 4.9 19.3 4.9 19.7 4.5C20.1 4.1 20.1 3.5 19.7 3.1L19 2.4ZM5 18C3.3 18 2 16.7 2 15C2 13.3 3.3 12 5 12C6.7 12 8 13.3 8 15C8 16.7 6.7 18 5 18Z"/></symbol>
+  <symbol id="i-check" viewBox="-5 -6.9 24 24"><path d="M13.7 0.3C13.3 -0.1 12.7 -0.1 12.3 0.3L4.8 7.8L1.7 4.7C1.3 4.3 0.7 4.3 0.3 4.7C-0.1 5.1 -0.1 5.7 0.3 6.1L4.1 9.9C4.3 10.1 4.5 10.2 4.8 10.2C5.1 10.2 5.3 10.1 5.5 9.9L13.7 1.7C14.1 1.3 14.1 0.7 13.7 0.3Z"/></symbol>
+  <symbol id="i-externo" viewBox="0 0 24 24"><path d="M18 10.82C17.73 10.82 17.48 10.93 17.29 11.11C17.11 11.3 17 11.55 17 11.82V19C17 19.27 16.89 19.52 16.71 19.71C16.52 19.89 16.27 20 16 20H5C4.73 20 4.48 19.89 4.29 19.71C4.11 19.52 4 19.27 4 19V8C4 7.73 4.11 7.48 4.29 7.29C4.48 7.11 4.73 7 5 7H12.18C12.45 7 12.7 6.89 12.89 6.71C13.07 6.52 13.18 6.27 13.18 6C13.18 5.73 13.07 5.48 12.89 5.29C12.7 5.11 12.45 5 12.18 5H5C4.2 5 3.44 5.32 2.88 5.88C2.32 6.44 2 7.2 2 8V19C2 19.8 2.32 20.56 2.88 21.12C3.44 21.68 4.2 22 5 22H16C16.8 22 17.56 21.68 18.12 21.12C18.68 20.56 19 19.8 19 19V11.82C19 11.55 18.89 11.3 18.71 11.11C18.52 10.93 18.27 10.82 18 10.82ZM21.92 2.62C21.82 2.38 21.62 2.18 21.38 2.08C21.26 2.03 21.13 2 21 2H15C14.73 2 14.48 2.11 14.29 2.29C14.11 2.48 14 2.73 14 3C14 3.27 14.11 3.52 14.29 3.71C14.48 3.89 14.73 4 15 4H18.59L8.29 14.29C8.2 14.38 8.12 14.49 8.07 14.62C8.02 14.74 7.99 14.87 7.99 15C7.99 15.13 8.02 15.26 8.07 15.38C8.12 15.51 8.2 15.62 8.29 15.71C8.38 15.8 8.49 15.88 8.62 15.93C8.74 15.98 8.87 16.01 9 16.01C9.13 16.01 9.26 15.98 9.38 15.93C9.51 15.88 9.62 15.8 9.71 15.71L20 5.41V9C20 9.27 20.11 9.52 20.29 9.71C20.48 9.89 20.73 10 21 10C21.27 10 21.52 9.89 21.71 9.71C21.89 9.52 22 9.27 22 9V3C22 2.87 21.97 2.74 21.92 2.62V2.62Z" fill="currentColor"/></symbol>
+  <symbol id="i-mensagem" viewBox="-2 -4 24 24"><path d="M17 0H3C2.20435 0 1.44129 0.316071 0.87868 0.87868C0.316071 1.44129 0 2.20435 0 3V13C0 13.7956 0.316071 14.5587 0.87868 15.1213C1.44129 15.6839 2.20435 16 3 16H17C17.7956 16 18.5587 15.6839 19.1213 15.1213C19.6839 14.5587 20 13.7956 20 13V3C20 2.20435 19.6839 1.44129 19.1213 0.87868C18.5587 0.316071 17.7956 0 17 0V0ZM16.59 2L10.71 7.88C10.617 7.97373 10.5064 8.04812 10.3846 8.09889C10.2627 8.14966 10.132 8.1758 10 8.1758C9.86799 8.1758 9.73728 8.14966 9.61542 8.09889C9.49356 8.04812 9.38296 7.97373 9.29 7.88L3.41 2H16.59ZM18 13C18 13.2652 17.8946 13.5196 17.7071 13.7071C17.5196 13.8946 17.2652 14 17 14H3C2.73478 14 2.48043 13.8946 2.29289 13.7071C2.10536 13.5196 2 13.2652 2 13V3.41L7.88 9.29C8.4425 9.8518 9.205 10.1674 10 10.1674C10.795 10.1674 11.5575 9.8518 12.12 9.29L18 3.41V13Z"/></symbol>
+  <symbol id="i-seta" viewBox="-6.003 -5.995 24 24"><path d="M11.92 5.62409C11.8724 5.50134 11.801 5.3892 11.71 5.29409L6.71 0.294092C6.61676 0.200853 6.50607 0.126893 6.38425 0.0764322C6.26243 0.0259719 6.13186 0 6 0C5.7337 0 5.4783 0.105788 5.29 0.294092C5.19676 0.38733 5.1228 0.498021 5.07234 0.619843C5.02188 0.741665 4.99591 0.872233 4.99591 1.00409C4.99591 1.27039 5.1017 1.52579 5.29 1.71409L8.59 5.00409H1C0.734784 5.00409 0.48043 5.10945 0.292893 5.29699C0.105357 5.48452 0 5.73888 0 6.00409C0 6.26931 0.105357 6.52366 0.292893 6.7112C0.48043 6.89873 0.734784 7.00409 1 7.00409H8.59L5.29 10.2941C5.19627 10.3871 5.12188 10.4977 5.07111 10.6195C5.02034 10.7414 4.9942 10.8721 4.9942 11.0041C4.9942 11.1361 5.02034 11.2668 5.07111 11.3887C5.12188 11.5105 5.19627 11.6211 5.29 11.7141C5.38296 11.8078 5.49356 11.8822 5.61542 11.933C5.73728 11.9838 5.86799 12.0099 6 12.0099C6.13201 12.0099 6.26272 11.9838 6.38458 11.933C6.50644 11.8822 6.61704 11.8078 6.71 11.7141L11.71 6.71409C11.801 6.61899 11.8724 6.50684 11.92 6.38409C12.02 6.14063 12.02 5.86755 11.92 5.62409Z"/></symbol>
+  <symbol id="i-seta-esq" viewBox="-6.003 -5.995 24 24"><path d="M10.995 5.00409H3.40501L6.70501 1.71409C6.89332 1.52579 6.9991 1.27039 6.9991 1.00409C6.9991 0.73779 6.89332 0.482395 6.70501 0.294092C6.51671 0.105788 6.26132 0 5.99501 0C5.72871 0 5.47332 0.105788 5.28501 0.294092L0.285014 5.29409C0.193973 5.3892 0.122608 5.50134 0.0750135 5.62409C-0.0250045 5.86755 -0.0250045 6.14063 0.0750135 6.38409C0.122608 6.50684 0.193973 6.61899 0.285014 6.71409L5.28501 11.7141C5.37798 11.8078 5.48858 11.8822 5.61044 11.933C5.7323 11.9838 5.863 12.0099 5.99501 12.0099C6.12703 12.0099 6.25773 11.9838 6.37959 11.933C6.50145 11.8822 6.61205 11.8078 6.70501 11.7141C6.79874 11.6211 6.87314 11.5105 6.9239 11.3887C6.97467 11.2668 7.00081 11.1361 7.00081 11.0041C7.00081 10.8721 6.97467 10.7414 6.9239 10.6195C6.87314 10.4977 6.79874 10.3871 6.70501 10.2941L3.40501 7.00409H10.995C11.2602 7.00409 11.5146 6.89873 11.7021 6.7112C11.8897 6.52366 11.995 6.26931 11.995 6.00409C11.995 5.73888 11.8897 5.48452 11.7021 5.29699C11.5146 5.10945 11.2602 5.00409 10.995 5.00409Z"/></symbol>
+</svg>
+<main class="acesso">
+  <div class="login painel-acesso">
+    <section class="banner" aria-label="Sobre o Rook">
+      <div class="logo" role="img" aria-label="Rook">
+        <div class="symbol"><img src="../../compartilhado/assets/logo.png" alt=""></div>
+        <div class="word"><img src="../../compartilhado/assets/logo.png" alt=""></div>
+      </div>
+      <div class="chamada">
+        <span class="olho-claro">Gestão inteligente</span>
+        <h2>Mais controle<br>Para um restaurante<br><em>Mais lucrativo</em></h2>
+        <p>Tecnologia e dados para você tomar decisões melhores e impulsionar o seu negócio.</p>
+      </div>
+      <button class="voltar" type="button" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-seta-esq"/></svg>Voltar para o site</button>
+    </section>
+
+    <section class="entrar">
+      <button class="idioma" type="button" data-em-breve="Outros idiomas">Português (BR)<svg class="icone" aria-hidden="true"><use href="#i-baixo"/></svg></button>
+      <div>
+        <h1>Entrar na sua conta</h1>
+        <p class="sub">Acesse o Rook e continue evoluindo o seu restaurante.</p>
+      </div>
+      <div class="modos" role="tablist" aria-label="Como entrar">
+        <button type="button" role="tab" id="modo-senha" aria-controls="form-entrar" aria-selected="true">Entrar com senha</button>
+        <button type="button" role="tab" id="modo-codigo" aria-controls="form-entrar" aria-selected="false" tabindex="-1">Código por e-mail</button>
+      </div>
+      <form id="form-entrar" role="tabpanel" aria-labelledby="modo-senha" novalidate autocomplete="off">
+        <div class="campo" data-obrigatorio>
+          <label for="email">E-mail</label>
+          <div class="caixa"><svg class="icone" aria-hidden="true"><use href="#i-mensagem"/></svg><input id="email" type="email" placeholder="seu@email.com"></div>
+          <p class="erro">Informe um e-mail válido.</p>
+        </div>
+        <div class="campo" data-obrigatorio data-so-senha>
+          <label for="senha">Senha</label>
+          <div class="caixa"><svg class="icone" aria-hidden="true"><use href="#i-cadeado"/></svg><input id="senha" type="password" autocomplete="off" placeholder="Sua senha"></div>
+          <p class="erro">Informe a sua senha.</p>
+        </div>
+        <div class="lembrar" data-so-senha>
+          <div class="marca-check"><input id="lembrar" type="checkbox" checked><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg><label for="lembrar">Lembrar de mim</label></div>
+          <button class="link" type="button" data-em-breve>Esqueci minha senha</button>
+        </div>
+        <button class="btn-acesso principal" type="submit" data-so-senha>Entrar na conta<svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></button>
+        <button class="btn-acesso principal" type="submit" data-so-codigo hidden><svg class="icone" aria-hidden="true"><use href="#i-chave"/></svg>Receber código por e-mail</button>
+      </form>
+      <p class="ou">Ou continue com</p>
+      <button class="btn-acesso neutro" type="button" data-google><img src="./assets/google.png" alt="">Continuar com o Google</button>
+      <p class="rodape">Não tem uma conta? <a class="link" href="#" data-tela="criar-conta">Criar uma conta gratuita</a></p>
+    </section>
+  </div>
+</main>
+
+<div class="modais" data-modais inert>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-termos" tabindex="-1">
+    <div><h2 id="t-termos">Termos de Uso atualizados</h2><p>Versão 2.3</p></div>
+    <div class="termos">
+      <p>Publicamos os Termos de Uso do Rook System. Para continuar utilizando a plataforma, é necessário ler e aceitar os termos vigentes.</p>
+      <button class="ler" type="button" data-em-breve>Ler Termos de Uso completos<svg class="icone" aria-hidden="true"><use href="#i-externo"/></svg></button>
+    </div>
+    <div class="acoes-modal">
+      <button class="btn-modal secundario" type="button" data-recusar>Recusar e sair</button>
+      <button class="btn-modal principal" type="button" data-aceitar>Aceitar e continuar</button>
+    </div>
+  </div>
+</div>
+<button type="button" hidden data-em-breve="Tela para digitar o código" data-aviso-codigo></button>
+<a href="#" hidden data-tela="home" data-ir-home></a>
+
+<script>
+const $ = (s, a = document) => a.querySelector(s), $$ = (s, a = document) => [...a.querySelectorAll(s)];
+const avisar = id => dispatchEvent(new CustomEvent('rook:cenario', { detail: id }));
+
+/* ---------- Entrar com senha | Código por e-mail ---------- */
+const abas = $$('.modos button'), form = $('#form-entrar');
+let modo = 'senha';
+function mostrarModo(novo) {
+  modo = novo;
+  abas.forEach(b => { const on = b.id === 'modo-' + novo; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+  form.setAttribute('aria-labelledby', 'modo-' + novo);
+  $$('[data-so-senha]').forEach(el => { el.hidden = novo !== 'senha'; });
+  $$('[data-so-codigo]').forEach(el => { el.hidden = novo !== 'codigo'; });
+  $$('.invalido', form).forEach(c => marcar(c, false));
+}
+abas.forEach((b, i) => {
+  const abrir = x => { mostrarModo(x.id.slice(5)); avisar(modo); };
+  b.addEventListener('click', () => abrir(b));
+  b.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const o = abas[1 - i]; abrir(o); o.focus(); } });
+});
+
+/* ---------- Validação e entrada simulada ---------- */
+function marcar(campo, erro) { campo.classList.toggle('invalido', erro); $('input', campo).setAttribute('aria-invalid', String(erro)); }
+const valido = campo => { const el = $('input', campo); return el.value.trim() !== '' && el.checkValidity(); };
+form.addEventListener('input', e => { const c = e.target.closest('.invalido'); if (c && valido(c)) marcar(c, false); });
+function simular(botao, texto, depois) {
+  const antes = botao.innerHTML;
+  botao.disabled = true; botao.textContent = texto;
+  setTimeout(() => { botao.disabled = false; botao.innerHTML = antes; depois(); }, 900);
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const campos = $$('[data-obrigatorio]', form).filter(c => !c.hidden);
+  campos.forEach(c => marcar(c, !valido(c)));
+  const erro = campos.find(c => c.classList.contains('invalido'));
+  if (erro) return $('input', erro).focus();
+  const botao = $$('[type="submit"]', form).find(b => !b.hidden);
+  if (modo === 'senha') simular(botao, 'Entrando…', () => abrirTermos(botao));
+  else simular(botao, 'Enviando…', () => $('[data-aviso-codigo]').click());
+});
+$('[data-google]').addEventListener('click', e => { const b = e.currentTarget; simular(b, 'Entrando…', () => abrirTermos(b)); });
+
+/* ---------- Termos de Uso: aparece ao entrar. Aceitar abre a Home; recusar volta ao login ---------- */
+const fundo = $('[data-modais]'), tela = $('main');
+let origem = null;
+function abrirTermos(de) {
+  origem = de ?? null;
+  fundo.inert = false; tela.inert = true; fundo.classList.add('aberto');
+  $('.modal').focus({ preventScroll: true });
+  if (de) avisar('termos');
+}
+function recusar() {
+  fundo.classList.remove('aberto'); fundo.inert = true; tela.inert = false;
+  avisar(modo);
+  (origem ?? $('#email')).focus();
+}
+$('[data-recusar]').addEventListener('click', recusar);
+$('[data-aceitar]').addEventListener('click', e => simular(e.currentTarget, 'Entrando…', () => $('[data-ir-home]').click()));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && fundo.classList.contains('aberto')) recusar(); });
+
+const cenario = document.documentElement.dataset.cenario;
+if (cenario === 'codigo') mostrarModo('codigo');
+if (cenario === 'termos') abrirTermos();
+</script>
+</body>
+</html>
