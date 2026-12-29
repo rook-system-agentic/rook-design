@@ -18,7 +18,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .acesso .caixa { height: 64px; font-size: 16px; }
 .acesso .caixa > .icone { width: 24px; height: 24px; }
 .acesso .caixa select + .icone { color: var(--off-white); }
-.acesso .caixa.com-icone select { margin-left: -58px; padding-left: 58px; }
+.acesso .caixa.com-icone select { margin-left: -54px; padding-left: 54px; }
 .acesso .dica { font-size: 11px; font-weight: 300; color: var(--warm-gray-400); }
 .acesso .invalido .dica { display: none; }
 .acesso .caixa input:-webkit-autofill { -webkit-text-fill-color: var(--cream); transition: background-color 9999s; }
@@ -33,15 +33,15 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .btn-acesso { height: 64px; padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: var(--radius-l); font-size: 16px; font-weight: 600; color: #FFFAF8; white-space: nowrap; }
 .btn-acesso .icone { width: 24px; height: 24px; }
 .btn-acesso.principal { background: var(--rook-orange); }
-.btn-acesso.principal:hover { background: var(--orange-cta); }
-.btn-acesso.contorno { border-color: var(--rook-orange); }
-.btn-acesso.contorno:hover { background: var(--coffee); }
+.btn-acesso.principal:hover { background: var(--laranja-hover); }
+.btn-acesso.contorno { border-color: var(--warm-gray-700); color: var(--cream); }
+.btn-acesso.contorno:hover { border-color: var(--warm-gray-400); }
 .btn-acesso.neutro { border-color: var(--warm-gray-700); color: var(--warm-gray-400); }
 .btn-acesso.neutro:hover { border-color: var(--warm-gray-400); color: var(--cream); }
 .btn-acesso:active { transform: scale(.98); }
 .btn-acesso[disabled] { opacity: .6; cursor: default; }
 .link { color: var(--rook-orange); font-weight: 500; }
-.link:hover { color: #FF7A3D; text-decoration: underline; }
+.link:hover { color: var(--laranja-hover); text-decoration: underline; }
 .acesso .rodape { padding-top: 32px; font-size: 14px; text-align: center; color: var(--warm-gray-400); }
 .acesso :is(a, button, input[type="checkbox"], input[type="radio"]):focus-visible { outline: 2px solid var(--rook-orange); outline-offset: 3px; }
 

@@ -19,9 +19,8 @@
 <link rel="stylesheet" href="../../compartilhado/vendas.css">
 <style>
   /* ================= Vendas · Projeções ================= */
-  .desvio { display: inline-block; margin-bottom: 4px; padding: 4px 8px; border-radius: var(--radius-s); background: var(--coffee); color: var(--burnt-orange); font-size: 14px; line-height: 17px; font-weight: 600; }
-  @media (min-width: 1480px) { .kpi { padding-inline: 14px; } .kpi .label { white-space: nowrap; letter-spacing: -.02em; } }
-  .anual { padding: 12px; background: var(--laranja-tinta); font-size: 13px; font-weight: 700; }
+  @media (min-width: 1480px) { .kpi .label { white-space: nowrap; letter-spacing: -.02em; } }
+  .anual { padding: 12px; background: var(--laranja-tinta); font-size: 14px; font-weight: 700; }
 
   /* Duas barras por mês: realizado e projetado, com o valor em pé no topo */
   .realizado { --cor: #CD3C02; } .projetado { --cor: #4D4540; }
@@ -146,9 +145,9 @@
     </section>
 
     <div class="corpo">
-      <section class="kpis four suave" aria-label="Indicadores da projeção">
-        <article class="card kpi" id="kpi-receita"><div><span class="desvio">-77,1%</span><p class="label">Receita Líquida (mês corrente)</p><p class="value">R$ 37,7k</p><p class="hint">Projetado: R$ 164,3k</p></div></article>
-        <article class="card kpi" id="kpi-cmv"><div><span class="desvio">-77,7%</span><p class="label">CMV</p><p class="value">R$ 11,2k</p><p class="hint">Projetado: R$ 50,1k</p></div></article>
+      <section class="kpis four" aria-label="Indicadores da projeção">
+        <article class="card kpi" id="kpi-receita"><div><p class="label">Receita Líquida (mês corrente)</p><p class="value">R$ 37,7k<span class="etiqueta alerta">-77,1%</span></p><p class="hint">Projetado: R$ 164,3k</p></div></article>
+        <article class="card kpi" id="kpi-cmv"><div><p class="label">CMV</p><p class="value">R$ 11,2k<span class="etiqueta alerta">-77,7%</span></p><p class="hint">Projetado: R$ 50,1k</p></div></article>
         <article class="card kpi" id="kpi-precisao"><div><p class="label">Precisão da Projeção (8 meses)</p><p class="value">89,0%</p><p class="hint">Erro médio de R$ 18,9k</p></div></article>
         <article class="card kpi" id="kpi-atualizacao"><div><p class="label">Próxima Atualização</p><p class="value">14 de out.</p><p class="hint">Versão atual: v10</p></div></article>
       </section>

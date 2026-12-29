@@ -27,7 +27,7 @@
   .linhas { list-style: none; display: flex; flex-direction: column; gap: 16px; }
   .linha-dia { display: grid; grid-template-columns: 1fr 110px 140px 140px 40px; gap: 24px; align-items: center; padding: 18px 16px; font-size: 12px; font-variant-numeric: tabular-nums; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
   .linha-dia:hover { border-color: var(--borda-destaque); }
-  .linha-dia small { margin-right: 8px; font-size: 9px; font-weight: 500; color: var(--warm-gray-400); }
+  .linha-dia small { margin-right: 8px; font-size: 10px; font-weight: 500; color: var(--warm-gray-400); }
   .linha-dia > span { text-align: right; color: var(--texto-forte); white-space: nowrap; }
   .linha-dia .var { margin: 0; color: var(--verde-saudavel); font-weight: 700; }
 
@@ -155,12 +155,12 @@
         <button type="button" aria-pressed="false" data-em-breve>Mapa de calor</button>
       </div>
 
-      <section class="kpis three suave" aria-label="Dias da semana">
+      <section class="kpis three" aria-label="Dias da semana">
         <article class="card kpi" id="kpi-melhor-dia"><div><p class="label">Melhor Dia</p><p class="value">Sábado</p><p class="hint">R$ 9.864,42 em média</p></div></article>
         <article class="card kpi" id="kpi-pior-dia"><div><p class="label">Pior Dia</p><p class="value">Segunda-feira</p><p class="hint">R$ 3.511,28 em média</p></div></article>
         <article class="card kpi" id="kpi-variacao"><div><p class="label">Variação</p><p class="value">105,9%</p><p class="hint">entre melhor e pior dia</p></div></article>
       </section>
-      <section class="kpis dois suave" aria-label="Combinações de dia e turno">
+      <section class="kpis dois" aria-label="Combinações de dia e turno">
         <article class="card kpi" id="kpi-melhor-combinacao"><div><p class="label">Melhor Combinação</p><p class="value">Sábado • Almoço</p><p class="hint">R$ 5.721,37 em média por dia</p></div></article>
         <article class="card kpi" id="kpi-pior-combinacao"><div><p class="label">Pior Combinação</p><p class="value">Segunda-feira • Café da manhã</p><p class="hint">R$ 140,45 em média por dia</p></div></article>
       </section>

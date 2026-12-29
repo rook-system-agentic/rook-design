@@ -35,9 +35,6 @@
   .month .icone { width: 16px; height: 16px; color: var(--rook-orange); }
 
   .kpi { justify-content: flex-start; }
-  .selo { display: inline-flex; padding: 4px 8px; border-radius: var(--radius-s); background: var(--coffee); color: var(--warm-gray-400); font-size: 12px; font-weight: 500; white-space: nowrap; }
-  .selo.alta { color: var(--verde-saudavel); font-size: 14px; font-weight: 600; }
-  .comparado { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; color: var(--warm-gray-400); }
 
   .linha-dupla { display: grid; grid-template-columns: minmax(0, 620fr) minmax(0, 278fr); gap: 16px; }
   .resumo { padding: 18px 16px; display: flex; flex-direction: column; gap: 16px; }
@@ -48,7 +45,7 @@
   .resumo dd { font-weight: 600; white-space: nowrap; }
   .resumo .total dt { font-weight: 700; }
   .link { color: var(--rook-orange); font-size: 12px; border-radius: var(--radius-s); }
-  .link:hover { color: #FF7A3D; }
+  .link:hover { color: var(--laranja-hover); }
   .link:focus-visible, .pilulas button:focus-visible, .abrir:focus-visible { outline: 2px solid var(--rook-orange); outline-offset: 3px; }
   .resumo .link { align-self: center; margin-top: auto; font-weight: 600; }
 
@@ -72,24 +69,20 @@
   .painel .tabela .forte > * { font-weight: 700; }
   .painel .tabela .forte > :last-child { font-weight: 400; }
 
-  .apurado { display: inline-grid; place-items: center; width: 82px; height: 21px; border-radius: 99px; background: #B0E8B2; color: #143D1A; font-size: 10px; font-weight: 700; }
   .abrir { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: -14px; border-radius: var(--radius-m); color: #DE9157; vertical-align: middle; }
   .abrir:hover { background: var(--coffee); color: var(--rook-orange); }
   .abrir .icone { width: 16px; height: 16px; }
-  .categoria { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 99px; background: var(--coffee); font-size: 11px; }
   .painel .tabela.forn :is(tbody, tfoot) :is(th, td) { height: 48px; }
-  .variacao { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 4px; border-radius: 4px; background: var(--coffee); }
-  .variacao .icone { width: 14px; height: 14px; }
-  .variacao.sobe { color: var(--verde-saudavel); } .variacao.desce { color: var(--burnt-orange); }
   .com-info { display: inline-flex; align-items: center; gap: 5px; cursor: help; }
   .com-info .icone { width: 12px; height: 12px; color: var(--warm-gray-400); }
 
-  .buscar { display: flex; align-items: center; gap: 17px; width: 274px; height: 41px; padding: 0 12px; border: 1px solid var(--divisor-analise); border-radius: 20px; color: var(--warm-gray-400); transition: border-color var(--dur) var(--ease); }
-  .buscar:hover { border-color: var(--warm-gray-700); }
+  .buscar { display: flex; align-items: center; gap: 12px; width: 274px; height: 52px; padding: 0 20px; border: 1px solid transparent; border-radius: var(--radius-l); background: var(--campo); color: var(--off-white); transition: border-color var(--dur) var(--ease); }
+  :root[data-theme="light"] .buscar { background: #F5EEE9; } /* mesmo fundo dos campos de formulário */
+  .buscar:hover { border-color: var(--borda-destaque); }
   .buscar:focus-within { border-color: var(--rook-orange); }
-  .buscar .icone { width: 14px; height: 14px; }
-  .buscar input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font: inherit; font-size: 12px; color: var(--cream); }
-  .buscar input::placeholder { color: var(--warm-gray-400); opacity: 1; }
+  .buscar .icone { width: 20px; height: 20px; }
+  .buscar input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--cream); }
+  .buscar input::placeholder { color: var(--cinza-legenda); opacity: 1; }
   .vazio td { text-align: center !important; color: var(--warm-gray-400); }
 
   @media (max-width: 1000px) { .linha-dupla { grid-template-columns: minmax(0, 1fr); } }
@@ -204,11 +197,11 @@
     </section>
 
     <div class="corpo">
-      <section class="kpis four suave" aria-label="Indicadores do grupo">
-        <article class="card kpi" id="kpi-faturamento"><div><p class="label">Faturamento</p><p class="value">R$ 1.022.000</p></div><p class="comparado"><span class="selo alta">+4,5%</span>vs período anterior</p></article>
-        <article class="card kpi" id="kpi-resultado"><div><p class="label">Resultado líquido</p><p class="value">R$ 311.811</p></div><p><span class="selo">Margem 30,5%</span></p></article>
-        <article class="card kpi" id="kpi-compras"><div><p class="label">Compras</p><p class="value">R$ 259.985</p></div><p><span class="selo">25,4% da receita</span></p></article>
-        <article class="card kpi" id="kpi-divida"><div><p class="label">Dívida do grupo</p><p class="value">R$ 782.040</p></div><p><span class="selo">2,01 x EBITDA</span></p></article>
+      <section class="kpis four" aria-label="Indicadores do grupo">
+        <article class="card kpi" id="kpi-faturamento"><div><p class="label">Faturamento</p><p class="value">R$ 1.022.000</p></div><span class="etiqueta boa">+4,5% vs período anterior</span></article>
+        <article class="card kpi" id="kpi-resultado"><div><p class="label">Resultado líquido</p><p class="value">R$ 311.811</p></div><span class="etiqueta">Margem 30,5%</span></article>
+        <article class="card kpi" id="kpi-compras"><div><p class="label">Compras</p><p class="value">R$ 259.985</p></div><span class="etiqueta">25,4% da receita</span></article>
+        <article class="card kpi" id="kpi-divida"><div><p class="label">Dívida do grupo</p><p class="value">R$ 782.040</p></div><span class="etiqueta">2,01 x EBITDA</span></article>
       </section>
 
       <div class="linha-dupla">
@@ -245,13 +238,13 @@
             <colgroup><col style="width:19.7%"><col style="width:13.7%"><col style="width:16.9%"><col style="width:16%"><col style="width:16.9%"><col style="width:12.4%"><col style="width:4.4%"></colgroup>
             <thead><tr><th scope="col">Unidade</th><th scope="col" class="esq">Estado</th><th scope="col">Faturamento</th><th scope="col">Compras</th><th scope="col">Resultado Líq.</th><th scope="col">Margem</th><td></td></tr></thead>
             <tbody>
-              <tr data-chave="alameda"><th scope="row">Bistrô Alameda</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 180.000</td><td>R$ 49.349</td><td>R$ 43.591</td><td>24,2%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Alameda</span></button></td></tr>
-              <tr data-chave="barra"><th scope="row">Bistrô Barra</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 198.000</td><td>R$ 48.200</td><td>R$ 61.980</td><td>31,3%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Barra</span></button></td></tr>
-              <tr data-chave="recreio"><th scope="row">Bistrô Recreio</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 220.000</td><td>R$ 55.600</td><td>R$ 72.160</td><td>32,8%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Recreio</span></button></td></tr>
-              <tr data-chave="niterói"><th scope="row">Bistrô Niterói</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 205.000</td><td>R$ 51.800</td><td>R$ 64.980</td><td>31,7%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Niterói</span></button></td></tr>
-              <tr data-chave="ipanema"><th scope="row">Bistrô Ipanema</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 219.000</td><td>R$ 55.036</td><td>R$ 69.100</td><td>31,6%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Ipanema</span></button></td></tr>
+              <tr data-chave="alameda"><th scope="row">Bistrô Alameda</th><td class="esq"><span class="selo s-ok">APURADO</span></td><td>R$ 180.000</td><td>R$ 49.349</td><td>R$ 43.591</td><td>24,2%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Alameda</span></button></td></tr>
+              <tr data-chave="barra"><th scope="row">Bistrô Barra</th><td class="esq"><span class="selo s-ok">APURADO</span></td><td>R$ 198.000</td><td>R$ 48.200</td><td>R$ 61.980</td><td>31,3%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Barra</span></button></td></tr>
+              <tr data-chave="recreio"><th scope="row">Bistrô Recreio</th><td class="esq"><span class="selo s-ok">APURADO</span></td><td>R$ 220.000</td><td>R$ 55.600</td><td>R$ 72.160</td><td>32,8%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Recreio</span></button></td></tr>
+              <tr data-chave="niterói"><th scope="row">Bistrô Niterói</th><td class="esq"><span class="selo s-ok">APURADO</span></td><td>R$ 205.000</td><td>R$ 51.800</td><td>R$ 64.980</td><td>31,7%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Niterói</span></button></td></tr>
+              <tr data-chave="ipanema"><th scope="row">Bistrô Ipanema</th><td class="esq"><span class="selo s-ok">APURADO</span></td><td>R$ 219.000</td><td>R$ 55.036</td><td>R$ 69.100</td><td>31,6%</td><td><button class="abrir" type="button" title="Abrir análise" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-abrir"/></svg><span class="so-leitor">Análise do Bistrô Ipanema</span></button></td></tr>
             </tbody>
-            <tfoot><tr><th scope="row">Total do grupo</th><td class="esq"><span class="apurado">APURADO</span></td><td>R$ 1.022.000</td><td>R$ 259.985</td><td>R$ 311.811</td><td>30,5%</td><td></td></tr></tfoot>
+            <tfoot><tr><th scope="row">Total do grupo</th><td class="esq"><span class="selo s-ok">APURADO</span></td><td>R$ 1.022.000</td><td>R$ 259.985</td><td>R$ 311.811</td><td>30,5%</td><td></td></tr></tfoot>
           </table>
         </div>
       </section>
@@ -266,14 +259,14 @@
             <colgroup><col style="width:29.7%"><col style="width:16%"><col style="width:20.4%"><col style="width:16.7%"><col style="width:17.2%"></colgroup>
             <thead><tr><th scope="col">Fornecedor</th><th scope="col" class="esq">Categoria</th><th scope="col">Compras (R$)</th><th scope="col">Participação</th><th scope="col"><span class="com-info" title="Em relação ao período anterior">Variação <svg class="icone" aria-hidden="true"><use href="#i-info"/></svg></span></th></tr></thead>
             <tbody id="linhas-fornecedor">
-              <tr><th scope="row">FrigoSul Alimentos</th><td class="esq"><span class="categoria">Carnes</span></td><td>R$ 87.560,00</td><td>33,7%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+6,8%</span></td></tr>
-              <tr><th scope="row">Hortifruti Campo Bom</th><td class="esq"><span class="categoria">Hortifruti</span></td><td>R$ 42.180,00</td><td>16,2%</td><td><span class="variacao desce"><svg class="icone" aria-hidden="true"><use href="#i-desce"/></svg>−4,2%</span></td></tr>
-              <tr><th scope="row">Laticínios Serra Azul</th><td class="esq"><span class="categoria">Laticínios</span></td><td>R$ 28.640,00</td><td>11,0%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+2,5%</span></td></tr>
-              <tr><th scope="row">Bebidas Imperial</th><td class="esq"><span class="categoria">Bebidas</span></td><td>R$ 24.950,00</td><td>9,6%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+8,1%</span></td></tr>
-              <tr><th scope="row">Embalagens Real</th><td class="esq"><span class="categoria">Embalagens</span></td><td>R$ 18.320,00</td><td>7,0%</td><td><span class="variacao desce"><svg class="icone" aria-hidden="true"><use href="#i-desce"/></svg>−1,9%</span></td></tr>
+              <tr><th scope="row">FrigoSul Alimentos</th><td class="esq"><span class="etiqueta">Carnes</span></td><td>R$ 87.560,00</td><td>33,7%</td><td><span class="etiqueta boa"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+6,8%</span></td></tr>
+              <tr><th scope="row">Hortifruti Campo Bom</th><td class="esq"><span class="etiqueta">Hortifruti</span></td><td>R$ 42.180,00</td><td>16,2%</td><td><span class="etiqueta alerta"><svg class="icone" aria-hidden="true"><use href="#i-desce"/></svg>−4,2%</span></td></tr>
+              <tr><th scope="row">Laticínios Serra Azul</th><td class="esq"><span class="etiqueta">Laticínios</span></td><td>R$ 28.640,00</td><td>11,0%</td><td><span class="etiqueta boa"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+2,5%</span></td></tr>
+              <tr><th scope="row">Bebidas Imperial</th><td class="esq"><span class="etiqueta">Bebidas</span></td><td>R$ 24.950,00</td><td>9,6%</td><td><span class="etiqueta boa"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+8,1%</span></td></tr>
+              <tr><th scope="row">Embalagens Real</th><td class="esq"><span class="etiqueta">Embalagens</span></td><td>R$ 18.320,00</td><td>7,0%</td><td><span class="etiqueta alerta"><svg class="icone" aria-hidden="true"><use href="#i-desce"/></svg>−1,9%</span></td></tr>
               <tr class="vazio" hidden><td colspan="5" role="status">Nenhum fornecedor encontrado</td></tr>
             </tbody>
-            <tfoot><tr><th scope="row">Total de compras</th><td></td><td>R$ 259.985,00</td><td>100,0%</td><td><span class="variacao sobe"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+3,9%</span></td></tr></tfoot>
+            <tfoot><tr><th scope="row">Total de compras</th><td></td><td>R$ 259.985,00</td><td>100,0%</td><td><span class="etiqueta boa"><svg class="icone" aria-hidden="true"><use href="#i-sobe"/></svg>+3,9%</span></td></tr></tfoot>
           </table>
         </div>
       </section>
@@ -309,7 +302,7 @@
   <div class="drawer-slot">
   <aside class="drawer" id="drawer" aria-label="Rook AI">
     <div class="drawer-head">
-      <span class="t" style="font-size:14px"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none"><g><g><path d="M9.44591 14.7792L11.4018 8.9117H13.9316L15.8874 14.7792L21.755 16.7351V19.2649L15.8874 21.2208L13.9316 27.0883H11.4018L9.44591 21.2208L3.57836 19.2649V16.7351L9.44591 14.7792ZM12.6667 13.5497L11.7649 16.255L10.9216 17.0982L8.21637 18L10.9216 18.9018L11.7649 19.745L12.6667 22.4503L13.5684 19.745L14.4117 18.9018L17.117 18L14.4117 17.0982L13.5684 16.255L12.6667 13.5497Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/><path d="M21.5342 6.86754L22.5744 3.74702H24.0923L25.1325 6.86754L28.253 7.90772V9.42561L25.1325 10.4658L24.0923 13.5863H22.5744L21.5342 10.4658L18.4137 9.42561V7.90772L21.5342 6.86754Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/></g></g></svg><span>Insights do grupo</span></span>
+      <span class="t"><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none"><g><g><path d="M9.44591 14.7792L11.4018 8.9117H13.9316L15.8874 14.7792L21.755 16.7351V19.2649L15.8874 21.2208L13.9316 27.0883H11.4018L9.44591 21.2208L3.57836 19.2649V16.7351L9.44591 14.7792ZM12.6667 13.5497L11.7649 16.255L10.9216 17.0982L8.21637 18L10.9216 18.9018L11.7649 19.745L12.6667 22.4503L13.5684 19.745L14.4117 18.9018L17.117 18L14.4117 17.0982L13.5684 16.255L12.6667 13.5497Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/><path d="M21.5342 6.86754L22.5744 3.74702H24.0923L25.1325 6.86754L28.253 7.90772V9.42561L25.1325 10.4658L24.0923 13.5863H22.5744L21.5342 10.4658L18.4137 9.42561V7.90772L21.5342 6.86754Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FC5001"/></g></g></svg><span>Rook AI</span></span>
       <button class="icon-btn close" type="button" aria-label="Fechar" aria-controls="drawer" data-drawer-close><svg class="icon" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="9.33335" height="9.33334" viewBox="0 0 9.33335 9.33334" fill="none"><g><path d="M0.195274 0.195263C0.455623 -0.0650861 0.877734 -0.0650861 1.13808 0.195263L9.13808 8.19526C9.39843 8.45561 9.39843 8.87772 9.13808 9.13807C8.87773 9.39842 8.45562 9.39842 8.19527 9.13807L0.195274 1.13807C-0.0650756 0.877723 -0.0650756 0.455613 0.195274 0.195263Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--cream)"/><path d="M9.13808 0.195263C8.87773 -0.0650861 8.45562 -0.0650861 8.19527 0.195263L0.195273 8.19526C-0.0650759 8.45561 -0.0650759 8.87772 0.195273 9.13807C0.455624 9.39842 0.877733 9.39842 1.13808 9.13807L9.13808 1.13807C9.39843 0.877723 9.39843 0.455613 9.13808 0.195263Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--cream)"/></g></svg></button>
     </div>
     <div class="dw-abas" role="tablist" aria-label="Rook AI">

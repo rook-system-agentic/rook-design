@@ -25,7 +25,7 @@
 
   /* Troca Caixa / Competência: os textos novos entram com um fade curto */
   @media (prefers-reduced-motion: no-preference) {
-    .indicador > div, .indicador .chip-info, .area .txt > span { animation: visao .25s ease-out; }
+    .indicador > div, .indicador .etiqueta, .area .txt > span { animation: visao .25s ease-out; }
     @keyframes visao { from { opacity: 0; } }
   }
 
@@ -38,13 +38,6 @@
   .ponto { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 
   .indicadores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .indicador { padding: 18px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-  .indicador .ico { width: 40px; height: 40px; border-radius: 40px; background: var(--coffee); display: grid; place-items: center; color: var(--rook-orange); }
-  .indicador .ico .icone { width: 20px; height: 20px; }
-  .indicador .rot { font-size: 14px; color: var(--cinza-legenda); }
-  .indicador .val { font-size: 26px; margin-top: 4px; }
-  .chip-info { padding: 4px 8px; border-radius: var(--radius-s); font-size: 12px; font-weight: 500; background: var(--coffee); color: var(--cinza-legenda); }
-  .chip-info.positivo { background: var(--verde-fundo); color: var(--verde-positivo); font-weight: 600; }
 
   /* Visão geral · áreas */
   .areas { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
@@ -72,15 +65,12 @@
   .problema.recolhivel .pb-topo { cursor: pointer; }
   .pb-titulo { flex: 1; min-width: 0; }
   .etiquetas { display: flex; gap: 8px; flex-wrap: wrap; }
-  .etq { padding: 4px 8px; border-radius: var(--radius-s); font-size: 12px; font-weight: 500; background: var(--coffee); color: var(--cream); }
-  .etq.alerta { background: var(--laranja-tinta); color: var(--rook-orange); font-weight: 600; }
   .pb-titulo h3 { font-size: 20px; font-weight: 700; margin-top: 8px; }
 
   .pb-controle { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
   .pb-controle .dif { text-align: right; }
   .pb-controle .dif b { display: block; font-size: 16px; font-weight: 600; color: var(--rook-orange); }
   .pb-controle .dif small { display: block; font-size: 11px; color: var(--cinza-legenda); margin-top: 2px; }
-  .chip-acoes { padding: 4px 8px; border-radius: var(--radius-s); background: var(--laranja-tinta); color: var(--rook-orange); font-size: 11px; font-weight: 600; white-space: nowrap; }
   .pb-controle .recolher { font-size: 12px; font-weight: 500; color: var(--cinza-legenda); }
   .pb-controle .fechado-info { display: flex; align-items: center; gap: 16px; }
   .problema.aberto .pb-controle .fechado-info, .problema:not(.aberto) .pb-controle .recolher { display: none; }
@@ -92,12 +82,11 @@
   .pb-corpo { padding-top: 20px; display: flex; flex-direction: column; gap: 20px; }
 
   .comparacao { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .comparacao > div { background: var(--caixa-interna); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 93px; }
+  .comparacao > div { background: var(--caixa-interna); border-radius: var(--radius-l); padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 93px; }
   .comparacao span { font-size: 12px; color: var(--cinza-legenda); }
   .comparacao b { font-size: 22px; font-weight: 400; }
   .comparacao .diferenca { background: var(--laranja-tinta); justify-content: flex-start; }
   .comparacao .diferenca span:first-child, .comparacao .diferenca b { color: var(--rook-orange); }
-  .comparacao .diferenca b { font-weight: 600; }
 
   .leitura { display: flex; align-items: center; gap: 16px; }
   .leitura p { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; }
@@ -111,17 +100,16 @@
     flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px;
     background: var(--caixa-interna); border: 1px solid var(--coffee); border-radius: var(--radius-l); padding: 18px 16px 16px;
   }
-  .prioridade { align-self: flex-start; padding: 4px 8px; border-radius: var(--radius-s); font-size: 10px; font-weight: 700; letter-spacing: .6px; background: var(--laranja-tinta); color: var(--rook-orange); white-space: nowrap; }
-  .prioridade.repetir { background: var(--verde-fundo); color: var(--verde-positivo); }
-  .acao h4 { font-size: 15px; font-weight: 700; }
-  .acao p { font-size: 13px; line-height: 1.4; color: var(--cinza-legenda); }
-  .impacto { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; font-weight: 600; color: var(--verde-positivo); }
+  .acao > .etiqueta { align-self: flex-start; }
+  .acao h4 { font-size: 16px; font-weight: 600; }
+  .acao p { font-size: 14px; line-height: 1.4; color: var(--cinza-legenda); }
+  .impacto { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; font-weight: 500; color: var(--verde-positivo); }
   .impacto .icone { width: 16px; height: 16px; }
   .acao .espaco { flex: 1; }
-  .link-acao { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--rook-orange); white-space: nowrap; }
+  .link-acao { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--rook-orange); white-space: nowrap; }
   .link-acao .icone { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
   .link-acao:hover .icone { transform: translateX(3px); }
-  .ja-fiz { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--cinza-legenda); cursor: pointer; user-select: none; }
+  .ja-fiz { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--cinza-legenda); cursor: pointer; user-select: none; }
   .ja-fiz input { appearance: none; width: 16px; height: 16px; border: 1.5px solid var(--checkbox); border-radius: 4px; display: grid; place-items: center; cursor: pointer; transition: background-color 200ms var(--ease), border-color 200ms var(--ease); }
   .ja-fiz input:checked { background: var(--verde-positivo); border-color: var(--verde-positivo); }
   .ja-fiz input:checked::after { content: ""; width: 4px; height: 8px; border: solid var(--expresso); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
@@ -430,17 +418,17 @@ const AREAS = [
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = (id, cls = 'icone') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const prioridade = p => p === 'repetir'
-  ? '<span class="prioridade repetir">PARA NÃO SE REPETIR</span>'
-  : '<span class="prioridade">PARA RESOLVER AGORA</span>';
+  ? '<span class="etiqueta boa">PARA NÃO SE REPETIR</span>'
+  : '<span class="etiqueta alerta">PARA RESOLVER AGORA</span>';
 const jaFiz = () => '<label class="ja-fiz"><input type="checkbox">Já fiz</label>';
 const link = a => `<a class="link-acao" href="${a.href || '#'}"${a.href ? '' : ' data-sem-destino'}>${esc(a.l)}${ico('link-arrow')}</a>`;
 const chev = () => `<span class="chev-circ">${ico('chev')}</span>`;
 const nAcoes = p => `${p.acoes.length} ações`;
 
-const htmlIndicador = i => `<article class="card indicador">
-    <span class="ico">${ico(i.icone)}</span>
-    <div><p class="rot">${esc(i.rot)}</p><p class="val">${esc(i.val)}</p></div>
-    <span class="chip-info${i.positivo ? ' positivo' : ''}">${esc(i.chip)}</span>
+const htmlIndicador = i => `<article class="card kpi indicador">
+    <span class="kpi-icon">${ico(i.icone)}</span>
+    <div><p class="label">${esc(i.rot)}</p><p class="value">${esc(i.val)}</p></div>
+    <span class="etiqueta${i.positivo ? ' boa' : ''}">${esc(i.chip)}</span>
   </article>`;
 
 function htmlArea(a, linhas) {
@@ -460,13 +448,13 @@ function htmlProblema(p, { aberto, recolhivel }) {
   return `<article class="card problema${aberto ? ' aberto' : ''}${recolhivel ? ' recolhivel' : ''}" id="problema-${p.id}" data-problema="${p.id}">
     <div class="pb-topo">
       <div class="pb-titulo">
-        <div class="etiquetas"><span class="etq alerta">${esc(p.alerta)}</span><span class="etq">${esc(p.area)}</span></div>
+        <div class="etiquetas"><span class="etiqueta alerta">${esc(p.alerta)}</span><span class="etiqueta">${esc(p.area)}</span></div>
         <h3>${esc(p.titulo)}</h3>
       </div>
       ${recolhivel ? `<button class="pb-controle" type="button" aria-expanded="${aberto}" aria-controls="${corpoId}">
         <span class="fechado-info">
           <span class="dif"><b>${esc(p.dif)}</b><small>${esc(p.difSub)}</small></span>
-          <span class="chip-acoes">${nAcoes(p)}</span>
+          <span class="etiqueta alerta">${nAcoes(p)}</span>
         </span>
         <span class="recolher">Recolher</span>
         ${chev()}

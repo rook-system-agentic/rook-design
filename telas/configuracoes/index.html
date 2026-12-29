@@ -36,17 +36,12 @@
   .tit .ico { width: 48px; height: 48px; flex-shrink: 0; display: grid; place-items: center; background: var(--coffee); border-radius: var(--radius-l); color: var(--rook-orange); }
   .tit .ico .icone { width: 24px; height: 24px; }
   .tit .fim { margin-left: auto; }
-  .chip-ambar { display: inline-block; padding: 4px 8px; border-radius: var(--radius-s); background: var(--coffee); color: var(--amber); font-size: 10px; font-weight: 500; white-space: nowrap; }
-  .critico { display: inline-block; padding: 4px 8px; border-radius: 4px; background: var(--burnt-orange); color: #FFFAF8; font-size: 9px; font-weight: 600; letter-spacing: .9px; }
   .elo .icone { width: 16px; height: 16px; }
   .elo { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--rook-orange); }
   .elo:hover { text-decoration: underline; }
   .corrido { font-size: 14px; }
   .botoes { display: flex; flex-wrap: wrap; gap: 16px; }
   .botoes.juntos { gap: 8px; }
-  .btn-linha { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 6px 8px; border: 1px solid var(--rook-orange); border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--rook-orange); }
-  .btn-linha .icone { width: 16px; height: 16px; }
-  .btn-linha:hover { background: var(--coffee); }
   hr { border: 0; border-top: 1px solid var(--grade-grafico); }
 
   /* Escolha em cartões */
@@ -87,7 +82,6 @@
   .quem { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 16px; border-radius: 24px; }
   .quem > div { margin: 0 24px 0 4px; }
   .quem b { display: block; margin-top: 4px; font-size: 16px; font-weight: 600; }
-  .quem .chip-ambar { background: var(--coffee); }
   .foto { position: relative; width: 48px; height: 48px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--coffee); color: var(--rook-orange); font-size: 16px; font-weight: 600; }
   .foto::after { content: ""; position: absolute; top: 0; right: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--verde-saudavel); }
   .foto.pendente::after { background: var(--amber); }
@@ -119,7 +113,7 @@
   .vagas i.on { background: var(--amber); }
   .membros { list-style: none; display: flex; flex-direction: column; gap: 12px; }
   .membros li, .acesso { display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--coffee); border-radius: 24px; }
-  .membros .foto, .membros .chip-ambar { background: var(--expresso); }
+  .membros .foto, .membros .etiqueta { background: var(--expresso); }
   .membros .txt { flex: 1; min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
   .membros .txt b { display: block; font-size: 16px; font-weight: 600; }
   .acesso { display: block; font-size: 16px; overflow-wrap: anywhere; }
@@ -148,7 +142,7 @@
   .erro-turnos { font-size: 12px; color: var(--salmao); }
   :root[data-theme="light"] .erro-turnos { color: #B3261E; }
   .turnos li .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .turnos li .chip-ambar { background: var(--expresso); }
+  .turnos li .etiqueta { background: var(--expresso); }
   .vazio { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; background: var(--coffee); border-radius: var(--radius-l); text-align: center; font-size: 12px; }
   .vazio > b { font-size: 14px; }
   .vazio > p { margin-top: -8px; }
@@ -163,7 +157,7 @@
   .alerta { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border: 1px solid var(--borda-destaque); border-radius: var(--radius-l); font-size: 12px; }
   .alerta .txt { flex: 1; min-width: 0; }
   .alerta b { display: block; margin-bottom: 4px; }
-  .alerta .critico { margin-bottom: 4px; }
+  .alerta .selo { margin-bottom: 4px; }
   .canais { display: flex; gap: 12px; }
   .canal { width: 50px; height: 48px; display: grid; place-items: center; border: 1px solid var(--warm-gray-700); border-radius: var(--radius-l); color: var(--warm-gray-700); }
   .canal .icone { width: 24px; height: 24px; }
@@ -185,9 +179,9 @@
   .exclusivo > .icone { width: 24px; height: 24px; color: var(--rook-orange); }
   .exclusivo .txt { flex: 1; }
   .exclusivo p { margin-top: 4px; }
-  :is(.exclusivo, .artigos) .btn-modal { flex: none; font-size: 14px; }
+  :is(.exclusivo, .artigos) .btn-modal { flex: none; }
   .perigo :is(h2, .tit p, .ico) { color: var(--burnt-orange); }
-  .perigo .btn-modal { background: var(--burnt-orange); font-size: 14px; }
+  .perigo .btn-modal { background: var(--burnt-orange); }
   .perigo .btn-modal:hover { background: #A83202; }
 
   /* Ajuda */
@@ -397,7 +391,7 @@
       <div class="perfil" data-painel="perfil" hidden>
         <section class="card quem">
           <span class="foto">JJ</span>
-          <div><span class="chip-ambar">Proprietário</span><b>Jackson Júnior</b></div>
+          <div><span class="etiqueta pendente">Proprietário</span><b>Jackson Júnior</b></div>
           <span class="chip-info"><svg class="icone" aria-hidden="true"><use href="#i-loja"/></svg>Sabor &amp; Brasa</span>
           <span class="chip-info"><svg class="icone" aria-hidden="true"><use href="#i-calendario"/></svg>Membro desde 2026</span>
           <button class="elo editar-perfil" type="button" data-ir="dados-pessoais"><svg class="icone" aria-hidden="true"><use href="#i-lapis"/></svg>Editar perfil</button>
@@ -486,7 +480,7 @@
               <div class="tit"><span class="ico"><svg class="icone" aria-hidden="true"><use href="#i-equipe"/></svg></span><div><h2>Membros da Equipe</h2><p>Gerencie acessos, convites e permissões</p></div></div>
               <div class="convites">
                 <div class="uso">
-                  <span class="chip-ambar">Plano Knight</span>
+                  <span class="etiqueta pendente">Plano Knight</span>
                   <p>Você pode convidar <b>até 10 pessoas</b> no seu plano atual</p>
                   <div class="vagas" data-vagas aria-hidden="true"></div>
                   <small data-vagas-txt aria-live="polite"></small>
@@ -573,7 +567,7 @@
           <div><h2>Alertas Financeiros</h2><p>CMV, receita e indicadores</p></div>
           <ul>
           <li class="alerta">
-            <div class="txt"><span class="critico">CRÍTICO</span><b>CMV acima da meta</b><p>Alerta quando o CMV ultrapassa o limite configurado</p></div>
+            <div class="txt"><span class="selo s-critico">CRÍTICO</span><b>CMV acima da meta</b><p>Alerta quando o CMV ultrapassa o limite configurado</p></div>
             <div class="canais" role="group" aria-label="Receber CMV acima da meta por"><button type="button" class="canal" aria-pressed="true" aria-label="No Rook" title="No Rook"><svg class="icone" aria-hidden="true"><use href="#i-tela"/></svg></button><button type="button" class="canal" aria-pressed="false" aria-label="E-mail" title="E-mail"><svg class="icone" aria-hidden="true"><use href="#i-mensagem"/></svg></button><button type="button" class="canal" aria-pressed="false" aria-label="Celular" title="Celular"><svg class="icone" aria-hidden="true"><use href="#i-celular"/></svg></button><button type="button" class="canal" aria-pressed="false" aria-label="WhatsApp" title="WhatsApp"><svg class="icone" aria-hidden="true"><use href="#i-chat"/></svg></button></div>
           </li>
           <li class="alerta">
@@ -594,7 +588,7 @@
           <div><h2>Alertas Fiscais</h2><p>Certificados, sincronização e NFC-e</p></div>
           <ul>
           <li class="alerta">
-            <div class="txt"><span class="critico">CRÍTICO</span><b>Prazo fiscal</b><p>Alertas sobre prazos fiscais importantes</p></div>
+            <div class="txt"><span class="selo s-critico">CRÍTICO</span><b>Prazo fiscal</b><p>Alertas sobre prazos fiscais importantes</p></div>
             <div class="canais" role="group" aria-label="Receber Prazo fiscal por"><button type="button" class="canal" aria-pressed="true" aria-label="No Rook" title="No Rook"><svg class="icone" aria-hidden="true"><use href="#i-tela"/></svg></button><button type="button" class="canal" aria-pressed="false" aria-label="E-mail" title="E-mail"><svg class="icone" aria-hidden="true"><use href="#i-mensagem"/></svg></button><button type="button" class="canal" aria-pressed="false" aria-label="Celular" title="Celular"><svg class="icone" aria-hidden="true"><use href="#i-celular"/></svg></button><button type="button" class="canal" aria-pressed="false" aria-label="WhatsApp" title="WhatsApp"><svg class="icone" aria-hidden="true"><use href="#i-chat"/></svg></button></div>
           </li>
           <li class="alerta">
@@ -620,7 +614,7 @@
           <div class="plano">
             <div class="plano-topo">
               <div><small class="olho">PLANO ATUAL</small><b class="nome">Knight</b><p>Até R$ 250 mil<br>por mês</p></div>
-              <div class="preco"><span class="critico">7 DIAS GRÁTIS</span><b class="nome">R$ 479,90</b><p>Por estabelecimento / mês</p></div>
+              <div class="preco"><span class="selo s-critico">7 DIAS GRÁTIS</span><b class="nome">R$ 479,90</b><p>Por estabelecimento / mês</p></div>
             </div>
             <hr>
             <ul class="itens duas">
@@ -631,7 +625,7 @@
           <button class="btn-modal secundario cheio" type="button" data-em-breve>Gerenciar assinatura</button>
         </section>
         <section class="card grande">
-          <div class="tit"><span class="ico"><svg class="icone" aria-hidden="true"><use href="#i-predio"/></svg></span><div><h2>Grupo Multiunits</h2><p>Para redes e holdings</p></div><span class="chip-ambar fim">Chess</span></div>
+          <div class="tit"><span class="ico"><svg class="icone" aria-hidden="true"><use href="#i-predio"/></svg></span><div><h2>Grupo Multiunits</h2><p>Para redes e holdings</p></div><span class="etiqueta pendente fim">Chess</span></div>
           <div class="pilha">
             <div class="plano">
               <b class="nome">Benefícios para Redes</b>
@@ -678,8 +672,8 @@
             <hr>
             <p class="corrido">Não resolveu?</p>
             <div class="botoes juntos">
-              <button class="btn-linha" type="button" data-em-breve><svg class="icone" aria-hidden="true"><use href="#i-ferramenta"/></svg>Abrir chamado</button>
-              <button class="btn-linha" type="button" data-perguntar><svg class="icone" aria-hidden="true"><use href="#i-rook-ai"/></svg>Perguntar ao Rook AI</button>
+              <button class="btn-outline p" type="button" data-em-breve>Abrir chamado<svg class="icone" aria-hidden="true"><use href="#i-ferramenta"/></svg></button>
+              <button class="btn-outline p" type="button" data-perguntar>Perguntar ao Rook AI<svg class="icone" aria-hidden="true"><use href="#i-rook-ai"/></svg></button>
             </div>
           </div>
         </div>
@@ -896,7 +890,7 @@ const membros = [{ nome: 'Jackson Júnior', email: 'gestor@saborebrasa.exemplo',
 const LIMITE = 10;
 function listarMembros() {
   $('[data-membros]').innerHTML = membros.map(m => `<li><span class="foto${m.pendente ? ' pendente' : ''}">${esc(m.nome.split(/\s+/).filter((p, i, a) => !i || i === a.length - 1).map(p => p[0]).join('').toUpperCase())}</span>
-    <span class="txt"><b>${esc(m.nome)}</b>${esc(m.email)}${m.pendente ? ' · convite enviado' : ''}</span><span class="chip-ambar">${m.papel}</span></li>`).join('');
+    <span class="txt"><b>${esc(m.nome)}</b>${esc(m.email)}${m.pendente ? ' · convite enviado' : ''}</span><span class="etiqueta pendente">${m.papel}</span></li>`).join('');
   $('[data-vagas]').innerHTML = Array.from({ length: LIMITE }, (_, i) => `<i${i < membros.length ? ' class="on"' : ''}></i>`).join('');
   $('[data-vagas-txt]').textContent = `${membros.length} de ${LIMITE}`;
   $('[data-abrir="convidar"]').disabled = membros.length >= LIMITE;
@@ -931,7 +925,7 @@ let editando = null;
 function listarMemorias() {
   $('[data-sem-memoria]').hidden = memorias.length > 0;
   $('[data-com-memoria]').hidden = !memorias.length;
-  $('[data-memorias]').innerHTML = memorias.map((m, i) => `<li><span class="chip-ambar">${m.tipo}</span><span class="txt">${esc(m.rotulo)}: ${esc(m.valor)}</span>
+  $('[data-memorias]').innerHTML = memorias.map((m, i) => `<li><span class="etiqueta pendente">${m.tipo}</span><span class="txt">${esc(m.rotulo)}: ${esc(m.valor)}</span>
     <button class="acao" type="button" data-editar="${i}" aria-label="Editar ${esc(m.rotulo)}">${icone('lapis')}</button><button class="acao" type="button" data-excluir="${i}" aria-label="Excluir ${esc(m.rotulo)}">${icone('lixeira')}</button></li>`).join('');
 }
 $('[data-memorias]').addEventListener('click', e => {

@@ -12,7 +12,7 @@
 :root {
   color-scheme: dark;
   --rook-orange: #FC5001;
-  --orange-cta: #EC5F2A;
+  --laranja-hover: #FF6A26; /* só no hover do laranja da marca */
   --amber: #FE9816;
   --orange-light: #FDEDE5;
   --laranja-tinta: #43200F;
@@ -264,21 +264,24 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Card base ---------- */
 .card { background: var(--expresso); border: 1px solid var(--coffee); border-radius: var(--radius-l); }
 
-/* ---------- Botões ---------- */
+/* ---------- Botões ----------
+   Alturas: P 38 · M 52 · G 64. Texto 14 no P e no M, 16 no G. */
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
-  background: var(--orange-cta); color: #fff; border-radius: 10px;
-  padding: 10px 14px 10px 16px; font-size: 13px; font-weight: 600; white-space: nowrap;
+  background: var(--rook-orange); color: #FFFAF8; border-radius: var(--radius-l);
+  min-height: 38px; padding: 0 14px 0 16px; font-size: 14px; font-weight: 600; white-space: nowrap;
 }
 .btn-primary:hover { background: var(--rook-orange); }
 .btn-primary :is(img,svg) { width: 16px; height: 16px; }
 .btn-outline {
   display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
   border: 1px solid var(--warm-gray-700); border-radius: var(--radius-l);
-  padding: 12px 16px; font-size: 12px; font-weight: 600; color: var(--off-white); white-space: nowrap;
+  min-height: 52px; padding: 0 16px; font-size: 14px; font-weight: 600; color: var(--cream); white-space: nowrap;
 }
 .btn-outline:hover { border-color: var(--warm-gray-400); }
 .btn-outline :is(img,svg) { width: 24px; height: 24px; }
+.btn-outline.p { min-height: 38px; gap: 8px; padding: 0 14px 0 16px; }
+.btn-outline.p :is(img,svg) { width: 16px; height: 16px; color: var(--rook-orange); }
 
 .eyebrow { font-size: 11px; letter-spacing: 1.2px; color: var(--warm-gray-400); text-transform: uppercase; }
 
@@ -290,7 +293,7 @@ a { color: inherit; text-decoration: none; }
 .segmentado { display: flex; gap: 4px; padding: 4px; background: var(--expresso); border: 1px solid var(--coffee); border-radius: var(--radius-l); flex-shrink: 0; }
 .segmentado button { padding: 8px 16px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--cinza-legenda); }
 .segmentado button:hover { color: var(--cream); }
-.segmentado button[aria-pressed="true"] { background: var(--rook-orange); color: #fff; font-weight: 600; }
+.segmentado button[aria-pressed="true"] { background: var(--rook-orange); color: #FFFAF8; font-weight: 600; }
 
 /* ---------- Abas de seção da tela (ex.: Vendas) ---------- */
 .abas-tela { display: flex; padding: 4px; background: var(--coffee); border-radius: var(--radius-l); overflow-x: auto; scrollbar-width: none; }
@@ -306,19 +309,20 @@ a { color: inherit; text-decoration: none; }
 .kpis { display: grid; gap: 16px; }
 .kpis.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.kpi { padding: 18px 16px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.kpi { padding: 16px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .kpi.muted { opacity: .3; }
-.kpi-icon { width: 48px; height: 48px; border-radius: 40px; background: var(--coffee); display: grid; place-items: center; }
+.kpi-icon { width: 48px; height: 48px; border-radius: 40px; background: var(--coffee); display: grid; place-items: center; color: var(--rook-orange); }
 .kpi-icon :is(img,svg) { width: 24px; height: 24px; }
+.kpi .kpi-icon { width: 44px; height: 44px; }
+.kpi .kpi-icon :is(img,svg) { width: 22px; height: 22px; }
 .kpi-icon :is(img,svg).percent { width: 18px; height: 18px; }
-.kpi .label { font-size: 12px; font-weight: 700; color: var(--orange-light); }
-.kpi .value { font-size: 21px; font-weight: 500; margin-top: 4px; }
+.kpi .label { font-size: 12px; font-weight: 700; color: var(--cinza-legenda); }
+.kpi .value { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 22px; font-weight: 400; margin-top: 4px; }
+.kpi > .etiqueta { align-self: flex-start; }
 .kpi .hint { font-size: 12px; color: var(--warm-gray-400); margin-top: 4px; }
 .kpi.muted .hint { color: var(--off-white); }
 /* Na linha de quatro, os ícones ficam alinhados mesmo quando um texto quebra */
 .kpis.four .kpi { justify-content: flex-start; }
-/* Rótulo em cinza, sem negrito (telas de jornada, ex.: Vendas) */
-.kpis.suave .label { font-weight: 400; color: var(--warm-gray-400); }
 
 /* ---------- Drawer · Pergunte ao Rook ---------- */
 /* O slot reserva o espaço do drawer na linha; ao fechar, sua largura vai a 0
@@ -359,7 +363,7 @@ a { color: inherit; text-decoration: none; }
 .barra-rook .simbolo { width: 24px; height: 24px; flex-shrink: 0; }
 .barra-rook .txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .barra-rook:hover { border-color: var(--rook-orange); }
-.barra-rook:hover .send { background-color: #FF6A26; }
+.barra-rook:hover .send { background-color: var(--laranja-hover); }
 .barra-rook:focus-visible { outline: 2px solid var(--rook-orange); outline-offset: 3px; }
 .app:not(.drawer-closed) .barra-rook {
   opacity: 0; transform: translateY(24px); visibility: hidden; pointer-events: none;
@@ -411,7 +415,7 @@ a { color: inherit; text-decoration: none; }
 .recent div { min-width: 0; }
 .recent a:hover .q { color: var(--off-white); }
 .recent a:hover { transform: translateX(2px); }
-.recent-head a:hover { color: #FF7A3D; }
+.recent-head a:hover { color: var(--laranja-hover); }
 
 /* Leitura do Rook: resumo da tela, no topo do drawer */
 .leitura-rook { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: var(--caixa-interna); border: 1px solid var(--borda-destaque); border-radius: var(--radius-l); }
@@ -424,7 +428,7 @@ a { color: inherit; text-decoration: none; }
 .dw-painel.em-conversa { flex: 1; }
 .conversa { display: flex; flex-direction: column; gap: 24px; }
 .conversa .nova { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--rook-orange); }
-.conversa .nova:hover { color: #FF7A3D; }
+.conversa .nova:hover { color: var(--laranja-hover); }
 .troca { display: flex; flex-direction: column; gap: 16px; }
 .troca .pergunta { align-self: flex-end; max-width: 90%; padding: 10px 14px; border-radius: var(--radius-l); background: var(--laranja-tinta); font-size: 12px; overflow-wrap: anywhere; }
 .troca .resposta { display: flex; flex-direction: column; gap: 8px; }
@@ -468,10 +472,21 @@ a { color: inherit; text-decoration: none; }
 .titulo-secao p { font-size: 14px; color: var(--cinza-legenda); margin-top: 4px; }
 
 /* ---------- Selos ---------- */
-.selo { padding: 4px 8px; border-radius: var(--radius-s); font-size: 11px; font-weight: 700; letter-spacing: .6px; white-space: nowrap; }
-.selo.s-problema { background: var(--rook-orange); color: #fff; }
+.selo { display: inline-block; padding: 4px 8px; border-radius: var(--radius-s); font-size: 10px; line-height: 12px; font-weight: 600; white-space: nowrap; }
+.selo.s-problema { background: var(--rook-orange); color: #FFFAF8; }
+.selo.s-critico { background: var(--burnt-orange); color: #FFFAF8; }
 .selo.s-ok { background: var(--selo-ok-bg); color: var(--selo-ok-txt); }
 .selo.s-neutro { background: var(--selo-neutro-bg); color: var(--selo-neutro-txt); }
+
+/* ---------- Etiquetas (Chip no Figma) ----------
+   Um só formato, com 4 tons: neutro (padrão), .boa, .alerta e .pendente */
+.etiqueta { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: var(--radius-s); background: var(--coffee); color: var(--warm-gray-400); font-size: 12px; line-height: 15px; font-weight: 500; white-space: nowrap; }
+.etiqueta .icone { width: 12px; height: 12px; }
+.etiqueta.boa { background: var(--verde-fundo); color: var(--verde-positivo); }
+.etiqueta.alerta { background: var(--laranja-tinta); color: var(--rook-orange); }
+.etiqueta.pendente { color: var(--amber); }
+:root[data-theme="light"] .etiqueta.boa { color: var(--selo-ok-txt); }
+:root[data-theme="light"] .etiqueta.alerta { color: var(--burnt-orange); }
 
 /* ---------- Recolher / expandir com altura animada ----------
    Quem tem .aberto mostra o .colapso. O recolhido fica inert (fora do Tab). */
@@ -500,16 +515,16 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Card / Previsão do mês (Home e Hoje) ---------- */
 .previsao { display: flex; align-items: center; gap: 24px; padding: 24px; border-color: var(--verde-borda); }
 .previsao .txt { flex: 1; min-width: 0; }
-.previsao .olho { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 1.2px; color: var(--warm-gray-400); }
+.previsao .olho { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--cinza-legenda); }
 .previsao h2 { font-size: 24px; font-weight: 700; margin-top: 10px; }
 .previsao h2 + p { font-size: 14px; color: var(--warm-gray-400); margin-top: 10px; }
-.previsao .meta { width: 300px; flex-shrink: 0; padding: 18px 16px; border-radius: var(--radius-l); background: var(--caixa-interna); font-size: 13px; color: var(--warm-gray-400); }
-.previsao .meta b { font-size: 26px; font-weight: 400; color: var(--cream); }
+.previsao .meta { width: 300px; flex-shrink: 0; padding: 18px 16px; border-radius: var(--radius-l); background: var(--caixa-interna); font-size: 14px; color: var(--warm-gray-400); }
+.previsao .meta b { font-size: 22px; font-weight: 400; color: var(--cream); }
 .previsao .meta .num { margin-top: 8px; }
 .medidor { height: 8px; border-radius: 4px; background: var(--neutro); overflow: hidden; }
 .medidor i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--cor, var(--barra-dia)); }
 .previsao .medidor { --cor: var(--verde-positivo); margin: 10px 0 12px; }
-.previsao .falta { font-size: 12px; font-weight: 600; color: var(--verde-positivo); }
+.previsao .falta { font-size: 12px; font-weight: 500; color: var(--verde-positivo); }
 a.previsao:hover { border-color: var(--verde-positivo); }
 
 /* ---------- Barra única dividida em partes (para onde foi o dinheiro) ---------- */
@@ -518,7 +533,7 @@ a.previsao:hover { border-color: var(--verde-positivo); }
 
 /* ---------- Hover suave (complementos) ---------- */
 .icon-btn:hover, .send:hover { background-color: var(--caixa-interna); }
-.send:hover { background-color: #FF6A26; }
+.send:hover { background-color: var(--laranja-hover); }
 .month:hover, .company:hover, .setup:hover { background-color: var(--caixa-interna); }
 .nav a :is(img,svg) { opacity: .75; }
 .nav a:hover :is(img,svg), .nav a[aria-current="page"] :is(img,svg) { opacity: 1; }

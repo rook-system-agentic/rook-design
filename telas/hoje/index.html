@@ -25,9 +25,6 @@
   .fontes { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .fontes li { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 20px; background: var(--expresso); border: 1px solid var(--coffee); font-size: 12px; font-weight: 500; }
   .fontes .ponto { color: var(--verde-positivo); }
-  .kpi-icon { color: var(--rook-orange); }
-  .kpi-icon .icone { width: 24px; height: 24px; }
-  .selo.s-alerta { background: var(--burnt-orange); color: #fff; }
 
   /* O que deve acontecer */
   .breves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -39,7 +36,7 @@
   /* Venda por dia: --h é a altura em % de R$ 12 mil */
   .por-dia { padding: 20px; }
   .por-dia h3, .quadro h3 { font-size: 16px; font-weight: 700; }
-  .por-dia h3 + p { font-size: 13px; color: var(--cinza-legenda); margin-top: 4px; }
+  .por-dia h3 + p { font-size: 14px; color: var(--cinza-legenda); margin-top: 4px; }
   .area-grafico { position: relative; height: 160px; margin: 28px 0 30px 56px; }
   .marca { position: absolute; left: 0; right: 0; bottom: var(--h); border-top: 1px solid var(--grade-grafico); }
   .marca span { position: absolute; right: 100%; top: -7px; margin-right: 8px; font-size: 10px; font-weight: 500; color: var(--cinza-legenda); white-space: nowrap; }
@@ -73,10 +70,9 @@
   .quadro { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
   .quadro ul, .quadro ol { list-style: none; }
   .quadro .selo + h3 { margin-top: 12px; }
-  .sub { font-size: 13px; color: var(--cinza-legenda); margin-top: 4px; }
+  .sub { font-size: 14px; color: var(--cinza-legenda); margin-top: 4px; }
   .quadro .olho { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--cinza-legenda); }
   .linha-olho { display: flex; align-items: center; justify-content: space-between; }
-  .etiqueta { padding: 4px 8px; border-radius: var(--radius-s); background: var(--coffee); font-size: 12px; font-weight: 500; }
   .totais { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .totais div { padding: 14px 12px; border-radius: 10px; background: var(--caixa-interna); }
   .totais span { font-size: 12px; color: var(--cinza-legenda); }
@@ -85,14 +81,14 @@
   .semanas { display: flex; flex-direction: column; gap: 14px; }
   .semanas li { display: grid; grid-template-columns: 96px 1fr 76px; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; }
   .semanas small { display: block; font-size: 10px; color: var(--rook-orange); margin-top: 2px; }
-  .semanas b { font-size: 13px; text-align: right; font-weight: 600; white-space: nowrap; }
+  .semanas b { font-size: 14px; text-align: right; font-weight: 600; white-space: nowrap; }
   .semanas .atual { --cor: var(--rook-orange); }
   .confianca { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: var(--radius-m); background: var(--verde-fundo); color: var(--verde-positivo); font-size: 12px; font-weight: 500; }
   .contas li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--coffee); }
   .contas .data { width: 44px; padding: 7px 0; border-radius: var(--radius-m); background: var(--coffee); text-align: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
-  .contas .data small { display: block; font-size: 9px; font-weight: 600; color: var(--cinza-legenda); margin-bottom: 1px; }
+  .contas .data small { display: block; font-size: 10px; font-weight: 600; color: var(--cinza-legenda); margin-bottom: 1px; }
   .contas .nome { flex: 1; min-width: 0; }
-  .contas .nome b, .contas .quanto b { display: block; font-size: 13px; font-weight: 600; }
+  .contas .nome b, .contas .quanto b { display: block; font-size: 14px; font-weight: 600; }
   .contas .nome small { font-size: 11px; color: var(--cinza-legenda); }
   .contas .quanto { text-align: right; white-space: nowrap; }
   .contas em { display: inline-block; margin-top: 4px; padding: 3px 7px; border-radius: var(--radius-s); background: var(--laranja-tinta); color: var(--rook-orange); font-size: 10px; font-weight: 600; font-style: normal; }
@@ -100,13 +96,13 @@
   .contas .passou :is(.data, .nome, .quanto b) { opacity: .7; }
   .total { display: flex; justify-content: space-between; padding: 13px 12px; border-radius: var(--radius-m); background: var(--caixa-interna); font-size: 14px; }
   .total b { font-weight: 600; }
-  .link-acao { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--rook-orange); }
+  .link-acao { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--rook-orange); }
   .link-acao .icone, .convite .btn-outline .icone { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
   .convite .btn-outline .icone { color: var(--rook-orange); }
   .link-acao:hover .icone { transform: translateX(3px); }
   .categorias { list-style: none; display: grid; gap: 16px 32px; }
   .categorias.duas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .categorias p { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; margin-bottom: 8px; }
+  .categorias p { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 8px; }
   .categorias p b { font-weight: 600; }
   .categorias p span { font-size: 12px; color: var(--cinza-legenda); }
   .categorias .medidor { height: 6px; }
@@ -115,7 +111,7 @@
   .categorias .perto p span { color: var(--amber); }
   .cem { --equipe: #A5553A; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
   .fatias { --equipe: #A5553A; }
-  .cem li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--coffee); font-size: 13px; }
+  .cem li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--coffee); font-size: 14px; }
   .cem li::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--cor); }
   .cem span { flex: 1; }
   .cem b { font-weight: 600; }
@@ -126,7 +122,7 @@
   .campeoes ol { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
   .campeoes li { display: flex; align-items: center; gap: 12px; }
   .campeoes li > div { flex: 1; min-width: 0; }
-  .campeoes li p { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; margin-bottom: 8px; }
+  .campeoes li p { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 8px; }
   .campeoes li p b { font-weight: 600; }
   .campeoes .medidor { height: 6px; }
   .campeoes li:first-child { --cor: var(--rook-orange); }
@@ -151,7 +147,7 @@
     .area-grafico { margin-left: 46px; }
     .dias, .eixo { column-gap: 2px; }
     .dias { padding: 0; } .eixo { left: 0; right: 0; }
-    .detalhe .valor { font-size: 13px; }
+    .detalhe .valor { font-size: 14px; }
     .totais { grid-template-columns: 1fr; }
     .categorias p { flex-direction: column; gap: 2px; }
     .horas, .eixo-horas { gap: 4px; }
@@ -278,7 +274,7 @@
             <p>Aluguel e mais 7 contas. O saldo em conta cobre.</p>
           </article>
           <article class="card breve">
-            <p class="quando">PRÓXIMOS DIAS<span class="selo s-alerta">ATENÇÃO</span></p>
+            <p class="quando">PRÓXIMOS DIAS<span class="selo s-critico">ATENÇÃO</span></p>
             <h3>Bebidas devem passar do teto</h3>
             <p>Não alcoólicas: 86% do teto do mês já usado em 8 dias.</p>
           </article>
@@ -474,7 +470,7 @@
               <span class="kpi-icon"><svg class="icone" aria-hidden="true"><use href="#i-area-clipboard"/></svg></span>
               <h3>Quanto cada campeão deixa de lucro?</h3>
               <p class="sub">Cadastre as receitas para ver a margem de cada prato.</p>
-              <a class="btn-outline" href="#">Abrir Ficha Técnica<svg class="icone" aria-hidden="true"><use href="#i-link-arrow"/></svg></a>
+              <a class="btn-outline p" href="#">Abrir Ficha Técnica<svg class="icone" aria-hidden="true"><use href="#i-link-arrow"/></svg></a>
             </div>
           </article>
           </div></div></div>

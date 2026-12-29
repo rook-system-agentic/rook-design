@@ -40,7 +40,7 @@
   /* Botão do passo: o primário, no tamanho grande. Concluído vira um selo, sem clique */
   .passo .btn-primary, .feito { width: 194px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; border-radius: var(--radius-l); font-size: 14px; font-weight: 600; }
   .passo .btn-primary { background: var(--rook-orange); }
-  .passo .btn-primary:hover { background: var(--orange-cta); }
+  .passo .btn-primary:hover { background: var(--laranja-hover); }
   .passo .btn-primary img { width: auto; height: auto; }
   .passo .btn-primary:hover img { transform: none; }
   .feito { background: var(--coffee); color: var(--verde-saudavel); }
@@ -59,7 +59,7 @@
 
   .quadros { display: flex; gap: 16px; }
   .quadro { flex: 1; padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--coffee); border-radius: var(--radius-l); font-size: 12px; }
-  .quadro b { font-size: 13px; }
+  .quadro b { font-size: 14px; }
   .modal .destrava { margin: 0; }
   .elo { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 12px; font-weight: 500; color: var(--rook-orange); }
   .elo:hover, .termos button:hover { text-decoration: underline; }
@@ -75,8 +75,7 @@
   .sem-banco { font-size: 14px; color: var(--warm-gray-400); }
 
   .sincronia { padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; background: var(--campo); border-radius: var(--radius-l); font-size: 11px; }
-  .sincronia .selo-cinza { padding: 4px 8px; border-radius: var(--radius-s); background: var(--selo-neutro-bg); color: var(--warm-gray-400); font-weight: 600; }
-  .sincronia h3 { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; }
+  .sincronia h3 { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; }
   :root[data-theme="light"] .sincronia h3 img { filter: brightness(0); }
   .sincronia dl { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; align-items: center; }
   .sincronia dt { font-weight: 600; }
@@ -89,9 +88,9 @@
   .sucesso .btn-modal { flex: none; }
 
   .novo-colab { display: grid; grid-template-columns: 176px 1fr; gap: 12px; align-items: start; }
-  .modal .adicionar { width: 194px; height: 49px; justify-content: center; background: var(--rook-orange); border-radius: var(--radius-l); font-size: 14px; }
+  .modal .adicionar { width: 194px; height: 52px; justify-content: center; background: var(--rook-orange); border-radius: var(--radius-l); font-size: 14px; }
   .modal .adicionar img { width: 12px; height: 12px; }
-  .modal .adicionar:hover { background: var(--orange-cta); }
+  .modal .adicionar:hover { background: var(--laranja-hover); }
   .colabs { padding-top: 24px; border-top: 1px solid var(--divisor-analise); }
   .colabs > p { font-size: 14px; }
   .colabs .rola { margin-top: 24px; overflow-x: auto; }
@@ -423,7 +422,7 @@
         <div class="quadro"><b>Onde encontrar a API Key?</b><p>Acesse o painel do <span data-nome-erp></span> ou solicite ao suporte. Suas credenciais são armazenadas de forma segura e criptografada.</p><button class="elo" type="button" data-em-breve>Documentação da API<img src="assets/link-externo.svg" alt=""></button></div>
       </div>
       <div class="sincronia">
-        <span class="selo-cinza">Sincronização automática a cada 6 horas</span>
+        <span class="etiqueta">Sincronização automática a cada 6 horas</span>
         <h3><img src="assets/raio.svg" alt="">Dados sincronizados automaticamente</h3>
         <dl>
           <dt>Vendas</dt><dd>NFC-e/NF-e autorizadas e pedidos finalizados sem nota</dd>
