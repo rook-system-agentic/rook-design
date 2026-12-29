@@ -8,30 +8,29 @@ html { background: var(--expresso); }
 body { min-height: 100vh; background: none; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: center / cover no-repeat; }
 .acesso { min-height: calc(100vh - var(--proto-h, 0px)); display: flex; flex-direction: column; align-items: center; }
-.painel-acesso { background: var(--expresso); border: 1px solid var(--borda-destaque); border-radius: 40px; box-shadow: 0 -6px 40px rgba(0,0,0,.6); }
+.painel-acesso { background: var(--expresso); border: 1px solid var(--borda-destaque); border-radius: 24px; box-shadow: 0 -6px 40px rgba(0,0,0,.6); }
 .acesso .logo:hover { opacity: 1; }
-.acesso h1 { font-size: 24px; font-weight: 700; }
-.acesso .sub { text-wrap: balance; margin-top: 10px; font-size: 14px; color: var(--warm-gray-400); }
+.acesso h1 { text-wrap: balance; font-size: 20px; font-weight: 700; }
+.acesso .sub { text-wrap: balance; margin-top: 6px; font-size: 14px; color: var(--warm-gray-400); }
 .olho-claro { font-size: 10px; font-weight: 300; letter-spacing: 3px; color: var(--off-white); text-transform: uppercase; }
 
-/* Campos: mesma base de formularios.css, com a altura destas telas */
-.acesso .caixa { height: 64px; font-size: 16px; }
-.acesso .caixa > .icone { width: 24px; height: 24px; }
+/* Campos: tamanho M (52px, texto 14) de formularios.css */
+.acesso .caixa > .icone { width: 20px; height: 20px; }
 .acesso .caixa select + .icone { color: var(--off-white); }
-.acesso .caixa.com-icone select { margin-left: -54px; padding-left: 54px; }
+.acesso .caixa.com-icone select { margin-left: -50px; padding-left: 50px; }
 .acesso .dica { font-size: 11px; font-weight: 300; color: var(--warm-gray-400); }
 .acesso .invalido .dica { display: none; }
 .acesso .caixa input:-webkit-autofill { -webkit-text-fill-color: var(--cream); transition: background-color 9999s; }
 .marca-check { position: relative; display: flex; align-items: center; gap: 12px; font-size: 14px; }
-.marca-check input { appearance: none; width: 24px; height: 24px; flex-shrink: 0; border: 1px solid var(--checkbox); border-radius: 5px; cursor: pointer; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.marca-check input { appearance: none; width: 20px; height: 20px; flex-shrink: 0; border: 1px solid var(--checkbox); border-radius: 5px; cursor: pointer; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 .marca-check input:checked { background: var(--rook-orange); border-color: var(--rook-orange); }
-.marca-check .icone { position: absolute; left: 0; width: 24px; height: 24px; color: #FFFAF8; opacity: 0; pointer-events: none; }
+.marca-check .icone { position: absolute; left: 0; width: 20px; height: 20px; color: #FFFAF8; opacity: 0; pointer-events: none; }
 .marca-check input:checked + .icone { opacity: 1; }
 .marca-check label { cursor: pointer; }
 
-/* Botões e links */
-.btn-acesso { height: 64px; padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: var(--radius-l); font-size: 16px; font-weight: 600; color: #FFFAF8; white-space: nowrap; }
-.btn-acesso .icone { width: 24px; height: 24px; }
+/* Botões (M: 52px, texto 14) e links */
+.btn-acesso { height: 52px; padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: var(--radius-l); font-size: 14px; font-weight: 600; color: #FFFAF8; white-space: nowrap; }
+.btn-acesso .icone { width: 16px; height: 16px; }
 .btn-acesso.principal { background: var(--rook-orange); }
 .btn-acesso.principal:hover { background: var(--laranja-hover); }
 .btn-acesso.contorno { border-color: var(--warm-gray-700); color: var(--cream); }
@@ -42,12 +41,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .btn-acesso[disabled] { opacity: .6; cursor: default; }
 .link { color: var(--rook-orange); font-weight: 500; }
 .link:hover { color: var(--laranja-hover); text-decoration: underline; }
-.acesso .rodape { padding-top: 32px; font-size: 14px; text-align: center; color: var(--warm-gray-400); }
+.acesso .rodape { padding-top: 8px; font-size: 14px; text-align: center; color: var(--warm-gray-400); }
 .acesso :is(a, button, input[type="checkbox"], input[type="radio"]):focus-visible { outline: 2px solid var(--rook-orange); outline-offset: 3px; }
 
 @media (max-width: 700px) {
-  .painel-acesso { border-radius: 24px; }
-  .acesso h1 { font-size: 20px; }
-  .acesso .caixa, .btn-acesso { height: 56px; }
+  .acesso .caixa { font-size: 16px; } /* abaixo de 16 o iPhone dá zoom ao tocar no campo */
   .acesso .dica { font-size: 12px; font-weight: 400; }
 }

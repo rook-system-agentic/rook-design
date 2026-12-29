@@ -20,73 +20,73 @@
 <link rel="stylesheet" href="../../compartilhado/acesso.css">
 <style>
   body::before { background-image: url("./assets/fundo.jpg"); }
-  .acesso { padding: 40px 24px; }
-  .coluna { width: 100%; max-width: 826px; display: flex; flex-direction: column; gap: 40px; }
+  .acesso { padding: 24px; }
+  .coluna { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 20px; }
   .topo-criar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .topo-criar.centro { justify-content: center; }
   .passos { display: flex; list-style: none; }
-  .passos li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 14px; color: var(--campo-dica); }
-  .passos li + li { margin-left: 60px; }
-  .passos li + li::before { content: ""; position: absolute; top: 10px; right: 100%; width: 60px; height: 1px; background: linear-gradient(90deg, var(--rook-orange), #190E0B); }
+  .passos li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--campo-dica); }
+  .passos li + li { margin-left: 40px; }
+  .passos li + li::before { content: ""; position: absolute; top: 10px; right: 100%; width: 40px; height: 1px; background: linear-gradient(90deg, var(--rook-orange), #190E0B); }
   .passos i { width: 19px; height: 19px; display: grid; place-items: center; border: 1px solid var(--coffee); border-radius: 50%; background: var(--coffee); }
   .passos i .icone { width: 17px; height: 17px; color: #FFFAF8; opacity: 0; }
   .passos .feito i { background: var(--burnt-orange); border-color: var(--burnt-orange); }
   .passos .feito i .icone { opacity: 1; }
   .passos [aria-current] { font-weight: 600; color: var(--off-white); }
   .passos [aria-current] i { border-color: var(--rook-orange); }
-  .etapa { padding: 40px; display: flex; flex-direction: column; gap: 24px; outline: none; }
+  .etapa { padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; outline: none; }
   .titulo { display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .titulo h1 { margin-top: 10px; }
+  .titulo h1 { margin-top: 6px; }
   .titulo h1 em { font-style: normal; color: var(--rook-orange); }
-  .selo-topo { width: 58px; height: 58px; margin-bottom: 10px; display: grid; place-items: center; background: var(--coffee); border-radius: 50%; }
-  .selo-topo .icone { width: 24px; height: 24px; }
+  .selo-topo { width: 44px; height: 44px; margin-bottom: 8px; display: grid; place-items: center; background: var(--coffee); border-radius: 50%; }
+  .selo-topo .icone { width: 20px; height: 20px; }
   .selo-topo.ok { border: 1px solid var(--rook-orange); color: var(--rook-orange); }
   .etapa hr { width: 100%; border: 0; border-top: 1px solid rgba(255,255,255,.1); }
-  .linha { display: grid; gap: 24px; align-items: start; }
+  .linha { display: grid; gap: 16px; align-items: start; }
   .linha.meio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .linha.curta { grid-template-columns: 264fr 458fr; }
-  .linha.tres { grid-template-columns: minmax(0, 293fr) minmax(0, 293fr) 113px; }
-  .botoes { display: flex; gap: 24px; }
-  .botoes .contorno { width: 220px; }
+  .linha.tres { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 100px; }
+  .botoes { display: flex; gap: 16px; }
+  .botoes .contorno { width: 160px; }
   .botoes .principal { flex: 1; }
-  .faixas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; border: 0; }
-  .faixa-op { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 40px 24px; border: 1px solid var(--coffee); border-radius: var(--radius-l); cursor: pointer; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+  .faixas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border: 0; }
+  .faixa-op { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px 20px; border: 1px solid var(--coffee); border-radius: var(--radius-l); cursor: pointer; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
   .faixa-op:hover { border-color: var(--borda-destaque); }
   .faixa-op:has(:checked) { background: var(--coffee); border-color: var(--rook-orange); }
-  .faixa-op input { appearance: none; width: 19px; height: 19px; margin-bottom: 12px; border: 1px solid var(--burnt-orange); border-radius: 50%; background: var(--coffee); cursor: pointer; }
+  .faixa-op input { appearance: none; width: 19px; height: 19px; margin-bottom: 8px; border: 1px solid var(--burnt-orange); border-radius: 50%; background: var(--coffee); cursor: pointer; }
   .faixa-op input:checked { border-width: 4px; }
   .valor { font-size: 16px; font-weight: 700; }
   .valor em { font-style: normal; color: var(--burnt-orange); }
   .valor small { margin-left: 4px; font-size: 12px; font-weight: 400; }
-  .faixa-op .txt { font-size: 14px; font-weight: 500; }
-  .nota { display: flex; align-items: center; gap: 10px; padding: 24px; font-size: 11px; font-weight: 500; color: var(--campo-dica); }
-  .nota .icone { width: 24px; height: 24px; }
+  .faixa-op .txt { font-size: 12px; font-weight: 500; }
+  .nota { display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-size: 11px; font-weight: 500; color: var(--campo-dica); }
+  .nota .icone { width: 20px; height: 20px; }
   .nota.moldura { justify-content: center; border: 1px solid var(--coffee); border-radius: var(--radius-l); }
   .progresso { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 0; font-size: 11px; font-weight: 300; color: var(--warm-gray-400); }
   .progresso div { width: 142px; height: 2px; background: var(--coffee); border-radius: 20px; overflow: hidden; }
   .progresso div i { display: block; width: 2%; height: 100%; background: var(--amber); border-radius: 20px; transition: width 900ms var(--ease); }
-  .escolha { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; border: 1px solid var(--coffee); border-radius: var(--radius-l); }
+  .escolha { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border: 1px solid var(--coffee); border-radius: var(--radius-l); }
   .escolha .link { flex-shrink: 0; white-space: nowrap; display: flex; align-items: center; gap: 8px; font-size: 12px; }
   .escolha .link .icone { width: 16px; height: 16px; }
-  .plano { display: flex; flex-direction: column; gap: 24px; padding: 40px 24px; border: 1px solid var(--rook-orange); border-radius: var(--radius-l); font-size: 12px; }
+  .plano { display: flex; flex-direction: column; gap: 16px; padding: 20px; border: 1px solid var(--rook-orange); border-radius: var(--radius-l); font-size: 12px; }
   .plano-topo { display: flex; justify-content: space-between; gap: 24px; }
-  .plano-topo > div { display: flex; flex-direction: column; gap: 12px; }
+  .plano-topo > div { display: flex; flex-direction: column; gap: 6px; }
   .plano-topo .preco { align-items: flex-end; text-align: right; }
-  .plano-topo b { font-size: 24px; font-weight: 700; }
+  .plano-topo b { font-size: 20px; font-weight: 700; }
   .plano .olho { font-size: 10px; font-weight: 500; letter-spacing: 3px; color: var(--rook-orange); }
-  .inclui { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 24px 0; font-size: 10px; }
+  .inclui { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 12px 0; font-size: 10px; }
   .inclui li { display: flex; align-items: center; gap: 4px; }
   .inclui .icone { width: 12px; height: 12px; color: var(--rook-orange); }
-  .fecho { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 16px; font-size: 14px; text-align: center; color: var(--warm-gray-400); }
-  .seguro { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; font-size: 11px; font-weight: 500; color: var(--campo-dica); }
-  .seguro .icone { width: 24px; height: 24px; }
+  .fecho { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; font-size: 14px; text-align: center; color: var(--warm-gray-400); }
+  .seguro { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; font-size: 11px; font-weight: 500; color: var(--campo-dica); }
+  .seguro .icone { width: 20px; height: 20px; }
   .seguro b { font-weight: 500; color: var(--off-white); }
-  .garantias { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding-top: 16px; }
+  .garantias { list-style: none; display: flex; justify-content: space-between; gap: 16px; padding-top: 4px; }
   .garantias li { display: flex; align-items: center; gap: 8px; font-size: 10px; }
   .garantias li > span { width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; background: var(--coffee); border-radius: 10px; color: var(--rook-orange); }
   .garantias .icone { width: 12px; height: 12px; }
   .garantias b { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; }
-  [data-etapa="pronto"] .btn-acesso { margin: 8px auto 16px; }
+  [data-etapa="pronto"] .btn-acesso { margin: 4px auto 8px; }
   @media (prefers-reduced-motion: no-preference) {
     .etapa { animation: etapa-entra var(--dur) var(--ease); }
     @keyframes etapa-entra { from { opacity: 0; transform: translateY(12px); } }

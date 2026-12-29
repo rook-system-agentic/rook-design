@@ -20,45 +20,44 @@
 <link rel="stylesheet" href="../../compartilhado/acesso.css">
 <style>
   body::before { background-image: url("./assets/fundo.jpg"); }
-  .acesso { justify-content: center; padding: 40px 60px; }
-  .login { width: 100%; max-width: 1390px; min-height: 858px; /* altura fixa do Figma: cabe tudo, e a foto não se mexe ao trocar de aba ou mostrar erro */ display: grid; grid-template-columns: 828fr 562fr; overflow: hidden; }
-  .banner { display: flex; flex-direction: column; padding: 48px; background: #0D0705 url("./assets/banner.jpg") center / cover no-repeat; }
+  .acesso { justify-content: center; padding: 24px 40px; }
+  .login { width: 100%; max-width: 1080px; min-height: 680px; /* altura fixa: cabe tudo, e a foto não se mexe ao trocar de aba ou mostrar erro */ display: grid; grid-template-columns: 620fr 460fr; overflow: hidden; }
+  .banner { display: flex; flex-direction: column; padding: 36px; background: #0D0705 url("./assets/banner.jpg") center / cover no-repeat; }
   .banner .logo { gap: 6px; }
-  .banner .symbol { width: 68px; height: 69px; }
-  .banner .word { width: 108px; height: 31px; }
-  .banner .chamada { max-width: 310px; margin-top: 100px; }
-  .banner .olho-claro { font-size: 12px; letter-spacing: 3.6px; }
-  .banner h2 { margin: 12px 0; font-size: 38px; font-weight: 700; line-height: 46px; color: #FFFAF8; }
+  .banner .symbol { width: 48px; height: 49px; }
+  .banner .word { width: 78px; height: 22px; }
+  .banner .chamada { max-width: 250px; margin-top: 76px; }
+  .banner .olho-claro { font-size: 10px; letter-spacing: 3px; }
+  .banner h2 { margin: 10px 0; font-size: 28px; font-weight: 700; line-height: 34px; color: #FFFAF8; }
   .banner h2 em { font-style: normal; color: var(--rook-orange); }
-  .banner p { font-size: 16px; color: var(--warm-gray-400); }
-  .voltar { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-top: auto; font-size: 16px; color: var(--warm-gray-400); }
+  .banner p { font-size: 14px; color: var(--warm-gray-400); }
+  .voltar { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-top: auto; font-size: 14px; color: var(--warm-gray-400); }
   .voltar:hover { color: var(--off-white); }
-  .voltar .icone { width: 24px; height: 24px; }
-  .entrar { display: flex; flex-direction: column; gap: 24px; padding: 24px 48px 16px; }
-  .idioma { align-self: flex-end; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--warm-gray-400); }
+  .voltar .icone { width: 20px; height: 20px; }
+  .entrar { display: flex; flex-direction: column; gap: 16px; padding: 20px 36px 16px; }
+  .idioma { align-self: flex-end; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--warm-gray-400); }
   .idioma:hover { color: var(--off-white); }
-  .idioma .icone { width: 24px; height: 24px; }
-  .modos { display: flex; gap: 10px; padding: 6px; background: var(--expresso); border: 1px solid var(--coffee); border-radius: var(--radius-l); }
-  .modos button { flex: 1; height: 50px; border-radius: var(--radius-l); font-size: 14px; font-weight: 500; color: var(--cinza-legenda); }
+  .idioma .icone { width: 20px; height: 20px; }
+  .modos { display: flex; gap: 6px; padding: 5px; background: var(--expresso); border: 1px solid var(--coffee); border-radius: var(--radius-l); }
+  .modos button { flex: 1; height: 40px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--cinza-legenda); }
   .modos button:hover { color: var(--cream); }
   .modos button[aria-selected="true"] { background: var(--rook-orange); color: #FFFAF8; font-weight: 600; }
-  .entrar form { display: flex; flex-direction: column; gap: 24px; }
+  .entrar form { display: flex; flex-direction: column; gap: 16px; }
   .lembrar { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
   .lembrar .link { font-weight: 600; }
   .ou { font-size: 14px; text-align: center; color: var(--warm-gray-400); }
-  .btn-acesso img { width: 24px; height: 24px; }
+  .btn-acesso img { width: 20px; height: 20px; }
   .termos { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
-  .termos .ler { height: 64px; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--coffee); border-radius: var(--radius-l); color: var(--rook-orange); }
+  .termos .ler { height: 52px; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--coffee); border-radius: var(--radius-l); color: var(--rook-orange); }
   .termos .ler:hover { background: var(--caixa-interna); }
   .termos .ler .icone { width: 16px; height: 16px; }
   @media (max-width: 1180px) {
     .acesso { padding: 32px 24px; }
     .login { grid-template-columns: 1fr 1fr; }
-    .banner { background-position: 72% center; padding: 32px; }
-    .banner .chamada { margin-top: 64px; max-width: 280px; }
-    .banner h2 { font-size: 30px; line-height: 38px; }
+    .banner { background-position: 72% center; }
+    .banner .chamada { margin-top: 56px; }
     .banner { background-image: linear-gradient(90deg, rgba(8,5,4,.72), rgba(8,5,4,.15)), url("./assets/banner.jpg"); }
-    .entrar { padding: 24px 32px 16px; }
+    .entrar { padding: 20px 32px 16px; }
   }
   @media (max-width: 860px) {
     .acesso { padding: 16px; justify-content: flex-start; }
