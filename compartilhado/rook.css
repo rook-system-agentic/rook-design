@@ -70,8 +70,6 @@
   --shadow-drawer: 0 -6px 20px rgba(0,0,0,.6);
   --shadow-barra: 0 8px 24px rgba(0,0,0,.5);
   --scrim: rgba(8,5,4,.6);
-  --hero-fade-start: rgba(0,0,0,.1);
-  --hero-fade-end: #000;
   --hero-filter: none;
   --hero-opacity: 1;
   --logo-filter: none;
@@ -139,8 +137,6 @@
   --shadow-drawer: 0 0 28px rgba(60,32,18,.10);
   --shadow-barra: 0 8px 24px rgba(60,32,18,.16);
   --scrim: rgba(43,29,23,.32);
-  --hero-fade-start: rgba(246,241,238,0);
-  --hero-fade-end: #F6F1EE;
   --hero-filter: invert(1) hue-rotate(180deg) saturate(.8);
   --hero-opacity: .55;
   --logo-filter: brightness(0) saturate(100%);
